@@ -18,7 +18,7 @@ A simple starter plugin would look like the following.
 This is enough. Everything else is the implementation of your plugin. To get it to actually do something, create some functions and *annotate* them with the user-defined attribute (UDA\[[2]\]) *type* of `IRCEvent` you want them to trigger upon. It is as simple as adding a **@(IRCEvent.Type.SOMETYPE)** by your function signature.
 
     @(IRCEvent.Type.QUERY)
-    void onCommandPrintQuotes(const IRCEvent event)
+    void onQuery(const IRCEvent event)
     {
         writeln("I received a QUERY!");
         writeln("It was from: ", event.sender);
