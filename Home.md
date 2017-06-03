@@ -1,3 +1,3 @@
 Welcome to the kameloso wiki!
 
-This is a test.
+See the list on the right for pages available.
