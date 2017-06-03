@@ -1,5 +1,3 @@
-# IRC Event structure
-
 ## Server strings
 Information from the IRC server comes in lines of humanly readable text.
 
