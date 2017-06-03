@@ -4,6 +4,9 @@ Writing a plugin is very easy and only requires some small knowledge of how IRC 
 
 A simple starter plugin would look like the following.
 
+    import kameloso.irc;
+    import kameloso.plugins.common;
+
     mixin BasicEventHandlers;
     mixin OnEventImpl!__MODULE__;
 
