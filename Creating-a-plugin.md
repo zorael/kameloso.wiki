@@ -1,5 +1,3 @@
-# Creating a plugin
-
 Writing a plugin is very easy and only requires some small knowledge of how IRC events are handled. Refer to the page on IRCEvents\[[1]\] for more information on the kind of event *struct* you will be dealing with.
 
 ## Basic plugin template
