@@ -15,7 +15,7 @@ A simple starter plugin would look like the following.
         mixin IRCPluginBasics;
     }
 
-This is enough. Everything else is the implementation of your plugin. To get it to actually do something, create some functions and *annotate* them with the *user-defined attribute* (**UDA**\[[2]\]) *type* of `IRCEvent` you want them to trigger upon. It is as simple as adding a `@(IRCEvent.Type.SOMETYPE)` by your function signature. These should be placed at the top module level, and not as methods to your class.
+This is enough. Everything else is the implementation of your plugin. To get it to actually do something, create some functions and *annotate* them with the *user-defined attribute* (**UDA**\[[2]\]) *type* of `IRCEvent` you want them to trigger upon. It is as simple as adding a `@(IRCEvent.Type.SOMETYPE)` to your function signature. These should be placed at the top module level, and not as methods to your class.
 
     @(IRCEvent.Type.QUERY)
     void onQuery(const IRCEvent event)
