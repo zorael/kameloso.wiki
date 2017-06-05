@@ -8,7 +8,7 @@ Plugin behaviour, or rather the behaviour of the annotated functions that make u
         string string_;
     }
 
-A *prefix* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation marks and question marks. `string_` should be set with the string of the prefix you want to catch.
+A *prefix* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation marks and question marks. `string_` should be set with the string of the prefix you want to catch. It filters messages by *what they start with*.
 
 ### Bot nickname as prefix
 `NickPrefixPolicy` is for when you want the bot's nickname to be (part of) your prefix. With it you can control whether that is required or optional. It has four settings;
@@ -33,7 +33,7 @@ The above would be triggered by saying `kameloso: hello`.
 
 ## Privilege levels
 
-The second UDA filters whether a user can access a function based on who they are.
+The second UDA filters whether a user can access a function based on *who they are*.
 
 * `master`, or you; the bot's administrator. It can currently only be held by one nickname, but it is easily extendable to support any number.
 * `friend`, or someone in your whitelist of friends.
@@ -74,8 +74,7 @@ In `plugins/chatbot.d`:
 
 This triggers only on `CHAN` events sent by a `friend`, with a `required` bot prefix and the prefix string `8ball`.
 
-In `plugins/webtitles.d` and note no `Prefix`, making it trigger on all messages from friends or up
-:
+In `plugins/webtitles.d`, and note no `Prefix`:
 
     @(IRCEvent.Type.CHAN)
     @(PrivilegeLevel.friend)
