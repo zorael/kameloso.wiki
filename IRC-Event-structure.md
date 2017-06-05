@@ -3,9 +3,10 @@ Information from the IRC server comes in lines of humanly readable text.
 
     :nickname!~ident@some.address.net PRIVMSG #channel :Hello world!
 
-kameloso *parses* those lines and populates an `IRCEvent` struct, with members containing information gleaned from the server line. It essentially picks out the tidbits of information the server sends and sorts them for easier use. Plugins don't have to deal with the raw server strings directly, instead they deal with the event *structs* passed to them. It is an abstraction layer.
+kameloso *parses* those and populates an `IRCEvent` struct, with members containing discrete bits of information gleaned from the server line. It essentially picks those out and sorts them for easier use. Plugins don't have to deal with the raw server strings directly; instead they deal with the event *structs* passed to them. It is an abstraction layer.
 
 ## Layout
+
     struct IRCEvent
     {
         Type type;
@@ -34,7 +35,7 @@ kameloso *parses* those lines and populates an `IRCEvent` struct, with members c
 
 ### Slices
 
-With some exceptions, all string members are *slices* of the raw string. A string is an array of characters; simply put, some row of characters in the computer memory. A slice is *part* of an array, with different starting points and stopping points, but still of the same array in memory. The immediate benefit of using slices as opposed to making a new array copy for each string member is performance. There's only ever that one array allocated, and the string members simply point at different parts of it. There is a very well-written chapter on slices in the Programming in D book\[[1]\] by Ali Cehreli, and it's freely available on the web.
+With some exceptions, all string members are *slices* of the raw string. A string is an array of characters; simply put, some row of characters in the computer memory. A slice is *part* of an array, with different starting points and stopping points, but still of the same array in memory. The immediate benefit of using slices as opposed to making a new array copy for each string member is performance. There's only ever that one array allocated, and the string members simply point at different parts of it. There is a very well written chapter on slices in the Programming in D book\[[1]\] by Ali Cehreli, and it's freely available on the web.
 
 ## Plugins
 
