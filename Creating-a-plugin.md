@@ -5,14 +5,11 @@ Writing a plugin is very easy and only requires some small knowledge of how IRC 
 A simple starter skeletal plugin would look like the following.
 
     import kameloso.plugins.common;
-    import kameloso.ircstructs;
-
-    mixin BasicEventHandlers;
-    mixin OnEventImpl;
+    import kameloso.ircdefs;
 
     final class MyPlugin : IRCPlugin
     {
-        mixin IRCPluginBasics;
+        mixin IRCPluginImpl;
     }
 
 This is enough. Everything else is the implementation of your plugin.
@@ -27,7 +24,7 @@ To get it to actually do something, create some functions and *annotate* them wi
         writeln("The contents were: ", event.content);
     }
 
-Compiled and restarted, the event handler we *mixed in* will now automatically dispatch any incoming `QUERY` events to your new function. You can have several type annotations on the same function to have them trigger on several different events. You can also share type annotations with other functions in your plugin module; they will be executed in the order of their definitions.
+Compiled and restarted, the event handler we *mixed in* into your `IRCPlugin` will now automatically dispatch any incoming `QUERY` events to your new function. You can have several type annotations on the same function to have them trigger on several different events. You can also share type annotations with other functions in your plugin module; they will be executed in the order of their definitions, *assuming* you also add the UDA `@(Chainable)` to them. Else it will stop after executing the first matching function.
 
 There are a few more kinds of annotations available. Please see the wiki page on [more advanced plugins](https://github.com/zorael/kameloso/wiki/More-advanced-plugins).
 
@@ -45,12 +42,14 @@ Like so:
     public alias EnabledPlugins = AliasSeq!(
         PrinterPlugin,
         ConnectPlugin,
+        ChanQueriesPlugin,
         AdminPlugin,
         ChatbotPlugin,
         NotesPlugin,
         SedReplacePlugin,
         CTCPPlugin,
         TwitchPlugin,
+        SeenPlugin,
         MyPlugin,  // <---
     );
 
