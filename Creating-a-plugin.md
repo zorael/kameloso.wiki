@@ -4,29 +4,46 @@ Writing a plugin is very easy and only requires some small knowledge of how IRC 
 
 A simple starter skeletal plugin would look like the following.
 
-    import kameloso.plugins.common;
-    import kameloso.ircdefs;
+```d
+import kameloso.plugins.common;
+import kameloso.ircdefs;
 
-    final class MyPlugin : IRCPlugin
-    {
-        mixin IRCPluginImpl;
-    }
+ final class MyPlugin : IRCPlugin
+ {
+    mixin IRCPluginImpl;
+}
+```
 
 This is enough. Everything else is the implementation of your plugin.
 
 To get it to actually do something, create some functions and *annotate* them with the *user-defined attribute* (**UDA**\[[2]\]) *type* of `IRCEvent` you want them to trigger upon. It is as simple as adding a `@(IRCEvent.Type.SOMETYPE)` to your function signature. These should be placed at the top module level, and not as methods to your class.
 
-    @(IRCEvent.Type.QUERY)
-    void onQuery(const IRCEvent event)
-    {
-        writeln("I received a QUERY!");
-        writeln("It was from: ", event.sender);
-        writeln("The contents were: ", event.content);
-    }
+```d
+@(IRCEvent.Type.QUERY)
+void onQuery(const IRCEvent event)
+{
+    writeln("I received a QUERY!");
+    writeln("It was from: ", event.sender);
+    writeln("The contents were: ", event.content);
+}
+```
 
 Compiled and restarted, the event handler we *mixed in* into your `IRCPlugin` will now automatically dispatch any incoming `QUERY` events to your new function. You can have several type annotations on the same function to have them trigger on several different events. You can also share type annotations with other functions in your plugin module; they will be executed in the order of their definitions, *assuming* you also add the UDA `@(Chainable)` to them. Else it will stop after executing the first matching function.
 
 There are a few more kinds of annotations available. Please see the wiki page on [more advanced plugins](https://github.com/zorael/kameloso/wiki/More-advanced-plugins).
+
+## Awareness
+
+The bot provides the opt-in options of keeping automatic bookkeeping on users, and on channels. This means that it will keep track of which users it has seen and their details, and optionally also information about the channels you're in, including participants. Both are opt-in.
+
+They are essentially aggregates of common `IRCEvent`-annotated event handlers, like those described above. With `UserAwareness`, When someone `JOIN`s a channel it stores their `IRCUser`, and removes them when they `QUIT`. It updates their entry in the user storage when they change their `NICK`, and other forms of bookkeeping. The same goes for channels if we opt-in for `ChannelAwareness`; when we `SELFJOIN` a channel it creates an entry in its internal list of channels, and after a while it queries it for its current participants, its `TOPIC` and its `MODE`s. When someone `JOIN`s, it adds them to the channel's list of users, and removes them when they `PART` or `QUIT`.
+
+If you don't need them there's little point in mixing them in, but if you plan to write your plugin in a way where being aware of users and/or channels, it can provide that for you, so you don't have to write it yourself.
+
+```d
+mixin UserAwareness;
+mixin ChannelAwareness;  // requires UserAwareness
+```
 
 ## Getting it up and running
 
@@ -38,22 +55,23 @@ Next you need to:
 
 Like so:
 
-    /// Add plugins to this list to enable them
-    public alias EnabledPlugins = AliasSeq!(
-        PrinterPlugin,
-        ConnectPlugin,
-        ChanQueriesPlugin,
-        AdminPlugin,
-        ChatbotPlugin,
-        NotesPlugin,
-        SedReplacePlugin,
-        CTCPPlugin,
-        TwitchPlugin,
-        SeenPlugin,
-        MyPlugin,  // <---
-    );
-
+```d
+/// Add plugins to this list to enable them
+public alias EnabledPlugins = AliasSeq!(
+    PrinterPlugin,
+    ConnectPlugin,
+    ChanQueriesPlugin,
+    AdminPlugin,
+    ChatbotPlugin,
+    NotesPlugin,
+    SedReplacePlugin,
+    CTCPPlugin,
+    TwitchPlugin,
+    SeenPlugin,
+    MyPlugin,  // <---
+);
+```
 Save, compile and test!
 
-[1]: https://github.com/zorael/kameloso/wiki/IRC-Event-structure
+[1]: https://github.com/zorael/kameloso/wiki/Anatomy-of-an-IRC-Event
 [2]: http://ddili.org/ders/d.en/uda.html
