@@ -2,20 +2,24 @@ Plugin behaviour, or rather the behaviour of the annotated functions that make u
 
 ## Bot commands
 
-    struct BotCommand
-    {
-        NickPolicy policy;
-        string string_;
-    }
+```d
+struct BotCommand
+{
+    NickPolicy policy;
+    string string_;
+}
+```
 
 A *bot command* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation and question marks. `string_` should be set with the string of the prefix you want to catch. It filters messages by *what they start with*.
 
-    struct BotRegex
-    {
-        NickPolicy policy;
-        StaticRegex!char ctExpr;
-        Regex!char rtExpr;
-    }
+```d
+struct BotRegex
+{
+    NickPolicy policy;
+    StaticRegex!char ctExpr;
+    Regex!char rtExpr;
+}
+```
 
 A *bot regex* is like a bot command, except it takes a regular expression engine and is applied to the whole message. It can either be supplied a runtime regex engine, or a compile-time engine (`ctRegex!"..."`) for faster matching at the cost of compilation time and binary size.
 
@@ -30,37 +34,43 @@ A *bot regex* is like a bot command, except it takes a regular expression engine
 
 As such we can annotate a function that requires a string to be prefixed with the bot nickname, plus a command to control behaviour.
 
-    @(IRCEvent.Type.CHAN)
-    @BotCommand(NickPolicy.required, "hello")
-    void onHello(const IRCEvent event)
-    {
-        import std.stdio : writeln;
-        writeln("Hello world!");
-    }
+```d
+@(IRCEvent.Type.CHAN)
+@BotCommand(NickPolicy.required, "hello")
+void onHello(const IRCEvent event)
+{
+    import std.stdio : writeln;
+    writeln("Hello world!");
+}
+```
 
 The above would be triggered by saying `kameloso: hello`.
 
-    @(IRCEvent.Type.CHAN)
-    @BotCommand(NickPolicy.direct, "hello")
-    void onHello(const IRCEvent event)
-    {
-        import std.stdio : writeln;
-        writeln("Hello world!");
-    }
+```d
+@(IRCEvent.Type.CHAN)
+@BotCommand(NickPolicy.direct, "hello")
+void onHello(const IRCEvent event)
+{
+    import std.stdio : writeln;
+    writeln("Hello world!");
+}
+```
 
 With `NickPolicy.direct` the above would be triggered by saying `!hello`, assuming `!` is set up to be the command prefix.
 
-    @(IRCEvent.Type.CHAN)
-    @BotRegex(NickPolicy.required, ctRegex!"\bhello\b")
-    void onHello(const IRCEvent event)
-    {
-        import std.stdio : writeln;
-        writeln("Hello world!");
-    }
+```d
+@(IRCEvent.Type.CHAN)
+@BotRegex(NickPolicy.required, ctRegex!"\bhello\b")
+void onHello(const IRCEvent event)
+{
+    import std.stdio : writeln;
+    writeln("Hello world!");
+}
+```
 
 Expressed as a regular expression, the above would be triggered if a message contained the word `hello`. You can replace the use of `ctRegex` with `.regex` if you want to use the runtime matcher instead of the compile-time one.
 
-    @BotRegex(NickPrefixPolicy.required, "\bhello\b".regex)
+`@BotRegex(NickPrefixPolicy.required, "\bhello\b".regex)`
 
 See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expression.html) as well as the [Phobos page on std.regex](https://dlang.org/phobos/std_regex.html) for more information about crafting expressions.
 
@@ -68,22 +78,24 @@ See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expressio
 
 The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are*.
 
-* `master`, or you; the bot's administrator. It can currently only be held by one nickname, but it is easily extendable to support any number.
-* `friend`, or someone in your whitelist of friends.
-* `anyone`, or simply everyone not `master` nor `friend`.
+* `admin`, or you; the bot's administrator(s).
+* `whitelist`, or someone in your whitelist array.
+* `anyone`, or simply everyone.
 
 Much like with the `BotCommand` and `BotRegex` UDAs but with sender being filtered, you can control who gets to trigger your functions.
 
-    @(IRCEvent.Type.CHAN)
-    @(PrivilegeLevel.friend)  // <--
-    @BotCommand(NickPrefixPolicy.required, "hello")
-    void onHello(const IRCEvent event)
-    {
-        import std.stdio : writeln;
-        writeln("Hello world!");
-    }
+```d
+@(IRCEvent.Type.CHAN)
+@(PrivilegeLevel.whitelist)  // <--
+@BotCommand(NickPrefixPolicy.required, "hello")
+void onHello(const IRCEvent event)
+{
+    import std.stdio : writeln;
+    writeln("Hello world!");
+}
+´´´
 
-The function will now trigger if someone says `kameloso: hello`, iff they are in your `friends` list. It will also trigger if you say it, in the master role, but never if someone outside does. The prefixing `kameloso:` will be optional if sent in a query.
+The function will now trigger if someone says `kameloso: hello`, iff they are in your `whitelist`. It will also trigger if you say it, in the admin role, but never if someone outside does. The prefixing `kameloso:` will be optional if sent in a query.
 
 ## Channel policy
 
@@ -91,15 +103,19 @@ By default events will only be able to trigger your functions if they occur in a
 
 You can annotate functions to work on any and all channels with the `ChannelPolicy` UDA.
 
-    @(IRCEvent.Type.JOIN)
-    @(ChannelPolicy.homeOnly)
-    void onJoin(const IRCEvent event) { /* ... */ }
+```d
+@(IRCEvent.Type.JOIN)
+@(ChannelPolicy.homeOnly)
+void onJoin(const IRCEvent event) { /* ... */ }
+```
 
 This function will only trigger on `JOIN`s to your home channels, and is the default behaviour if you don't specify a `ChannelPolicy`.
 
-    @(IRCEvent.Type.JOIN)
-    @(ChannelPolicy.any)
-    void onJoin(const IRCEvent event) { /* ... */ }
+```d
+@(IRCEvent.Type.JOIN)
+@(ChannelPolicy.any)
+void onJoin(const IRCEvent event) { /* ... */ }
+```
 
 This is the same function, but now it triggers on `JOIN`s in any channel your bot is in, even non-homes.
 
@@ -107,35 +123,43 @@ This is the same function, but now it triggers on `JOIN`s in any channel your bo
 
 In `plugins/admin.d`:
 
-    @(IRCEvent.Type.CHAN)
-    @(IRCEvent.Type.QUERY)
-    @(PrivilegeLevel.master)
-    @BotCommand(NickPolicy.required, "sudo")
-    void onCommandSudo(const IRCEvent event) { /* ... */ }
+```d
+@(IRCEvent.Type.CHAN)
+@(IRCEvent.Type.QUERY)
+@(PrivilegeLevel.admin)
+@BotCommand(NickPolicy.required, "sudo")
+void onCommandSudo(const IRCEvent event) { /* ... */ }
+´´`
 
-This triggers on `CHAN` and `QUERY` events, only when sent by `master`, with a `required` bot prefix (`kameloso:`) only in `CHAN` events, and with the command string `sudo`.
+This triggers on `CHAN` and `QUERY` events, only when sent by an `admin`, with a `required` bot prefix (`kameloso:`) only in `CHAN` events, and with the command string `sudo`.
 
 In `plugins/chatbot.d`:
 
-    @(IRCEvent.Type.CHAN)
-    @(PrivilegeLevel.friend)
-    @BotCommand(NickPolicy.required, "8ball")
-    void onCommand8ball(const IRCEvent event) { /* ... */ }
+```d
+@(IRCEvent.Type.CHAN)
+@(PrivilegeLevel.whitelist)
+@BotCommand(NickPolicy.required, "8ball")
+void onCommand8ball(const IRCEvent event) { /* ... */ }
+```
 
-This triggers only on `CHAN` events sent by a `friend`, with a `required` bot prefix and the command string `8ball`.
+This triggers only on `CHAN` events sent by someone in your `whitelist`, with a `required` bot prefix and the command string `8ball`.
 
 In `plugins/webtitles.d`, and note no `BotCommand`:
 
-    @(IRCEvent.Type.CHAN)
-    @(PrivilegeLevel.friend)
-    void onMessage(const IRCEvent event) { /* ... */ }
+```d
+@(IRCEvent.Type.CHAN)
+@(PrivilegeLevel.whitelist)
+void onMessage(const IRCEvent event) { /* ... */ }
+```
 
-This triggers on `CHAN` messages sent by any `friend`, with no command. This means it gets triggered on every message sent by that privilege level, with no filtering.
+This triggers on `CHAN` messages sent by anyone `whitelist`ed, with no command. This means it gets triggered on every message sent by that privilege level, with no filtering.
 
 In `plugins/seen.d`:
 
-    @(IRCEvent.Type.RPL_NAMREPLY)
-    @(ChannelPolicy.any)
-    void onNameReply(const IRCEvent event) { /* ... */ }
+```d
+@(IRCEvent.Type.RPL_NAMREPLY)
+@(ChannelPolicy.any)
+void onNameReply(const IRCEvent event) { /* ... */ }
+```
 
 This triggers on `RPL_NAMREPLY`, an event that fires when you join a channel and lists everyone in it. It will be called when this happens for any and all channels the bot is in, even if it is not a home, due to `ChannelPolicy.any`. There is no command involved.
