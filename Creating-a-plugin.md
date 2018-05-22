@@ -23,7 +23,7 @@ To get it to actually do something, create some functions and *annotate* them wi
 void onQuery(const IRCEvent event)
 {
     writeln("I received a QUERY!");
-    writeln("It was from: ", event.sender);
+    writeln("It was from: ", event.sender.nickname);
     writeln("The contents were: ", event.content);
 }
 ```
@@ -34,9 +34,9 @@ There are a few more kinds of annotations available. Please see the wiki page on
 
 ## Awareness
 
-The bot provides the opt-in options of keeping automatic bookkeeping on users, and on channels. This means that it will keep track of which users it has seen and their details, and optionally also information about the channels you're in, including participants. Both are opt-in.
+The bot provides the opt-in options of keeping automatic bookkeeping on users, and on channels. This means that it can keep track of which users it has seen and their details, and optionally also information about the channels you're in, including participants. Both are opt-in.
 
-They are essentially aggregates of common `IRCEvent`-annotated event handlers, like those described above. With `UserAwareness`, When someone `JOIN`s a channel it stores their `IRCUser`, and removes them when they `QUIT`. It updates their entry in the user storage when they change their `NICK`, and other forms of bookkeeping. The same goes for channels if we opt-in for `ChannelAwareness`; when we `SELFJOIN` a channel it creates an entry in its internal list of channels, and after a while it queries it for its current participants, its `TOPIC` and its `MODE`s. When someone `JOIN`s, it adds them to the channel's list of users, and removes them when they `PART` or `QUIT`.
+They are essentially aggregates of common `IRCEvent`-annotated event handlers, like those described above. With `UserAwareness`, when someone `JOIN`s a channel it stores their `IRCUser`, and removes it when they `QUIT`. It updates their entry in the user storage when they change their `NICK`, and other forms of bookkeeping. The same goes for channels if we opt-in for `ChannelAwareness`; when we join a channel it creates an entry in its internal list of channels, and after a while it queries it for its current participants, its `TOPIC` and its `MODE`s. When someone `JOIN`s, it adds them to the channel's list of users, and removes them when they `PART` or `QUIT`.
 
 If you don't need them there's little point in mixing them in, but if you plan to write your plugin in a way where being aware of users and/or channels, it can provide that for you, so you don't have to write it yourself.
 
@@ -50,8 +50,8 @@ mixin ChannelAwareness;  // requires UserAwareness
 Next you need to:
 
 1. add the plugin module to the compilation process. Assuming use of `dub` to build the project, it should be enough to simply drop your source file into the `source/plugins` directory.
-2. get the plugin imported into kameloso sources. This involves adding a *public* import to your module to the file `source/plugins/package.d`, next to the rest of the plugins. The order does not matter, but it won't be visible to the rest of kameloso if it isn't there, nor if the import is not a public one like the rest.
-3. enable the plugin. Merely add the name of the plugin class to the `AliasSeq` list there in the same `package.d` file, and it should be automatically instantiated when connection is established.
+2. get the plugin imported into kameloso sources. This involves adding a *public* import to your module to the file `source/kameloso/plugins/package.d`, next to the rest of the plugins. The order does not matter, but it won't be visible to the rest of kameloso if it isn't there, nor if the import is not a public one like the rest.
+3. enable the plugin. Merely add the name of the plugin class to the `AliasSeq` list there in the same `package.d` file, and it should be automatically instantiated before attempting to connect to the server.
 
 Like so:
 
@@ -61,12 +61,7 @@ public alias EnabledPlugins = AliasSeq!(
     PrinterPlugin,
     ConnectPlugin,
     ChanQueriesPlugin,
-    AdminPlugin,
-    ChatbotPlugin,
-    NotesPlugin,
-    SedReplacePlugin,
-    CTCPPlugin,
-    TwitchPlugin,
+    // ...
     SeenPlugin,
     MyPlugin,  // <---
 );
