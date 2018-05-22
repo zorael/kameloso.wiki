@@ -16,15 +16,14 @@ A *bot command* is the start of a message, delimited with (hardcoded) spaces, co
 struct BotRegex
 {
     NickPolicy policy;
-    StaticRegex!char ctExpr;
-    Regex!char rtExpr;
+    Regex!char engine;
 }
 ```
 
-A *bot regex* is like a bot command, except it takes a regular expression engine and is applied to the whole message. It can either be supplied a runtime regex engine, or a compile-time engine (`ctRegex!"..."`) for faster matching at the cost of compilation time and binary size.
+A *bot regex* is like a bot command, except it takes a regular expression engine and is applied to the whole message. It can either be supplied a runtime regex engine, or a compile-time engine (`ctRegex!"..."`) for faster matching at the cost of compilation time and compiled binary size.
 
 ### Bot nickname prefixing commands
-`NickPolicy` is for when you want the bot's nickname to be (part of) your command. With it you can control whether that is required or optional. It has five settings;
+`NickPolicy` is for when you want the bot's nickname to be part of your command. With it you can control whether that is required or optional. It has five settings;
 
 * `ignored` means no detection for a bot nick prefix should be performed.
 * `direct` means the command should start with the *command prefix*, as configured in the configuration file under `[Core]`. The default is `!`, allowing for commands like `!hello`.
@@ -37,7 +36,7 @@ As such we can annotate a function that requires a string to be prefixed with th
 ```d
 @(IRCEvent.Type.CHAN)
 @BotCommand(NickPolicy.required, "hello")
-void onHello(const IRCEvent event)
+void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
     writeln("Hello world!");
@@ -49,7 +48,7 @@ The above would be triggered by saying `kameloso: hello`.
 ```d
 @(IRCEvent.Type.CHAN)
 @BotCommand(NickPolicy.direct, "hello")
-void onHello(const IRCEvent event)
+void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
     writeln("Hello world!");
@@ -61,7 +60,7 @@ With `NickPolicy.direct` the above would be triggered by saying `!hello`, assumi
 ```d
 @(IRCEvent.Type.CHAN)
 @BotRegex(NickPolicy.required, ctRegex!"\bhello\b")
-void onHello(const IRCEvent event)
+void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
     writeln("Hello world!");
@@ -79,8 +78,9 @@ See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expressio
 The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are*.
 
 * `admin`, or you; the bot's administrator(s).
-* `whitelist`, or someone in your whitelist array.
+* `whitelist`, or someone in your whitelist class list.
 * `anyone`, or simply everyone.
+* `ignore`, which will skip all checks.
 
 Much like with the `BotCommand` and `BotRegex` UDAs but with sender being filtered, you can control who gets to trigger your functions.
 
@@ -88,7 +88,7 @@ Much like with the `BotCommand` and `BotRegex` UDAs but with sender being filter
 @(IRCEvent.Type.CHAN)
 @(PrivilegeLevel.whitelist)  // <--
 @BotCommand(NickPrefixPolicy.required, "hello")
-void onHello(const IRCEvent event)
+void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
     writeln("Hello world!");
@@ -105,8 +105,8 @@ You can annotate functions to work on any and all channels with the `ChannelPoli
 
 ```d
 @(IRCEvent.Type.JOIN)
-@(ChannelPolicy.homeOnly)
-void onJoin(const IRCEvent event) { /* ... */ }
+@(ChannelPolicy.home)
+void onJoin(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
 This function will only trigger on `JOIN`s to your home channels, and is the default behaviour if you don't specify a `ChannelPolicy`.
@@ -114,7 +114,7 @@ This function will only trigger on `JOIN`s to your home channels, and is the def
 ```d
 @(IRCEvent.Type.JOIN)
 @(ChannelPolicy.any)
-void onJoin(const IRCEvent event) { /* ... */ }
+void onJoin(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
 This is the same function, but now it triggers on `JOIN`s in any channel your bot is in, even non-homes.
@@ -128,7 +128,7 @@ In `plugins/admin.d`:
 @(IRCEvent.Type.QUERY)
 @(PrivilegeLevel.admin)
 @BotCommand(NickPolicy.required, "sudo")
-void onCommandSudo(const IRCEvent event) { /* ... */ }
+void onCommandSudo(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ´´`
 
 This triggers on `CHAN` and `QUERY` events, only when sent by an `admin`, with a `required` bot prefix (`kameloso:`) only in `CHAN` events, and with the command string `sudo`.
@@ -139,7 +139,7 @@ In `plugins/chatbot.d`:
 @(IRCEvent.Type.CHAN)
 @(PrivilegeLevel.whitelist)
 @BotCommand(NickPolicy.required, "8ball")
-void onCommand8ball(const IRCEvent event) { /* ... */ }
+void onCommand8ball(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
 This triggers only on `CHAN` events sent by someone in your `whitelist`, with a `required` bot prefix and the command string `8ball`.
@@ -149,7 +149,7 @@ In `plugins/webtitles.d`, and note no `BotCommand`:
 ```d
 @(IRCEvent.Type.CHAN)
 @(PrivilegeLevel.whitelist)
-void onMessage(const IRCEvent event) { /* ... */ }
+void onMessage(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
 This triggers on `CHAN` messages sent by anyone `whitelist`ed, with no command. This means it gets triggered on every message sent by that privilege level, with no filtering.
@@ -159,7 +159,7 @@ In `plugins/seen.d`:
 ```d
 @(IRCEvent.Type.RPL_NAMREPLY)
 @(ChannelPolicy.any)
-void onNameReply(const IRCEvent event) { /* ... */ }
+void onNameReply(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
 This triggers on `RPL_NAMREPLY`, an event that fires when you join a channel and lists everyone in it. It will be called when this happens for any and all channels the bot is in, even if it is not a home, due to `ChannelPolicy.any`. There is no command involved.
