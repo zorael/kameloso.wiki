@@ -17,7 +17,6 @@ struct IRCEvent
     string channel;
     string content;
     string aux;
-    string colour;
     string tags;
     uint num;
     long time;
@@ -31,8 +30,12 @@ struct IRCUser
     string alias_;
     string ident;
     string address;
-    string login;
-    bool special;
+    string account;
+    string badge;
+    string colour;
+    long lastWhois;
+    int refcount;
+    Class class_;
 }
 ```
 
@@ -46,7 +49,6 @@ The `IRCEvent`:
 * `channel`, or in which channel the event took place, where applicable. It can also refer to which channel an event is targeted towards, such as the target of an `INVITE`. In either case it is always a channel, and it will be empty if the event doesn't really relate to any channel, such as a private message `QUERY`.
 * `content`, or the main body of an event. For instance, in a `CHAN` or `QUERY` event this is the message sent. In a `KICK` event, it is the reason given.
 * `aux`, or simply auxiliary information pertaining to the event. In a `CHANMODE` event where someone changes the `MODE` of something in a channel, `content` may house the *address mask* of a user, leaving `aux` to contain the mode change itself, such as `+o` for giving someone channel operator status.
-* `colour`, or what colour the sender name should be printed in. This is a thing on Twitch servers, where users are assigned a username colour.
 * `tags`, or the **IRCv3** tags\[[1]\] that accompany the message. These are prepended before the actual server strings on some servers; mainly Twitch, where they contain information about events like hostings and subsciptions.
 * `num`, or the numeric value of a `NUMERIC` type. Some types don't come in easy human-readable text but rather as a three-figure number, which we parse into something that *is* readable and easy to reason about. The number itself remain in the `num` member.
 * `time`, or simply a timestamp of when the event triggered.
@@ -56,7 +58,12 @@ The `IRCUser`:
 * `alias_`, or the *display name* of the user. In some cases a user may have an alternative representation, such as with many Twitch events. This is stored here.
 * `ident`, or the Identification protocol (`IDENT`) identifier of the user. The server doesn't have one but all other users do.
 * `address`, or either the hostname or IP of the sender, depending on availability. All users have this, though some network services like `NickServ` may have theirs artificially changed. Some servers also provide *cloaks* that mask your real address, to provide anonymity and to show affiliation with projects. If the `IRCUser` is the server, the server's address is stored here, and the nickname is blank.
-* `special`, or whether the user is a network service. Services are things like the nickname registration services `NickServ`, `AuthServ` and `Q`, and we can deduce their legitimacy during parsing. If they are the real deal, `special` will be set. The worth of this field is not apparent at the moment and it may be removed later.
+* `account`; what *services account* the user is logged on as. It is the main way for the bot to uniquely identify people.
+* `badge`, or what Twitch "badge" a user has. This could easily be expanded on and have applied to operators on normal server channels, but for now it's Twitch-only.
+* `colour`, or what colour the sender name should be printed in. This is another thing on Twitch servers, where users are assigned a username colour.
+* `lastWhois`, or the timestamp when this user was last `WHOIS`ed.
+* `refcount`, or in how many channels we can currently see this user is in. If it ends up `0` the user can be safely forgotten.
+* `class_`, or what classifier the user has. It can be `anyone`, which is just anyone. It can also be `whitelist`, `blacklist`, `admin` -- or the special case `special`, where the user is a network service. Services are things like the nickname registration services `NickServ`, `AuthServ` and `Q`.
 
 ### Slices
 
