@@ -1,0 +1,109 @@
+This is a list of the current plugins as of 2018-06-06.
+
+# admin
+This is a plugin with administrative and debugging features. It is not mandatory in any sense, and can be safely disabled or removed if not needed.
+
+It supports the following commands:
+* user
+* forgetaccounts
+* save, writeconfig
+* users
+* channels
+* sudo
+* quit
+* addhome
+* delhome
+* whitelist
+* dewhitelist
+* blacklist
+* deblacklist
+* resetterm
+* printall
+* printbytes
+* asserts
+* join
+* part
+* set
+* auth
+* status
+
+# automode
+The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
+
+It supports the following commands:
+* addmode
+* delmodes, clearmodes
+* printmodes
+* hello
+
+# bashquotes
+The Bash Quotes plugin fetches quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID.
+
+It supports the following commands:
+* bash
+
+# chatbot
+The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other miscellanea.
+
+It supports the following commands:
+* say
+* 8ball
+* help
+
+# notes
+The Notes plugin allows people to leave messages to each other, for offline communication and such.
+
+It supports the following commands:
+* note, addnote
+* printnotes
+* reloadnotes
+* fakechan
+* fakejoin
+
+# pipeline
+The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, OSX, ...).
+
+It has no commands.
+
+# printer
+The Printer plugin takes all `kameloso.ircdefs.IRCEvent`s and prints them to the local terminal, formatted and optionally in colour.
+
+This used to be part of the core program, but with UDAs it's easy to split off into its own plugin.
+
+It has no commands.
+
+# quotes
+The Quotes plugin provides the ability to save and replay user quotes.
+
+These are not currently automatically replayed, such as when a user joins, but can rather be actively queried by use of the `quote` verb.
+
+It supports the following commands:
+* quote
+* addquote
+* printquotes
+* reloadquotes
+
+# reddit
+The Reddit plugin takes an URL and looks it up on Reddit, to see if it has been posted there.
+
+It does this by simply appending the URL to https://www.reddit.com/, which makes Reddit either redirect you to a login page, to a submit-this-link page, or to a/the post that links to that URL.
+
+It supports the following commands:
+* reddit
+
+# sedreplace
+The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
+
+It does not take any commands per se but rather listens to patterns matching `s/foo/bar/`.
+
+# seen
+The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
+
+It supports the following commands:
+* seen
+* printseen
+
+# webtitles
+The Webtitles plugin catches HTTP URL links in an IRC channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
+
+It does not take any commands but rather listens for messages that look like HTTP URLs.
