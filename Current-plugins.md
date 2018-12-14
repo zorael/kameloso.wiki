@@ -1,7 +1,7 @@
-This is a list of the current plugins as of 2018-06-06.
+This is a list of the current plugins as of 2018-12-14. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 # admin
-This is a plugin with administrative and debugging features. It is not mandatory in any sense, and can be safely disabled or removed if not needed.
+This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed.
 
 It supports the following commands:
 * user
@@ -34,7 +34,7 @@ It supports the following commands:
 * addmode
 * delmodes, clearmodes
 * printmodes
-* hello
+* hello, op
 
 # bashquotes
 The Bash Quotes plugin fetches quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID.
@@ -43,7 +43,7 @@ It supports the following commands:
 * bash
 
 # chatbot
-The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other miscellanea.
+The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea, as well as the `help` command with which you can query the bot for a list of available commands.
 
 It supports the following commands:
 * say
@@ -57,11 +57,19 @@ It supports the following commands:
 * note, addnote
 * printnotes
 * reloadnotes
-* fakechan
 * fakejoin
 
 # pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, OSX, ...).
+
+A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `:` colon are broadcast as messages aimed for a plugin. The `admin` plugin can be controlled this way.
+
+```bash
+$ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.freenode.net
+$ echo ':admin status' > kameloso@irc.freenode.net
+$ echo ':admin user harbl' > kameloso@irc.freenode.net
+$ echo ':admin save' > kameloso@irc.freenode.net
+```
 
 It has no commands.
 
@@ -94,7 +102,7 @@ It supports the following commands:
 # sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
-It does not take any commands per se but rather listens to patterns matching `s/foo/bar/`.
+It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/`, `s#foo#bar#` and `s|foo|bar|`.
 
 # seen
 The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
@@ -103,7 +111,17 @@ It supports the following commands:
 * seen
 * printseen
 
+# twitchbot (disabled by default)
+The TwitchBot plugin is an experimental, proof-of-concept bot for Twitch chat. It is largely untested.
+
+It supports the following commands:
+* start
+* stop
+* uptime
+* startvote
+* oneliner
+
 # webtitles
-The Webtitles plugin catches HTTP URL links in an IRC channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
+The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
 
 It does not take any commands but rather listens for messages that look like HTTP URLs.
