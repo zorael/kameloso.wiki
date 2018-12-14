@@ -59,6 +59,7 @@ The `IRCEvent`:
 * `count`, or a general counter in the context of the event type. On Twitch servers, this can be the number of months in a resub.
 * `time`, or simply a timestamp of when the event triggered.
 * `errors`, or a string with whatever errors were encountered during parsing. In a normal build these are also printed out as they are encountered mid-parsing, but they are also always stored here for other use.
+* `emotes` (version `TwitchSupport`), or a listing of which Twitch emotes are present in the content string.
 
 The `IRCUser`:
 * `nickname`, simply the nickname of the user in question.
