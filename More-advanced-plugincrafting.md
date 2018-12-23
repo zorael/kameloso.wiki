@@ -1,4 +1,4 @@
-Plugin behaviour, or rather the behaviour of the annotated functions that make up your plugin, can easily be extended using *User Defined Annotations*. As of time of writing there are a few other UDAs with which you can limit when your functions fire.
+Plugin behaviour, or rather the behaviour of the annotated functions that make up your plugin, can easily be extended using *User Defined Attributes*. As of time of writing there are a few other UDAs with which you can limit when your functions fire.
 
 ## Bot commands
 
@@ -67,7 +67,7 @@ void onHello(MyPlugin plugin, const IRCEvent event)
 }
 ```
 
-Expressed as a regular expression, the above would be triggered if a message contained the word `hello`. You can replace the use of `ctRegex` with `.regex` if you want to use the runtime matcher instead of the compile-time one.
+Expressed as a regular expression, the above would be triggered if a message contained the word `hello`. You can replace the use of `ctRegex` with `.regex` if you want to use the runtime engine instead of the compile-time one.
 
 `@BotRegex(NickPrefixPolicy.required, "\bhello\b".regex)`
 
@@ -75,11 +75,11 @@ See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expressio
 
 ## Privilege levels
 
-The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are*.
+The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are*. If the bot doesn't know, it will query the server for information and try to catch the account name.
 
 * `admin`, or you; the bot's administrator(s).
 * `whitelist`, or someone in your whitelist class list.
-* `anyone`, or simply everyone.
+* `anyone`, or simply everyone, but will still do account lookups.
 * `ignore`, which will skip all checks.
 
 Much like with the `BotCommand` and `BotRegex` UDAs but with sender being filtered, you can control who gets to trigger your functions.
@@ -93,7 +93,7 @@ void onHello(MyPlugin plugin, const IRCEvent event)
     import std.stdio : writeln;
     writeln("Hello world!");
 }
-´´´
+```
 
 The function will now trigger if someone says `kameloso: hello`, iff they are in your `whitelist`. It will also trigger if you say it, in the admin role, but never if someone outside does. The prefixing `kameloso:` will be optional if sent in a query.
 
@@ -129,7 +129,7 @@ In `plugins/admin.d`:
 @(PrivilegeLevel.admin)
 @BotCommand(NickPolicy.required, "sudo")
 void onCommandSudo(MyPlugin plugin, const IRCEvent event) { /* ... */ }
-´´`
+```
 
 This triggers on `CHAN` and `QUERY` events, only when sent by an `admin`, with a `required` bot prefix (`kameloso:`) only in `CHAN` events, and with the command string `sudo`.
 
