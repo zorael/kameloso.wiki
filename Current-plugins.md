@@ -1,63 +1,63 @@
-This is a list of the current plugins as of 2018-12-14. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2018-12-27. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 # admin
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed.
 
 It supports the following commands:
-* user
-* forgetaccounts
-* save, writeconfig
-* users
-* channels
-* sudo
-* quit
-* addhome
-* delhome
-* whitelist
-* dewhitelist
-* blacklist
-* deblacklist
-* resetterm
-* printall
-* printbytes
-* asserts
-* join
-* part
-* set
-* auth
-* status
+* `user`
+* `forgetaccounts`
+* `save`/`writeconfig`
+* `users`
+* `channels`
+* `sudo`
+* `quit`
+* `addhome`
+* `delhome`
+* `whitelist`
+* `dewhitelist`
+* `blacklist`
+* `deblacklist`
+* `resetterm`
+* `printall`
+* `printbytes`
+* `asserts`
+* `join`
+* `part`
+* `set`
+* `auth`
+* `status`
 
 # automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
 
 It supports the following commands:
-* addmode
-* delmodes, clearmodes
-* printmodes
-* hello, op
+* `addmode`
+* `delmodes`/`clearmodes`
+* `printmodes`
+* `hello`/`op`
 
 # bashquotes
 The Bash Quotes plugin fetches quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID.
 
 It supports the following commands:
-* bash
+* `bash`
 
 # chatbot
 The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea, as well as the `help` command with which you can query the bot for a list of available commands.
 
 It supports the following commands:
-* say
-* 8ball
-* help
+* `say`/`echo`
+* `8ball`
+* `help`
 
 # notes
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
 
 It supports the following commands:
-* note, addnote
-* printnotes
-* reloadnotes
-* fakejoin
+* `note`/``addnote`
+* `printnotes`
+* `reloadnotes`
+* `fakejoin`
 
 # pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, OSX, ...).
@@ -86,10 +86,10 @@ The Quotes plugin provides the ability to save and replay user quotes.
 These are not currently automatically replayed, such as when a user joins, but can rather be actively queried by use of the `quote` verb.
 
 It supports the following commands:
-* quote
-* addquote
-* printquotes
-* reloadquotes
+* `quote`
+* `addquote`
+* `printquotes`
+* `reloadquotes`
 
 # reddit
 The Reddit plugin takes an URL and looks it up on Reddit, to see if it has been posted there.
@@ -97,7 +97,7 @@ The Reddit plugin takes an URL and looks it up on Reddit, to see if it has been 
 It does this by simply appending the URL to https://www.reddit.com/, which makes Reddit either redirect you to a login page, to a submit-this-link page, or to a/the post that links to that URL.
 
 It supports the following commands:
-* reddit
+* `reddit`
 
 # sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
@@ -108,18 +108,19 @@ It does not take any commands per se but rather listens for messages with patter
 The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
 
 It supports the following commands:
-* seen
-* printseen
+* `seen`
+* `printseen`
 
 # twitchbot (disabled by default)
 The TwitchBot plugin is an experimental, proof-of-concept bot for Twitch chat. It is largely untested.
 
 It supports the following commands:
-* start
-* stop
-* uptime
-* startvote
-* oneliner
+* `start`
+* `stop`
+* `uptime`
+* `vote`/`poll`
+* `oneliner`
+* `admin`
 
 # webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
