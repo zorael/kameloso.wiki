@@ -1,30 +1,17 @@
 Due to the number of developers the coding style is generally consistent, changing slightly over time. These are the recommended guidelines.
 
-TODO: add more.
+Closest we can get with `dfmt`:
 
-### Variable names
+```bash
+$ dfmt --split_operator_at_line_end=true --space_after_cast=false --compact_labeled_statements=false --template_constraint_style=always_newline -i
+```
 
-* Should be enough to understand what is going on and why.
-* Names may be long; avoid `p` or `upr` except for indexes.
-* No need for `g_` and `m_` prefixes.
-* `immutable` whenever possible, `const` when not. Only use mutable types if it's a range that requires `auto`, or it's a variable that we want to reuse (like string verbs).
-* `static immutable` and `enum` whenever possible, except in such cases where the manifest constant-ness of them would cause unecessary allocations.
+---
 
-### Functions
-
-* Templates are great, but don't be afraid to write normal functions.
-* Don't go overboard with annotations unless it's a library-type function.
-
-### Plugins
-
-* Use UFCS liberally, but only where it makes sense.
-* Preferably keep all state inside the plugin class. Top-level `@Settings` are still supported, however discouraged.
-* Initialise resources in `initResources` but generally populate non-JSON arrays after MOTD.
-
-### Signatures and documentation
+## Example
 
 ```d
-// functionName
+// functionName (for grepping)
 /++
  +  Brief introduction to what the plugin does.
  +
@@ -32,13 +19,15 @@ TODO: add more.
  +
  +  Example:
  +  ---
- +  // three dashes
+ +  // three dashes before and after
  +  ---
  +
  +  Params:
- +      templateParam = Description as if runtime param.
+ +      templateParam = Description as if runtime param. Long lines
+ +          are wrapped and indented.
  +      variableName = Description, wrap at ~80 columns.
  +      secondVariable = Description, same.
+ +      thirdVariableIndented = Same.
  +
  +  Returns:
  +      A humanly-readable explanation of what the resulting value
@@ -47,16 +36,94 @@ TODO: add more.
  +  See_Also:
  +      rarelySeeThis
  +/
-void functionName(templateParam, T)(T variableName, T secondVariable)
+@AttributeStruct
+@AttributeStruct("with constructor")
+@(AttributeEnum.member)
+void functionName(templateParam, T)(T variableName, T secondVariable,
+    T thirdVariableIndented) // @safe inferred, only add if we need the guarantee
 if (someConstraint!T && ownUnindentedLine!T)
 {
-    // Imports generally early
-    // Code goes here
+    import generally.early : onlyFunctionsBeingUsed, nothingElse;
+
+    if (((a == b) && (c == d)) || (e == f))
+    {
+        // ...
+    }
+
+    if (g == h) return T.init;  // only if it fits on one line
+
+    // Don't do this, vulnerable to OpenSSH mistakes
+    /*if (i == j)
+        return T.init;
+    */
+
+    // This is discouraged but okay, prefer using {} for the main if case. else *always* with {}
+    if (k == l) return T.min;
+    else
+    {
+        return T.max;
+    }
+
+    // In this case, better yet;
+    return (k == l) ? T.min : T.max;
+
+    import stuff.things : functionOnlyUsedHere;
+    functionOnlyUsedHere();
+
+    immutable someLocal = cast(double)someInt;  // double inferred
+
+    with (SomeEnum)
+    final switch (someEnumValue)
+    {
+    case firstMember:
+        // cases on same indentation as the switch statement
+        break;
+
+    case secondMember;
+        // ...
+        break;
+    }
+}
+
+///
+unittest
+{
+    // ...
 }
 ```
 
-### Other
+## General style and expressions
+* Put `{` and `}` on their own lines.
+* Soft 80 column, hard 120 column wraps.
+* Try to write testable code whenever possible, place a unittest immediately after the function.
+* Always\* enclose expressions between parantheses; `if (((a == b) && (c == d)) || (e == f)) { /* ... */ }`
+* `if` statements don't need `{}` brackets iff it can fit on one line, and there is no `else` case.
+* `else` always needs `{}` brackets, always.
+* Names may be long; avoid `p` or `upr` except for `size_t` indexes.
+* No need for `g_`, `m_` and `s_` prefixes.
+* functions (and function templates) camelCase.
+* Types, other templates and mixins PascalCase.
+* `enum`s PascalCase, `enum` members camelCase.
+* Constants camelCase, no C-style UPPERCASE_CONSTANTS;
+* `/++ ... +/` for documentation; `//`, `/* */`, `/+ +/` for comments. `/+` can nest `/*` so may be preferred in some cases.
+* Return early, avoid extra indentation.
+* `immutable` whenever possible, `const` when not. Only use mutable types if it's a range that requires `auto`, or it's a variable that we want to reuse (like string verbs).
+* `static immutable` and `enum` whenever possible, except in such cases where the manifest constant-ness of them would cause unecessary allocations.
+* `final class` preferred whenever possible.
+* `goto` only between cases in a `switch`.
 
-* Regex is convenient but super bad for compile times.
-* Avoid using `.to!string` or `.text` on large `enum`s (read: `IRCEvent.Type`) like the plague. Use `kameloso.conv.Enum`.
-* `with` statements in great moderation, but semi-freely when it's for `enum`s.
+## Plugins
+
+* Use UFCS liberally, but only where it makes sense.
+* Keep all state inside the plugin class. This ensures that everything is reset on reconnections.
+* Initialise resources in `initResources` but generally populate non-JSON arrays after MOTD.
+* Use either `periodically` or `PING` to automate tasks. If neither suffice, use delayed Fibers.
+
+## Other
+
+* Regex is convenient but super bad for compile times. Avoid.
+* Avoid using `.to!string` or `.text` on large `enum`s (read: `IRCEvent.Type`) *like the plague*. Use `kameloso.conv.Enum`.
+* `with` statements in great moderation, but freely when it's for `enum`s.
+* Templates are great, but don't be afraid to write normal functions.
+* Don't go overboard with annotations unless it's a library-type function.
+* When a function template is a frontend to another template that does all the work, the former is `foo` and the latter is `fooImpl`.
