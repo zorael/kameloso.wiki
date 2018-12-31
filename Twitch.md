@@ -60,7 +60,7 @@ Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
 Streamer123 | !oneliner add github Build your own kameloso! See https://github.com/zorael/kameloso
    kameloso | Oneliner !github added.
 Streamer123 | !youtube
-   kameloso | https://www.youtube.com/user/Streamer123
+   kameloso | Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
 Streamer123 | !vods
    kameloso | https://twitch.tv/Streamer123/videos
 Streamer123 | !github
