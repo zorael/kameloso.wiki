@@ -22,6 +22,38 @@ See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/por
 
 ## Twitch bot
 
-There is a rudimentary bot plugin but it is opt-in, both during compilation and at runtime. Build the `twitch` configuration to compile it, and enable it in the configuration file under the `[TwitchBot]` section. If the section doesn't exist, regenerate the file after having compiled with the bot included.
+There is a basic streamer bot plugin but it is opt-in, both during compilation and at runtime. Build the `twitch` configuration to compile it, and enable it in the configuration file under the `[TwitchBot]` section. If the section doesn't exist, regenerate the file after having compiled with the bot included. (It will not show up when generating the file if the plugin is not compiled in.)
 
 Much but not all of the bot can be used on Twitch servers. Notably there is no point having the Automodes plugin enabled, as modes are not really set in such a way there. Furthermore and regrettably, the `help` command (listing all available commands) of the Chatbot plugin does not work, as does not seem possible to send private messages, which is how the bot would reply.
+
+### Example use
+
+```
+Streamer123 joined #streamer123
+Streamer123 | !uptime
+   kameloso | Streamer123 is currently not streaming.
+Streamer123 | !start
+   kameloso | Broadcast start registered!
+
+Streamer123 | !uptime
+   kameloso | Streamer123 has been streaming for 32 minutes and 13 secs.
+
+Streamer123 | !stop
+   kameloso | Broadcast ended. Streamer123's stream lasted 1 hour, 42 minutes and 33 secs.
+Streamer123 | !uptime
+   kameloso | Streamer is currently not streaming.
+
+Streamer123 | !admin list
+   kameloso | Current administrator: John, Doe, outOfFavour
+Streame123  | !admin add NiceGuy
+   kameloso | NiceGuy is now an administrator.
+Streamer123 | !admin del outOfFavour
+   kameloso | Administrator removed.
+
+Streamer123 | !commands
+   kameloso | There are commands available right now.
+Streamer123 | !oneliner add youtube https://www.youtube.com/user/Streamer123
+   kameloso | Oneliner !youtube added.
+Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
+   kameloso | Oneliner !youtube added.
+Streamer123 | !oneliner add github Build your own kameloso! See https://github.com/zorael/kameloso
