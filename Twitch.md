@@ -30,14 +30,13 @@ Much but not all of the bot can be used on Twitch servers. Notably there is no p
 
 ```
 Streamer123 joined #streamer123
+
 Streamer123 | !uptime
    kameloso | Streamer123 is currently not streaming.
 Streamer123 | !start
    kameloso | Broadcast start registered!
-
 Streamer123 | !uptime
    kameloso | Streamer123 has been streaming for 32 minutes and 13 secs.
-
 Streamer123 | !stop
    kameloso | Broadcast ended. Streamer123's stream lasted 1 hour, 42 minutes and 33 secs.
 Streamer123 | !uptime
@@ -52,8 +51,39 @@ Streamer123 | !admin del outOfFavour
 
 Streamer123 | !commands
    kameloso | There are commands available right now.
+Streamer123 | !oneliner add asdf I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
+   kameloso | Oneliner !asdf added.
 Streamer123 | !oneliner add youtube https://www.youtube.com/user/Streamer123
    kameloso | Oneliner !youtube added.
 Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
-   kameloso | Oneliner !youtube added.
+   kameloso | Oneliner !vods added.
 Streamer123 | !oneliner add github Build your own kameloso! See https://github.com/zorael/kameloso
+   kameloso | Oneliner !github added.
+Streamer123 | !youtube
+   kameloso | https://www.youtube.com/user/Streamer123
+Streamer123 | !vods
+   kameloso | https://twitch.tv/Streamer123/videos
+Streamer123 | !github
+   kameloso | Build your own kameloso! See https://github.com/zorael/kameloso
+Streamer123 | !commands
+   kameloso | Available commands: !github, !vods, !youtube
+Streamer123 | !oneliner del vods
+   kameloso | Oneliner !vods removed.
+Streamer123 | !oneliner del github
+   kameloso | Oneliner !github removed.
+Streamer123 | !vods
+Streamer123 | !github
+Streamer123 | !commands
+   kameloso | Available commands: !asdf, !github
+
+Streamer123 | !vote 60 snik snek
+   kameloso | Voting commenced! Please place your vote for one of: snik, snek (60 seconds)
+        Bob | snik
+      Alice | snek
+        Eve | snek
+   kameloso | Voting complete, results:
+   kameloso | snik : 1 vote (33.3%)
+   kameloso | snek : 2 votes (66.6%)
+```
+
+Feedback appreciated.
