@@ -53,7 +53,7 @@ Streamer123 | !commands
    kameloso | There are commands available right now.
 Streamer123 | !oneliner add asdf I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
    kameloso | Oneliner !asdf added.
-Streamer123 | !oneliner add youtube https://www.youtube.com/user/Streamer123
+Streamer123 | !oneliner add youtube Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
    kameloso | Oneliner !youtube added.
 Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
    kameloso | Oneliner !vods added.
