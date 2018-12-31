@@ -1,4 +1,6 @@
-This is a list of the current plugins as of 2018-12-27. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2018-12-31. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+
+In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
 # admin
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed.
@@ -8,20 +10,30 @@ It supports the following commands:
 * `save`/`writeconfig`: Save current configuration to disk.
 * `users`: Query the bot for information about all users known to the Admin plugin, output to the local terminal.
 * `sudo`: Send a text string to the server (knowledge of IRC server strings necessary).
+  * `sudo` `[raw string]`
 * `quit`: Ask the bot to terminate cleanly.
+  * `quit` `[optional reason]`
 * `addhome`: Add a home directory for the bot to operate in.
+  * `addhome` `[channel]`
 * `delhome`: Delete a home directory.
+  * `delhome` `[channel]`
 * `whitelist`: Add an account (or nickname) to the whitelist, to allow them to trigger bot commands gated behind whitelist checks.
+  * `whitelist` `[account]` (nicknames are looked up to find out account names)
 * `dewhitelist`: Remove an account from the whitelist.
+  * `dewhitelist` `[account]`
 * `blacklist`: Blacklist an account (or nickname) so they may not trigger the bot.
+  * `blacklist` `[account]` (nicknames are looked up to find out account names)
 * `deblacklist`: Remove an account from the blacklist.
 * `resetterm`: Print a terminal reset character to the local terminal, to recover if it has entered binary mode.
 * `printraw`: Toggle printing all incoming raw IRC strings.
 * `printbytes`: Toggle printing all incoming IRC messages split into bytes, for diagnostics.
 * `asserts`: Toggle formatting assert blocks for all incoming IRC events, for copy/pasting into unit tests.
 * `join`: Tell the bot to join a channel (but not set it as a home).
+  * `join` `[channel]`
 * `part`: Tell the bot to part from a channel.
-* `set`: Change a setting in the `plugin.setting=value` form.
+  * `part` `[channel]`
+* `set`: Change a plugin's setting.
+  * `set` `plugin`.`setting`=`value`
 * `auth`: Reauthenticate with services.
 * `status`: Query the bot for some basic internal bot status, output to the local terminal.
 
@@ -30,7 +42,9 @@ The Automode plugin automatically changes modes of users in channels as per save
 
 It supports the following commands:
 * `addmode`: Add an automode definition for an account in a channel.
+  * `addmode` `[channel]` `[+mode]` `[account]`
 * `delmodes`/`clearmodes`: Clear an automode definition for an account in a channel.
+  * `delmodes` `[channel]` `[account]`
 * `printmodes`: Print all automodes to the local terminal.
 * `hello`/`op`: Request automodes to be applied to you, if they weren't for some reason.
 
@@ -45,6 +59,7 @@ The Chatbot plugin provides common chat functionality. This includes magic 8ball
 
 It supports the following commands:
 * `say`/`echo`: Repeat text. Amazing.
+  * `say` `[text...]`
 * `8ball`: Generate an 8-ball response.
 * `help`: Send a list of all* available commands to the requester in a private query message.
 
@@ -53,9 +68,11 @@ The Notes plugin allows people to leave messages to each other, for offline comm
 
 It supports the following commands:
 * `note`/`addnote`: Leave a note to a user, to be replayed when they come online.
+  * `note` `[account]` `[text...]`
 * `printnotes`: Print all queued notes to the local terminal.
 * `reloadnotes`: Reload notes from file, such as after having manually modified it.
 * `fakejoin`: Fakes someone joining, to see if the note worked.
+  * `fakejoin` `[account]`
 
 # pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, OSX, ...).
@@ -87,7 +104,9 @@ These are not currently automatically replayed, such as when a user joins, but c
 
 It supports the following commands:
 * `quote`: Fetch and echo a quote for a specified user.
+  * `quote` `[account]`
 * `addquote`: Add a new quote for a specified user.
+  * `quote` `[account]` `[text...]`
 * `printquotes`: Print all available quotes to the local terminal, for debugging.
 * `reloadquotes`: Reload quotes file, such as after having manually modified it.
 
@@ -98,6 +117,7 @@ It does this by simply appending the URL to https://www.reddit.com/, which makes
 
 It supports the following commands:
 * `reddit`: Queries Reddit to see if the supplied link has been posted, and if so, echoes a link to the post.
+  * `reddit` `[URL]`
 
 # sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
@@ -109,6 +129,7 @@ The Seen plugin implements `seen` functionality; the ability for someone to quer
 
 It supports the following commands:
 * `seen`: Query the bot for when a user was last seen.
+  * `seen` `[account]`
 * `printseen`: Print all seen users to the local terminal, for debugging.
 
 # twitchbot (disabled by default)
@@ -119,9 +140,12 @@ It supports the following commands:
 * `stop`: Register a stream as stopped.
 * `uptime`: Query the bot for how long the stream has ben ongoing.
 * `vote`/`poll`: Instigate a vote between two or more options.
+  * `vote` `[duration]` `option1` `option2` `option3` [...]
 * `oneliner`: Add or remove custom commands.
+  * `oneliner` `[add|del]` `[trigger]` `[text...]`
 * `commands`: List custom commands.
 * `admin`: Add or remove administrators who may use the more administrative features of the bot, like registering oneliners.
+  * `admin` `[add|del]` `[nickname]`
 
 # webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
