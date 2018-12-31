@@ -4,28 +4,26 @@ This is a list of the current plugins as of 2018-12-27. It is not automatically 
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed.
 
 It supports the following commands:
-* `user`
-* `forgetaccounts`
-* `save`/`writeconfig`
-* `users`
-* `channels`
-* `sudo`
-* `quit`
-* `addhome`
-* `delhome`
-* `whitelist`
-* `dewhitelist`
-* `blacklist`
-* `deblacklist`
-* `resetterm`
-* `printall`
-* `printbytes`
-* `asserts`
-* `join`
-* `part`
-* `set`
-* `auth`
-* `status`
+* `user`: Query the bot for information about a user, output to the local terminal.
+* `save`/`writeconfig`: Save current configuration to disk.
+* `users`: Query the bot for information about all users known to the Admin plugin, output to the local terminal.
+* `sudo`: Send a text string to the server (knowledge of IRC server strings necessary).
+* `quit`: Ask the bot to terminate cleanly.
+* `addhome`: Add a home directory for the bot to operate in.
+* `delhome`: Delete a home directory.
+* `whitelist`: Add an account (or nickname) to the whitelist, to allow them to trigger bot commands gated behind whitelist checks.
+* `dewhitelist`: Remove an account from the whitelist.
+* `blacklist`: Blacklist an account (or nickname) so they may not trigger the bot.
+* `deblacklist`: Remove an account from the blacklist.
+* `resetterm`: Prints a terminal reset character to the local terminal, to recover if it has entered binary mode.
+* `printraw`: Toggles printing all incoming raw IRC strings.
+* `printbytes`: Toggles printing all incoming IRC messages split into bytes, for diagnostics.
+* `asserts`: Toggles formatting assert blocks for all incoming IRC events, for copy/pasting into unit tests.
+* `join`: Tells the bot to join a channel (but not set it as a home).
+* `part`: Tells the bot to part from a channel.
+* `set`: Change a setting in the `plugin.setting=value` form.
+* `auth`: Reauthenticates with services.
+* `status`: Queries the bot for some basic internal bot status, output to the local terminal.
 
 # automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
