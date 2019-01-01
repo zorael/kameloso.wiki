@@ -1,8 +1,8 @@
-This is a list of the current plugins as of 2018-12-31. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2019-01-01. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
-How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special cases. Feedback appreciated if it feels awkward.
+How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Feedback appreciated if it feels awkward.
 
 *  `kameloso: sudo PRIVMSG #channel :Hello, world!`
 *  `kameloso: help`
@@ -60,13 +60,17 @@ It supports the following commands:
 * `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
 
 # chatbot
-The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea, as well as the `help` command with which you can query the bot for a list of available commands.
+The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It is the oldest part of the bot.
 
 It supports the following commands:
 * `say`/`echo`: Repeat text. Amazing.
   * `say` `[text...]`
 * `8ball`: Generate an 8-ball response.
 * `help`: Send a list of all* available commands to the requester in a private query message.
+
+# help
+The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
+* `help`
 
 # notes
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
