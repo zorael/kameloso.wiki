@@ -1,4 +1,4 @@
-## Connecting
+severity=Corrected## Connecting
 
 To connect to Twitch servers you must supply an [*OAuth token*](https://en.wikipedia.org/wiki/OAuth) *pass*. Generate one [here](https://twitchapps.com/tmi), then add it to your `kameloso.conf` in the `pass` field.
 
@@ -38,7 +38,7 @@ Streamer123 | !start
 Streamer123 | !uptime
    kameloso | Streamer123 has been streaming for 32 minutes and 13 secs.
 Streamer123 | !stop
-   kameloso | Broadcast ended. Streamer123's stream lasted 1 hour, 42 minutes and 33 secs.
+   kameloso | Broadcast ended. Streamer123 streamed for 1 hour, 42 minutes and 33 secs.
 Streamer123 | !uptime
    kameloso | Streamer is currently not streaming.
 
