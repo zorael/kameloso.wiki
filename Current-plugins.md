@@ -72,7 +72,7 @@ It supports the following commands:
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
 
 It supports the following commands:
-* `note`/`addnote`: Leave a note to a user, to be replayed when they come online.
+* `note`: Leave a note to a user, to be replayed when they come online.
   * `note` `[account]` `[text...]`
 * `printnotes`: Print all queued notes to the local terminal.
 * `reloadnotes`: Reload notes from file, such as after having manually modified it.
