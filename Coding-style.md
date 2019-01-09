@@ -1,6 +1,6 @@
-Due to the number of developers the coding style is generally consistent, changing slightly over time. These are the recommended guidelines.
+Due to the number of developers the coding style is generally consistent, changing slightly over time. These are the *recommended* guidelines.
 
-Closest we can get with `dfmt`:
+The closest we can get with `dfmt`:
 
 ```bash
 $ dfmt --split_operator_at_line_end=true --space_after_cast=false --compact_labeled_statements=false --template_constraint_style=always_newline -i
@@ -82,6 +82,25 @@ if (someConstraint!T && ownUnindentedLine!T)
     case secondMember;
         // ...
         break;
+
+    /*default:
+        // In non-final switches, defaults have breaks
+        break;*/
+    }
+    
+    immutable someString = getSomeString();
+    if (!someString.length) return;  // use .length to test if "" or null
+
+    // someString.writeln;  // Use normal writeln(...) or *at least* .writeln();
+
+    foreach (immutable i; 0..100_000)
+    {
+        // Prefer this to for (int i; i<100_000; i++)
+        // If you really need normal for, use size_t i and ++i
+        // immutable index. Underscores where commas would be
+
+        if (!condition) break;
+        // Normal path
     }
 }
 
@@ -93,6 +112,7 @@ unittest
 ```
 
 ## General style and expressions
+* British English, to prove a point.
 * Put `{` and `}` on their own lines.
 * Soft 80 column, hard 120 column wraps.
 * Try to write testable code whenever possible, place a unittest immediately after the function.
