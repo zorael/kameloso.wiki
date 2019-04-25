@@ -141,14 +141,8 @@ It supports the following commands:
 * `reloadquotes`: Reload quotes file, such as after having manually modified it.
   * `[bot]: reloadquotes`
 
-## reddit
-The Reddit plugin takes an URL and looks it up on Reddit, to see if it has been posted there.
-
-It does this by simply appending the URL to https://www.reddit.com/, which makes Reddit either redirect you to a login page, to a submit-this-link page, or to a/the post that links to that URL.
-
-It supports the following commands:
-* `reddit`: Queries Reddit to see if the supplied link has been posted, and if so, echoes a link to the post.
-  * `!reddit` `[URL]`
+## reddit (superseded)
+The Reddit lookup functionality has been moved into the `webtitles` plugin.
 
 ## sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
@@ -190,3 +184,7 @@ It supports the following commands:
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
 
 It does not take any commands but rather listens for messages that look like HTTP URLs.
+
+If the `redditLookup` setting is set, it will take the caught URLs and looks them up on Reddit, to see if they have been posted there.
+
+It does this by simply appending the URL to https://www.reddit.com/, which makes Reddit either redirect you to a login page, to a submit-this-link page, or to a/the post that links to that URL.
