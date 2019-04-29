@@ -52,7 +52,7 @@ Streamer123 | !admin del outOfFavour
    kameloso | Administrator removed.
 
 Streamer123 | !commands
-   kameloso | There are commands available right now.
+   kameloso | There are no commands available right now.
 Streamer123 | !oneliner add asdf I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
    kameloso | Oneliner !asdf added.
 Streamer123 | !oneliner add youtube Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
