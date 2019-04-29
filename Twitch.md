@@ -87,6 +87,16 @@ Streamer123 | !vote 60 snik snek
    kameloso | Voting complete, results:
    kameloso | snik : 1 vote (33.3%)
    kameloso | snek : 2 votes (66.6%)
+
+Streamer123 | !disable
+   kameloso | Streamer bot disabled.
+Streamer123 | !commands
+Streamer123 | !asdf
+Streamer123 | !uptime
+Streamer123 | !enable
+   kameloso | Streamer bot enabled!
+Streamer123 | !uptime
+   kameloso | Streamer123 is currently not streaming.
 ```
 
-Feedback appreciated.
+Feedback and ideas appreciated.
