@@ -1,6 +1,6 @@
 ## Connecting
 
-To connect to Twitch servers you must supply an [*OAuth token*](https://en.wikipedia.org/wiki/OAuth) *pass*. Generate one [here](https://twitchapps.com/tmi), then add it to your `kameloso.conf` in the `pass` field.
+To connect to Twitch servers you must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass**. Generate one [here](https://twitchapps.com/tmi), then add it to your `kameloso.conf` in the `pass` field.
 
 ```ini
 [IRCBot]
@@ -42,7 +42,7 @@ Streamer123 | !uptime
 Streamer123 | !stop
    kameloso | Broadcast ended. Streamer123 streamed for 1 hour, 42 minutes and 33 secs.
 Streamer123 | !uptime
-   kameloso | Streamer is currently not streaming.
+   kameloso | Streamer123 is currently not streaming.
 
 Streamer123 | !admin list
    kameloso | Current administrator: John, Doe, outOfFavour
@@ -68,7 +68,7 @@ Streamer123 | !vods
 Streamer123 | !github
    kameloso | Build your own kameloso! See https://github.com/zorael/kameloso
 Streamer123 | !commands
-   kameloso | Available commands: !github, !vods, !youtube
+   kameloso | Available commands: !asdf, !github, !vods, !youtube
 Streamer123 | !oneliner del vods
    kameloso | Oneliner !vods removed.
 Streamer123 | !oneliner del github
@@ -76,7 +76,7 @@ Streamer123 | !oneliner del github
 Streamer123 | !vods
 Streamer123 | !github
 Streamer123 | !commands
-   kameloso | Available commands: !asdf, !github
+   kameloso | Available commands: !asdf, !youtube
 
 Streamer123 | !vote 60 snik snek
    kameloso | Voting commenced! Please place your vote for one of: snik, snek (60 seconds)
