@@ -179,6 +179,10 @@ It supports the following commands:
   * `!commands`
 * `admin`: Add or remove administrators who may use the more administrative features of the bot, like registering oneliners.
   * `!admin` `[add|del]` `[nickname]`
+* `enable`: Enables the bot, if it has been disabled with `!disable`.
+  * `!enable`
+* `disable`: Disables the bot, temporarily making it ignore all commands other than `!enable`.
+  * `!disable`
 
 ## webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
