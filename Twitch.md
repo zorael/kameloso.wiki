@@ -45,7 +45,7 @@ Streamer123 | !uptime
    kameloso | Streamer123 is currently not streaming.
 
 Streamer123 | !admin list
-   kameloso | Current administrator: John, Doe, outOfFavour
+   kameloso | Current administrators: John, Doe, outOfFavour
 Streame123  | !admin add NiceGuy
    kameloso | NiceGuy is now an administrator.
 Streamer123 | !admin del outOfFavour
