@@ -1,5 +1,7 @@
 Writing a plugin is very easy and only requires some small knowledge of how IRC events are handled. Refer to the page on `IRCEvent`\[[1]\] for more information on the kind of event *struct* you will be dealing with.
 
+API documentation can be found [here](https://zorael.github.io/kameloso) and [here](http://kameloso.dpldocs.info/kameloso.html).
+
 ## Basic plugin template
 
 A simple starter skeletal plugin would look like the following.
