@@ -97,6 +97,19 @@ Streamer123 | !enable
    kameloso | Streamer bot enabled!
 Streamer123 | !uptime
    kameloso | Streamer123 is currently not streaming.
-```
 
-Feedback and ideas appreciated.
+Streamer123 | !phrase ban I thought what I'd do was, I'd pretend I was one of those deaf-mutes
+   kameloso | New phrase ban added.
+Streamer123 | !phrase ban LUL LUL LUL
+   kameloso | New phrase ban added.
+        Bob | LUL LUL LUL
+-- message has been deleted, reason: Banned phrase --
+        Bob | <timed out, 60 seconds>
+Streamer123 | !phrase list
+   kameloso | Currently banned phrases (1-2 of 2)
+   kameloso | 1: I thought what I'd do was, I'd pretend I was one of those deaf-mutes
+   kameloso | 2: LUL LUL LUL
+Streamer123 | !phrase unban 2
+   kameloso | 1/2 phrase bans removed.
+```
+Feedback and ideas welcome.
