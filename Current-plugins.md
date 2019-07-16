@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2019-01-01. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2019-07-17. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -8,6 +8,21 @@ How to trigger these commands varies based on both the hardcoded definitions of 
 *  `kameloso: help`
 
 The following lists assumes a prefix of `!`.
+
+## Table of contents
+* [admin](#admin)
+* [automode](#automode)
+* [bashquotes](#bashquotes)
+* [chatbot](#chatbot)
+* [help](#help)
+* [notes](#notes)
+* [pipeline](#pipeline)
+* [printer](#printer)
+* [quotes](#quotes)
+* [sedreplace](#sedreplace)
+* [seen](#seen)
+* [twitchbot](#twitchbot)
+* [webtitles](#webtitles)
 
 ## admin
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed.
@@ -65,7 +80,6 @@ It supports the following commands (where `[bot]` is still the current bot nickn
 * `printmodes`: Print all automodes to the local terminal.
   * `[bot]: printmodes`
 * `hello`/`op`: Request automodes to be applied to you, if they weren't for some reason.
-  * `[bot]: hello`
   * `[bot]: op`
 
 ## bashquotes
@@ -141,9 +155,6 @@ It supports the following commands:
 * `reloadquotes`: Reload quotes file, such as after having manually modified it.
   * `[bot]: reloadquotes`
 
-## reddit (superseded)
-The Reddit lookup functionality has been moved into the `webtitles` plugin.
-
 ## sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
@@ -157,8 +168,8 @@ It supports the following commands:
   * `!seen` `[account]`
 * `[bot]: printseen`: Print all seen users to the local terminal, for debugging.
 
-## twitchbot (disabled by default)
-The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch.
+## twitchbot
+The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. It is disabled by default and must be enabled via the configuration file.
 
 It supports the following commands:
 * `start`: Register the channel/streamer as having started streaming.
