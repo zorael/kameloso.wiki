@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2019-07-17. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2019-07-21. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -190,6 +190,8 @@ It supports the following commands:
   * `!commands`
 * `admin`: Add or remove administrators who may use the more administrative features of the bot, like registering oneliners.
   * `!admin` `[add|del]` `[nickname]`
+* `phrase`: Add or remove banned phrases.
+  * `!phrase` `[ban|unban|list|clear]` `[phrase if ban, ban index if unban]` 
 * `enable`: Enables the bot, if it has been disabled with `!disable`.
   * `!enable`
 * `disable`: Disables the bot, temporarily making it ignore all commands other than `!enable`.
