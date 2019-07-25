@@ -24,7 +24,7 @@ Note: a dot `.` **prefix** will not work on Twitch, as it conflicts with Twitch'
 
 ## Twitch bot
 
-There is a basic streamer bot plugin but it is opt-in, both during compilation and at runtime. Build the `twitch` configuration to compile it, and enable it in the configuration file under the `[TwitchBot]` section. If the section doesn't exist, regenerate the file after having compiled with the bot included. (It will not show up when generating the file if the plugin is not compiled in.)
+There is a basic streamer bot plugin but it is opt-in during compilation; build the `twitch` configuration to compile it. Even if built it can be disabled in the configuration file under the `[TwitchBot]` section. If the section doesn't exist, regenerate the file after having compiled with the bot included. (It will not show up when generating the file if the plugin is not compiled in.)
 
 Much but not all of the bot can be used on Twitch servers. Notably there is no point having the Automodes plugin enabled, as modes are not really set in such a way there.
 
