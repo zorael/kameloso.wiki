@@ -116,7 +116,9 @@ Streamer123 | !timer add 100 300 0 Check out $streamer's build at https://some.u
    kameloso | Timer added.
 Streamer123 | !timer add 100 300 150 New VODs are up! https://youtube.com/streamer123
    kameloso | Timer added.
+Streamer123 | !timer add 0 600 0 Join our community at https://discord.gg/高所恐怖症!
+   kameloso | Timer added.
 Streamer123 | !timer del 2
-   kameloso | 1/2 timers removed.
+   kameloso | 1/3 timers removed.
 ```
 Feedback and ideas welcome.
