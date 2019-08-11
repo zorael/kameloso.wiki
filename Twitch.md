@@ -111,5 +111,12 @@ Streamer123 | !phrase list
    kameloso | 2: LUL LUL LUL
 Streamer123 | !phrase unban 2
    kameloso | 1/2 phrase bans removed.
+
+Streamer123 | !timer add 100 300 0 Check out $streamer's build at https://some.url.com/asdf!
+   kameloso | Timer added.
+Streamer123 | !timer add 100 300 150 New VODs are up! https://youtube.com/streamer123
+   kameloso | Timer added.
+Streamer123 | !timer del 2
+   kameloso | 1/2 timers removed.
 ```
 Feedback and ideas welcome.
