@@ -20,7 +20,7 @@ Mind that in many ways Twitch does not behave as a full IRC server. Most common 
 
 See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
 
-Note: a dot `.` **prefix** will not work on Twitch, as it conflicts with Twitch's own commands.
+Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they conflict with Twitch's own commands.
 
 ## Streamer assistant bot
 
@@ -51,6 +51,7 @@ Streame123  | !admin add NiceGuy
 Streamer123 | !admin del outOfFavour
    kameloso | Administrator removed.
 
+(...assuming the Oneliner plugin is enabled...)
 Streamer123 | !commands
    kameloso | There are no commands available right now.
 Streamer123 | !oneliner add asdf I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
