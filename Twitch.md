@@ -31,7 +31,7 @@ Much but not all of the bot can be used on Twitch servers. Notably there is no p
 ### Example use
 
 ```
-Streamer123 joined #streamer123
+kameloso joined #streamer123
 
         Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
