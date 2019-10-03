@@ -62,15 +62,15 @@ Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
    kameloso | Oneliner !vods added.
 Streamer123 | !oneliner add github Build your own kameloso! See https://github.com/zorael/kameloso
    kameloso | Oneliner !github added.
+        Bob | !commands
+   kameloso | Available commands: !asdf, !github, !vods, !youtube
+
         Bob | !youtube
    kameloso | Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
         Bob | !vods
    kameloso | https://twitch.tv/Streamer123/videos
         Bob | !github
    kameloso | Build your own kameloso! See https://github.com/zorael/kameloso
-
-        Bob | !commands
-   kameloso | Available commands: !asdf, !github, !vods, !youtube
 Streamer123 | !oneliner del vods
    kameloso | Oneliner !vods removed.
 Streamer123 | !oneliner del github
