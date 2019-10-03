@@ -33,26 +33,26 @@ Much but not all of the bot can be used on Twitch servers. Notably there is no p
 ```
 Streamer123 joined #streamer123
 
-Streamer123 | !uptime
+        Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
 Streamer123 | !start
    kameloso | Broadcast start registered!
-Streamer123 | !uptime
-   kameloso | Streamer123 has been streaming for 32 minutes and 13 secs.
+        Bob | !uptime
+   kameloso | Streamer123 has been live for 32 minutes and 13 secs.
 Streamer123 | !stop
    kameloso | Broadcast ended. Streamer123 streamed for 1 hour, 42 minutes and 33 secs.
-Streamer123 | !uptime
+        Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
 
-Streamer123 | !admin list
-   kameloso | Current administrators: John, Doe, outOfFavour
-Streame123  | !admin add NiceGuy
-   kameloso | NiceGuy is now an administrator.
-Streamer123 | !admin del outOfFavour
-   kameloso | Administrator removed.
+Streamer123 | !regular list
+   kameloso | Current regulars: John, Doe, outOfFavour
+Streame123  | !regular add NiceGuy
+   kameloso | NiceGuy is now a regular.
+Streamer123 | !regular del outOfFavour
+   kameloso | Regular removed.
 
-(...assuming the Oneliner plugin is enabled...)
-Streamer123 | !commands
+(...assuming the Oneliner plugin is enabled and a prefix of '!'...)
+        Bob | !commands
    kameloso | There are no commands available right now.
 Streamer123 | !oneliner add asdf I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
    kameloso | Oneliner !asdf added.
@@ -62,22 +62,22 @@ Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
    kameloso | Oneliner !vods added.
 Streamer123 | !oneliner add github Build your own kameloso! See https://github.com/zorael/kameloso
    kameloso | Oneliner !github added.
-Streamer123 | !youtube
+        Bob | !youtube
    kameloso | Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
-Streamer123 | !vods
+        Bob | !vods
    kameloso | https://twitch.tv/Streamer123/videos
-Streamer123 | !github
+        Bob | !github
    kameloso | Build your own kameloso! See https://github.com/zorael/kameloso
 
-Streamer123 | !commands
+        Bob | !commands
    kameloso | Available commands: !asdf, !github, !vods, !youtube
 Streamer123 | !oneliner del vods
    kameloso | Oneliner !vods removed.
 Streamer123 | !oneliner del github
    kameloso | Oneliner !github removed.
-Streamer123 | !vods
-Streamer123 | !github
-Streamer123 | !commands
+        Bob | !vods
+        Bob | !github
+        Bob | !commands
    kameloso | Available commands: !asdf, !youtube
 
 Streamer123 | !vote 60 snik snek
@@ -91,25 +91,26 @@ Streamer123 | !vote 60 snik snek
 
 Streamer123 | !disable
    kameloso | Streamer bot disabled.
-Streamer123 | !commands
-Streamer123 | !asdf
-Streamer123 | !uptime
+        Bob | !commands
+        Bob | !asdf
+        Bob | !uptime
+        Bob | !enable
 Streamer123 | !enable
    kameloso | Streamer bot enabled!
-Streamer123 | !uptime
+        Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
 
 Streamer123 | !phrase ban I thought what I'd do was, I'd pretend I was one of those deaf-mutes
    kameloso | New phrase ban added.
-Streamer123 | !phrase ban LUL LUL LUL
+Streamer123 | !phrase ban LUL
    kameloso | New phrase ban added.
         Bob | LUL LUL LUL
--- message has been deleted, reason: Banned phrase --
+              -- message has been deleted --
         Bob | <timed out, 60 seconds>
 Streamer123 | !phrase list
    kameloso | Currently banned phrases (1-2 of 2)
    kameloso | 1: I thought what I'd do was, I'd pretend I was one of those deaf-mutes
-   kameloso | 2: LUL LUL LUL
+   kameloso | 2: LUL
 Streamer123 | !phrase unban 2
    kameloso | 1/2 phrase bans removed.
 
@@ -121,5 +122,17 @@ Streamer123 | !timer add 0 600 0 Join our community at https://discord.gg/高所
    kameloso | Timer added.
 Streamer123 | !timer del 2
    kameloso | 1/3 timers removed.
+
+        Bob | https://youtu.be/2kr7KDCsIws
+              -- message has been deleted --
+   kameloso | @Bob, stop posting links.
+        Bob | <timed out, 60 seconds>
+Streamer123 | !permit Bob
+   kameloso | @Bob; you are now permitted to post a link for 60 seconds.
+        Bob | https://youtu.be/2kr7KDCsIws
+Streamer123 | !regular add Alice
+   kameloso | Alice is now a regular.
+      Alice | https://youtu.be/2kr7KDCsIws
+              -- link allowed --
 ```
 Feedback and ideas welcome.
