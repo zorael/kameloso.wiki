@@ -9,16 +9,18 @@ Open it up and peruse it to get an idea of what settings are available.
 
 [IRCClient]
 nickname                kameloso
-user                    kameloso!
+user                    kameloso
 ident                   NaN
 realName                kameloso IRC bot
-quitReason              beep boop I am a bot
+
+[IRCBot]
 #account
 #password
 #pass
+quitReason              beep boop I am a bot
 admins                  zorael
-homes                   #channel
-#channels
+homes                   #home
+channels                #otherChannel
 
 [IRCServer]
 address                 irc.freenode.net
