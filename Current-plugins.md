@@ -16,6 +16,7 @@ The following lists assumes a prefix of `!`.
 * [chatbot](#chatbot)
 * [help](#help)
 * [notes](#notes)
+* [oneliners](#oneliners)
 * [pipeline](#pipeline)
 * [printer](#printer)
 * [quotes](#quotes)
@@ -116,6 +117,17 @@ It supports the following commands:
   * `[bot]: reloadnotes`
 * `fakejoin`: Fakes someone joining, to see if the note worked.
   * `[bot]: fakejoin` `[account]`
+
+## oneliners
+The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance and assuming a prefix of "`!`") define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be th case.
+
+It supports the following commands:
+* `oneliner`: Add or remove a oneliner.
+  * `!oneliner` `[add|del]` `[trigger]` `[text if adding...]`
+* `commands`: List current oneliners.
+  * `!commands`
+
+This functionality was historically part of the Twitch bot plugin.
 
 ## pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, OSX, ...).
