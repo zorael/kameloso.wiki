@@ -119,7 +119,7 @@ It supports the following commands:
   * `[bot]: fakejoin` `[account]`
 
 ## oneliners
-The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance and assuming a prefix of "`!`") define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be th case.
+The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
