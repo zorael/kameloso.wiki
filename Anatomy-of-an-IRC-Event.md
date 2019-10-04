@@ -5,6 +5,8 @@ Information from the IRC server comes in lines of humanly readable text.
 
 kameloso *parses* those and populates an `IRCEvent` struct, with members containing discrete bits of information gleaned from the server line. It essentially picks those out and sorts them for easier use. Plugins don't have to deal with the raw server strings directly; instead they deal with the event *structs* passed to them. It is an abstraction layer.
 
+These structs are imported from the [dialect](https://github.com/zorael/dialect) project.
+
 ## Layout
 
 ```d
@@ -20,8 +22,15 @@ struct IRCEvent
     string tags;
     uint num;
     int count;
+    int altcount;
     long time;
     string errors;
+
+    version(TwitchSupport)
+    {
+        string emotes;
+        string id;
+    }
 }
 ```
 
@@ -29,15 +38,15 @@ struct IRCEvent
 struct IRCUser
 {
     string nickname;
-    string alias_;
     string ident;
     string address;
     string account;
-    long lastWhois;
+    long updated;
     Class class_;
 
     version(TwitchSupport)
     {
+        string displayName;
         string badges;
         string colour;
     }
@@ -46,7 +55,7 @@ struct IRCUser
 
 ### Member descriptions
 
-The `IRCEvent`:
+The `dialect.defs.IRCEvent`:
 * `type`, or of what *kind* an event is. There is a big table of several hundred total types of events, though most are never really encountered. Event types include things like `CHAN` for channel messages, `QUERY` for private messages, `NICK` for when someone changes their nickname, `TOPIC` when someone chages topic, etc.
 * `raw`, or a copy of the raw server string. This is kept not only for debugging purposes, but because most other string members are *slices* of the raw string.
 * `sender`, an `IRCUser` representing the person from whom the event originated. As an implementation detail this can be a user on the server you're connected to, or the server itself (despite it being an `IRCUser`).
@@ -57,18 +66,20 @@ The `IRCEvent`:
 * `tags`, or the **IRCv3** tags\[1\] that accompany the message. These are prepended before the actual server strings on some servers; mainly Twitch, where they contain information about events like hostings and subsciptions.
 * `num`, or the numeric value of a `NUMERIC` type. Some types don't come in easy human-readable text but rather as a three-figure number, which we parse into something that *is* readable and easy to reason about. The number itself remain in the `num` member.
 * `count`, or a general counter in the context of the event type. On Twitch servers, this can be the number of months in a resub.
+* `altcount`, or just a second, alternative `count`.
 * `time`, or simply a timestamp of when the event triggered.
 * `errors`, or a string with whatever errors were encountered during parsing. In a normal build these are also printed out as they are encountered mid-parsing, but they are also always stored here for other use.
 * `emotes` (version `TwitchSupport`), or a listing of which Twitch emotes are present in the content string.
+* `id` (version `TwitchSupport`), or the alphanumerical *id* of the message on Twitch servers.
 
-The `IRCUser`:
+The `dialect.defs.IRCUser`:
 * `nickname`, simply the nickname of the user in question.
-* `alias_`, or the *display name* of the user. In some cases a user may have an alternative representation, such as with many Twitch events. This is stored here.
 * `ident`, or the Identification protocol (`IDENT`) identifier of the user. The server doesn't have one but all other users do.
 * `address`, or either the hostname or IP of the sender, depending on availability. All users have this, though some network services like `NickServ` may have theirs artificially changed. Some servers also provide *cloaks* that mask your real address, to provide anonymity and to show affiliation with projects. If the `IRCUser` is the server, the server's address is stored here, and the nickname is blank.
 * `account`; what *services account* the user is logged on as. It is the main way for the bot to uniquely identify people.
 * `lastWhois`, or the timestamp when this user was last the target of a server `WHOIS` query.
 * `class_`, or what classifier the user has. It can be `anyone`, which is just anyone. It can also be `whitelist`, `blacklist`, `admin` -- or the special case `special`, where the user is a network service, a member of staff, an administrator, or someone else closely related to the IRC server (based on their address). Services are things like the nickname registration services `NickServ`, `AuthServ` and `Q`.
+* `displayName` (version `TwitchSupport`), the *display name* of the user. On Twitch servers users may have an alternative representation alongside their nicknames, even if it's just the same but cased. This is stored here.
 * `badges` (version `TwitchSupport`), or what Twitch "badges" a user has. Each badge -- for there may be several -- are represented with a single upper- or lowercase character. `B` for broadcaster, `M` for moderator, `S` for subscriber, `P` for Amazon Prime subscriber, etc.
 * `colour` (version `TwitchSupport`), or what colour the sender name should be printed in. This is another thing on Twitch servers, where users are assigned an RGB username colour.
 
@@ -80,7 +91,7 @@ With some exceptions, all string members are *slices* of the `raw` string. A str
 
 For plugins all this means that you will only ever have to deal with being passed `IRCEvent`s. You can easily write together some code that deals with `event.sender`, `event.content`, `event.channel` and so forth, without knowing anything but the mere basics of how IRC communication works.
 
-A skeletal plugin is less than 20 lines of code. You write it as a D module, with top-/module-level functions as you want your implementation to be. Then you merely annotate said functions with what kind of `IRCEvent.Type` you want the function to be triggered on. You don't need to register any callbacks, though you can register *Fibers* to be called on specified `IRCEvent.Type`s.
+A skeletal plugin is 20 lines of code. You write it as a D module, with top-/module-level functions as you want your implementation to be. Then you merely annotate said functions with what kind of `IRCEvent.Type` you want the function to be triggered on. You don't need to register any callbacks, though you can register *Fibers* to be called on specified `IRCEvent.Type`s.
 
 ```d
 module myplugin;
@@ -95,8 +106,8 @@ final class MyPlugin : IRCPlugin
 }
 
 @(IRCEvent.Type.CHAN)
-@BotCommand(NickPolicy.direct, "hello")
 @(ChannelPolicy.any)
+@BotCommand(PrefixPolicy.nickname, "hello")
 void onHello(MyPlugin plugin)
 {
     writeln("Hello world!");
