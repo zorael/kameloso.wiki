@@ -5,7 +5,7 @@ The default location of the file varies between platforms.
 Open it up and peruse it to get an idea of what settings are available.
 
 ```ini
-# kameloso bot config (2019-Jan-11 05:58:56)
+# kameloso v1.4.0 configuration file (2019-Sep-30 01:27:05)
 
 [IRCClient]
 nickname                kameloso
