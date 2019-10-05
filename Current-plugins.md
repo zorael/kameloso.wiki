@@ -39,10 +39,8 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: sudo` `[raw string]`
 * `quit`: Ask the bot to terminate cleanly.
   * `[bot]: quit` `[optional reason]`
-* `addhome`: Add a home directory for the bot to operate in.
-  * `[bot]: addhome` `[channel]`
-* `delhome`: Delete a home directory.
-  * `[bot]: delhome` `[channel]`
+* `home`: Add or remove a home directory for the bot to operate in.
+  * `[bot]: home` `[add|del|list]` `[channel]`
 * `whitelist`: Add an account (or nickname) to the whitelist, to allow them to trigger bot commands gated behind whitelist checks.
   * `[bot]: whitelist` `[account]` (nicknames are looked up to find out account names)
 * `dewhitelist`: Remove an account from the whitelist.
