@@ -41,14 +41,10 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: quit` `[optional reason]`
 * `home`: Add or remove a home directory for the bot to operate in.
   * `[bot]: home` `[add|del|list]` `[channel]`
-* `whitelist`: Add an account (or nickname) to the whitelist, to allow them to trigger bot commands gated behind whitelist checks.
-  * `[bot]: whitelist` `[account]` (nicknames are looked up to find out account names)
-* `dewhitelist`: Remove an account from the whitelist.
-  * `[bot]: dewhitelist` `[account]`
-* `blacklist`: Blacklist an account (or nickname) so they may not trigger the bot.
-  * `[bot]: blacklist` `[account]` (nicknames are looked up to find out account names)
-* `deblacklist`: Remove an account from the blacklist.
-  * `[bot]: deblacklist` `[account]`
+* `whitelist`: Add or remove an account (or nickname) to/from the whitelist of people allowed to trigger bot commands gated behind whitelist checks.
+  * `[bot]: whitelist` `[add|del]` `[account]` (nicknames are looked up to find out account names)
+* `blacklist`: Add or remove an account (or nickname) to/from the blacklist of people who may explicitly not trigger the bot.
+  * `[bot]: blacklist` `[add|del]` `[account]` (nicknames are looked up to find out account names)
 * `resetterm`: Print a terminal reset character to the local terminal, to recover if it has entered binary mode.
   * `[bot]: resetterm`
 * `printraw`: Toggle printing all incoming raw IRC strings.
