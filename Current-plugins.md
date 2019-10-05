@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2019-10-05. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2019-10-06. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -190,8 +190,8 @@ It supports the following commands:
 * `abortvote`/`abortpoll`: Aborts a currently ongoing vote/poll. Results are not published.
   * `!abortvote`
   * `!abortpoll`
-* `admin`: Add or remove administrators who may use the more administrative features of the bot, like registering oneliners.
-  * `!admin` `[add|del]` `[nickname]`
+* `regular`: Add or remove regulars who may be seen as "trusted" and allowed past certain checks, like link and phrase bans.
+  * `!regular` `[add|del]` `[nickname]`
 * `phrase`: Add or remove banned phrases.
   * `!phrase` `[ban|unban|list|clear]` `[phrase if ban, ban index if unban]` 
 * `enable`: Enables the bot, if it has been disabled with `!disable`.
