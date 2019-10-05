@@ -74,7 +74,7 @@ It supports the following commands (where `[bot]` is still the current bot nickn
   * `[bot]: delmodes` `[channel]` `[account]`
 * `printmodes`: Print all automodes to the local terminal.
   * `[bot]: printmodes`
-* `hello`/`op`: Request automodes to be applied to you, if they weren't for some reason.
+* `op`: Request automodes to be applied to you, if they weren't for some reason.
   * `[bot]: op`
 
 ## bashquotes
@@ -82,7 +82,7 @@ The Bash Quotes plugin fetches quotes from `www.bash.org` and displays them in a
 
 It supports the following commands:
 * `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
-  * `!bash`
+  * `!bash` `[optional bash.org quote ID]`
 
 ## chatbot
 The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It is the oldest part of the bot.
@@ -96,7 +96,7 @@ It supports the following commands:
 
 ## help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
-* `help`: Send a list of all* available commands to the requester in a private query message.
+* `help`: Send a list of all* available commands to the requester, in the channel or in a private query message depending on applicability and configuration.
   * `[bot]: help`
 
 ## notes
@@ -109,8 +109,6 @@ It supports the following commands:
   * `[bot]: printnotes`
 * `reloadnotes`: Reload notes from file, such as after having manually modified it.
   * `[bot]: reloadnotes`
-* `fakejoin`: Fakes someone joining, to see if the note worked.
-  * `[bot]: fakejoin` `[account]`
 
 ## oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
@@ -164,7 +162,7 @@ It supports the following commands:
 ## sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
-It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/`, `s#foo#bar#` and `s|foo|bar|`.
+It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/` and similar. It supports a delimiter of `/`, `|`, `#`, `@`, ` `, `_` and `;`, but more can be trivially added.
 
 ## seen
 The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
@@ -172,7 +170,6 @@ The Seen plugin implements `seen` functionality; the ability for someone to quer
 It supports the following commands:
 * `seen`: Query the bot for when a user was last seen.
   * `!seen` `[account]`
-* `[bot]: printseen`: Print all seen users to the local terminal, for debugging.
 
 ## twitchbot
 The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. It is disabled by default and must be enabled via the configuration file.
