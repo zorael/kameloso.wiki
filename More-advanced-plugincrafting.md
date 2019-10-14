@@ -5,7 +5,7 @@ Plugin behaviour, or rather the behaviour of the annotated functions that make u
 ```d
 struct BotCommand
 {
-    NickPolicy policy;
+    PrefixPolicy policy;
     string string_;
 }
 ```
@@ -15,7 +15,7 @@ A *bot command* is the start of a message, delimited with (hardcoded) spaces, co
 ```d
 struct BotRegex
 {
-    NickPolicy policy;
+    PrefixPolicy policy;
     Regex!char engine;
 }
 ```
@@ -23,19 +23,17 @@ struct BotRegex
 A *bot regex* is like a bot command, except it takes a regular expression engine and is applied to the whole message. It can either be supplied a runtime regex engine, or a compile-time engine (`ctRegex!"..."`) for faster matching at the cost of compilation time and compiled binary size.
 
 ### Bot nickname prefixing commands
-`NickPolicy` is for when you want the bot's nickname to be part of your command. With it you can control whether that is required or optional. It has five settings;
+`PrefixPolicy` decides how a string must start for it to be considered a command. It has five settings;
 
-* `ignored` means no detection for a bot nick prefix should be performed.
-* `direct` means the command should start with the *command prefix*, as configured in the configuration file under `[Core]`. The default is `!`, allowing for commands like `!hello`.
-* `optional` means it is allowed; the bot nick prefix doesn't *need* to be there, but if it is then it is correctly sliced off the content. Then you can continue to deal with `event.content` without it being prefixed with `kameloso:` (or whatever the bot's nickname is set to).
-* `required` means it requires the bot nick prefix and the function will not trigger without it, except when targetted directly to the bot in `QUERY` events, where it is optional.
-* `hardRequired` means the bot nick prefix is always required, even in `QUERY`.
+* `direct` means there is no special start required, "hello" will match "hello".
+* `prefixed` means the command should start with the *command prefix*, as configured in the configuration file under `[Core]`. The default is `!`, allowing for commands like `!hello`.
+* `nickname` means it requires the bot nickname as prefix (`kameloso: hello`) and the function will not trigger without it -- except when targetted directly to the bot in `QUERY` events, where it is optional.
 
 As such we can annotate a function that requires a string to be prefixed with the bot nickname, plus a command to control behaviour.
 
 ```d
 @(IRCEvent.Type.CHAN)
-@BotCommand(NickPolicy.required, "hello")
+@BotCommand(PrefixPolicy.nickname, "hello")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
@@ -47,7 +45,7 @@ The above would be triggered by saying `kameloso: hello`.
 
 ```d
 @(IRCEvent.Type.CHAN)
-@BotCommand(NickPolicy.direct, "hello")
+@BotCommand(PrefixPolicy.prefixed, "hello")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
@@ -59,7 +57,7 @@ With `NickPolicy.direct` the above would be triggered by saying `!hello`, assumi
 
 ```d
 @(IRCEvent.Type.CHAN)
-@BotRegex(NickPolicy.required, ctRegex!"\bhello\b")
+@BotRegex(PrefixPolicy.direct, ctRegex!"\bhello\b")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
@@ -69,7 +67,7 @@ void onHello(MyPlugin plugin, const IRCEvent event)
 
 Expressed as a regular expression, the above would be triggered if a message contained the word `hello`. You can replace the use of `ctRegex` with `.regex` if you want to use the runtime engine instead of the compile-time one.
 
-`@BotRegex(NickPrefixPolicy.required, "\bhello\b".regex)`
+`@BotRegex(PrefixPolicy.direct, "\bhello\b".regex)`
 
 See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expression.html) as well as the [Phobos page on std.regex](https://dlang.org/phobos/std_regex.html) for more information about crafting expressions.
 
@@ -79,6 +77,7 @@ The `PrivilegeLevel` UDA filters whether a user can access a function based on *
 
 * `admin`, or you; the bot's administrator(s).
 * `whitelist`, or someone in your whitelist class list.
+* `registered`, or anyone logged onto *services* (where possible).
 * `anyone`, or simply everyone, but will still do account lookups.
 * `ignore`, which will skip all checks.
 
@@ -87,7 +86,7 @@ Much like with the `BotCommand` and `BotRegex` UDAs but with sender being filter
 ```d
 @(IRCEvent.Type.CHAN)
 @(PrivilegeLevel.whitelist)  // <--
-@BotCommand(NickPrefixPolicy.required, "hello")
+@BotCommand(PrefixPolicy.nickname, "hello")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
@@ -127,22 +126,22 @@ In `plugins/admin.d`:
 @(IRCEvent.Type.CHAN)
 @(IRCEvent.Type.QUERY)
 @(PrivilegeLevel.admin)
-@BotCommand(NickPolicy.required, "sudo")
+@BotCommand(PrefixPolicy.nickname, "sudo")
 void onCommandSudo(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
-This triggers on `CHAN` and `QUERY` events, only when sent by an `admin`, with a `required` bot prefix (`kameloso:`) only in `CHAN` events, and with the command string `sudo`.
+This triggers on `CHAN` and `QUERY` events, only when sent by an `admin`, with a `nickname` bot prefix (`kameloso: `) only in `CHAN` events, and with the command string `sudo`.
 
 In `plugins/chatbot.d`:
 
 ```d
 @(IRCEvent.Type.CHAN)
 @(PrivilegeLevel.whitelist)
-@BotCommand(NickPolicy.required, "8ball")
+@BotCommand(PreixPolicy.prefixed, "8ball")
 void onCommand8ball(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
-This triggers only on `CHAN` events sent by someone in your `whitelist`, with a `required` bot prefix and the command string `8ball`.
+This triggers only on `CHAN` events sent by someone in your `whitelist`, with a `prefixed` command prefix and the command string `8ball`.
 
 In `plugins/webtitles.d`, and note no `BotCommand`:
 
