@@ -32,7 +32,7 @@ void onQuery(MyPlugin plugin, const IRCEvent event)
 
 Compiled and restarted, the event handler we *mixed in* into your `IRCPlugin` will now automatically dispatch any incoming `QUERY` events to your new function. You can have several type annotations on the same function to have them trigger on several different events. You can also share type annotations with other functions in your plugin module; they will be executed in the order of their definitions, *assuming* you also add the UDA `@(Chainable)` to them. Else it will stop after executing the first matching function.
 
-There are a few more kinds of annotations available. Please see the wiki page on [more advanced plugins](https://github.com/zorael/kameloso/wiki/More-advanced-plugins).
+There are a few more kinds of annotations available. Please see the wiki page on [more advanced plugins](https://github.com/zorael/kameloso/wiki/More-advanced-plugincrafting).
 
 ## Awareness
 
