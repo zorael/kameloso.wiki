@@ -8,7 +8,7 @@ A simple starter skeletal plugin would look like the following.
 
 ```d
 import kameloso.plugins.common;
-import kameloso.ircdefs;
+import dialect.defs;
 
  final class MyPlugin : IRCPlugin
  {
