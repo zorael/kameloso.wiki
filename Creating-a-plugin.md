@@ -22,7 +22,7 @@ To get it to actually do something, create some functions and *annotate* them wi
 
 ```d
 @(IRCEvent.Type.QUERY)
-void onQuery(const IRCEvent event)
+void onQuery(MyPlugin plugin, const IRCEvent event)
 {
     writeln("I received a QUERY!");
     writeln("It was from: ", event.sender.nickname);
