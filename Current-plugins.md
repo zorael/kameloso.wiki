@@ -1,11 +1,11 @@
-This is a list of the current plugins as of 2019-10-06. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-03-14. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
-How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. All of the Admin plugin requires this. Feedback appreciated if it feels awkward.
+How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
 *  `kameloso: sudo PRIVMSG #channel :Hello, world!`
-*  `kameloso: help`
+*  `kameloso: users`
 
 The following lists assumes a prefix of `!`.
 
@@ -26,13 +26,14 @@ The following lists assumes a prefix of `!`.
 * [webtitles](#webtitles)
 
 ## admin
-This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed.
+This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed, but then some changes would only be possible to change by manually editing resource files. Some commands are only available if the program was compiled in debug mode.
 
 It supports the following commands (where `[bot]` is the bot's current nickname):
 * `user`: Query the bot for information about a user, output to the local terminal.
   * `[bot]: user` `[nickname]`
 * `save`/`writeconfig`: Save current configuration to disk.
   * `[bot]: save`
+  * `[bot]: writeconfig`
 * `users`: Query the bot for information about all users known to the Admin plugin, output to the local terminal.
   * `[bot]: users`
 * `sudo`: Send a text string to the server (knowledge of IRC server strings necessary).
@@ -40,19 +41,26 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `quit`: Ask the bot to terminate cleanly.
   * `[bot]: quit` `[optional reason]`
 * `home`: Add or remove a home directory for the bot to operate in.
-  * `[bot]: home` `[add|del|list]` `[channel]`
+  * `!home` `add` `[channel]`
+  * `!home` `del` `[channel]`
+  * `!home` `list`
+* `operator`: Add or remove an account (or nickname) to/from the list of operators/moderators allowed to trigger bot commands gated behind operator checks.
+  * `!operator` `add` `[account or nickname]`
+  * `!operator` `del` `[account or nickname]`
 * `whitelist`: Add or remove an account (or nickname) to/from the whitelist of people allowed to trigger bot commands gated behind whitelist checks.
-  * `[bot]: whitelist` `[add|del]` `[account]` (nicknames are looked up to find out account names)
+  * `!whitelist` `add` `[account or nickname]`
+  * `!whitelist` `del` `[account or nickname]`
 * `blacklist`: Add or remove an account (or nickname) to/from the blacklist of people who may explicitly not trigger the bot.
-  * `[bot]: blacklist` `[add|del]` `[account]` (nicknames are looked up to find out account names)
+  * `!blacklist` `add` `[account or nickname]`
+  * `!blacklist` `del` `[account or nickname]`
 * `resetterm`: Print a terminal reset character to the local terminal, to recover if it has entered binary mode.
   * `[bot]: resetterm`
 * `printraw`: Toggle printing all incoming raw IRC strings.
   * `[bot]: printraw`
 * `printbytes`: Toggle printing all incoming IRC messages split into bytes, for diagnostics.
   * `[bot]: printbytes`
-* `asserts`: Toggle formatting assert blocks for all incoming IRC events, for copy/pasting into unit tests.
-  * `[bot]: asserts`
+* `printasserts`: Toggle formatting assert blocks for all incoming IRC events, for copy/pasting into unit tests.
+  * `[bot]: printasserts`
 * `join`: Tell the bot to join a channel (but not set it as a home).
   * `[bot]: join` `[channel]`
 * `part`: Tell the bot to part from a channel.
@@ -63,19 +71,26 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: auth`
 * `status`: Query the bot for some basic internal bot status, output to the local terminal.
   * `[bot]: status`
+* `reload`: Forced plugins to *reload*. What that does is up to implementation.
+  * `!reload`
+* `summary`: Tells the bot to print a connection summary to the local terminal.
+  * `[bot]: summary`
+* `bus`: Sends an internal bus message to plugins.
+  * `[bot]: bus` `[message header]` `[optional content...]`
 
 ## automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
 
 It supports the following commands (where `[bot]` is still the current bot nickname):
 * `addmode`: Add an automode definition for an account in a channel.
-  * `[bot]: addmode` `[channel]` `[+mode]` `[account]`
+  * `!addmode` `[channel]` `[+mode]` `[account]`
 * `delmodes`/`clearmodes`: Clear an automode definition for an account in a channel.
-  * `[bot]: delmodes` `[channel]` `[account]`
+  * `!delmodes` `[channel]` `[account]`
+  * `!clearmodes` `[channel]` `[account]`
 * `printmodes`: Print all automodes to the local terminal.
   * `[bot]: printmodes`
 * `op`: Request automodes to be applied to you, if they weren't for some reason.
-  * `[bot]: op`
+  * `!op`
 
 ## bashquotes
 The Bash Quotes plugin fetches quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID.
@@ -97,7 +112,7 @@ It supports the following commands:
 ## help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
 * `help`: Send a list of all* available commands to the requester, in the channel or in a private query message depending on applicability and configuration.
-  * `[bot]: help`
+  * `!help`
 
 ## notes
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
@@ -115,7 +130,8 @@ The Oneliners plugin listens for custom commands and replies with preset lines. 
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
-  * `!oneliner` `[add|del]` `[trigger]` `[text if adding...]`
+  * `!oneliner` `add` `[trigger]` `[text...]`
+  * `!oneliner` `del` `[trigger]`
 * `commands`: List current oneliners.
   * `!commands`
 
@@ -131,7 +147,7 @@ $ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.freenode.net
 $ echo ':admin status' > kameloso@irc.freenode.net
 $ echo ':admin user harbl' > kameloso@irc.freenode.net
 $ echo ':admin save' > kameloso@irc.freenode.net
-$ echo ':admin set printer.filterVerbose=false' > kameloso@irc.freenode.net
+$ echo ':admin set printer.filterMost=false' > kameloso@irc.freenode.net
 [...]
 ```
 
@@ -187,14 +203,22 @@ It supports the following commands:
 * `abortvote`/`abortpoll`: Aborts a currently ongoing vote/poll. Results are not published.
   * `!abortvote`
   * `!abortpoll`
-* `regular`: Add or remove regulars who may be seen as "trusted" and allowed past certain checks, like link and phrase bans.
-  * `!regular` `[add|del]` `[nickname]`
 * `phrase`: Add or remove banned phrases.
-  * `!phrase` `[ban|unban|list|clear]` `[phrase if ban, ban index if unban]` 
+  * `!phrase` `ban` `[phrase...]`
+  * `!phrase` `unban` `[phrase index]` 
+  * `!phrase` `list` `[optional phrase index starting number]`
+  * `!phrase` `clear`
 * `enable`: Enables the bot, if it has been disabled with `!disable`.
   * `!enable`
 * `disable`: Disables the bot, temporarily making it ignore all commands other than `!enable`.
   * `!disable`
+* `permit`: Allows a user to paste a link for the next 60 seconds, if this is not allowed.
+  * `!permit` `[nickname]`
+* `timer`: Adds to, removes from or clears the list of timered announcements. These are sent occasionally and can be used to advertise about social media, etc.
+  * `timer` `add` `[message threshold]` `[time threshold]` `[stagger seconds]` `[timer text]`
+  * `timer` `del` `[timer index]`
+  * `timer` `list` `[optional timer index starting number]`
+  * `timer` `clear`
 
 ## webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
