@@ -124,7 +124,7 @@ Streamer123 | !permit Bob
    kameloso | @Bob; you are now permitted to post a link for 60 seconds.
         Bob | https://youtu.be/2kr7KDCsIws
 Streamer123 | !whitelist add Alice
-   kameloso | whitelisted alice.
+   kameloso | whitelisted Alice.
       Alice | https://youtu.be/2kr7KDCsIws
               -- link allowed --
 ```
