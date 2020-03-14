@@ -44,13 +44,6 @@ Streamer123 | !stop
         Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
 
-Streamer123 | !regular list
-   kameloso | Current regulars: John, Doe, outOfFavour
-Streame123  | !regular add NiceGuy
-   kameloso | NiceGuy is now a regular.
-Streamer123 | !regular del outOfFavour
-   kameloso | Regular removed.
-
 (...assuming the Oneliner plugin is enabled and a prefix of '!'...)
         Bob | !commands
    kameloso | There are no commands available right now.
@@ -130,8 +123,8 @@ Streamer123 | !timer del 2
 Streamer123 | !permit Bob
    kameloso | @Bob; you are now permitted to post a link for 60 seconds.
         Bob | https://youtu.be/2kr7KDCsIws
-Streamer123 | !regular add Alice
-   kameloso | Alice is now a regular.
+Streamer123 | !operator add Alice
+   kameloso | operatored alice.
       Alice | https://youtu.be/2kr7KDCsIws
               -- link allowed --
 ```
