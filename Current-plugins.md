@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-03-14. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-03-20. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -44,15 +44,18 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `!home` `add` `[channel]`
   * `!home` `del` `[channel]`
   * `!home` `list`
-* `operator`: Add or remove an account (or nickname) to/from the list of operators/moderators allowed to trigger bot commands gated behind operator checks.
+* `operator`: List, add or remove an account (or nickname) to/from the list of operators/moderators allowed to trigger bot commands gated behind operator checks.
   * `!operator` `add` `[account or nickname]`
   * `!operator` `del` `[account or nickname]`
-* `whitelist`: Add or remove an account (or nickname) to/from the whitelist of people allowed to trigger bot commands gated behind whitelist checks.
+  * `!operator` `list`
+* `whitelist`: List, add or remove an account (or nickname) to/from the whitelist of people allowed to trigger bot commands gated behind whitelist checks.
   * `!whitelist` `add` `[account or nickname]`
   * `!whitelist` `del` `[account or nickname]`
-* `blacklist`: Add or remove an account (or nickname) to/from the blacklist of people who may explicitly not trigger the bot.
+  * `!whitelist` `list`
+* `blacklist`: List, add or remove an account (or nickname) to/from the blacklist of people who may explicitly not trigger the bot.
   * `!blacklist` `add` `[account or nickname]`
   * `!blacklist` `del` `[account or nickname]`
+  * `!blacklist` `list`
 * `resetterm`: Print a terminal reset character to the local terminal, to recover if it has entered binary mode.
   * `[bot]: resetterm`
 * `printraw`: Toggle printing all incoming raw IRC strings.
