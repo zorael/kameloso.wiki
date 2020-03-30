@@ -8,7 +8,7 @@ Plugins will only ever have to deal with being passed `IRCEvent`s. Given an `IRC
 
 A skeletal plugin is 20 lines of code. You write it as a D module, with module-level functions as you want your implementation to be. Then you merely annotate said functions with what kind of `IRCEvent.Type` you want the function to be triggered on. You don't need to register any callbacks, though you can register *Fibers* to be called on specified `IRCEvent.Type`s.
 
-The below plugin (or the `onHello` function of it) triggers on the message "!hello".
+The below plugin (or the `onHello` function of it) triggers on the message "!hello":
 
 ```d
 module myplugin;
@@ -24,7 +24,7 @@ final class MyPlugin : IRCPlugin
 
 @(IRCEvent.Type.CHAN)
 @(PrivilegeLevel.ignore)
-@BotCommand(PrefixPolicy.nickname, "hello")
+@BotCommand(PrefixPolicy.prefixed, "hello")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
     chan(plugin.state, event.channel, "Hello World!");
