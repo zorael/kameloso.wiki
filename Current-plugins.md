@@ -90,20 +90,11 @@ It supports the following commands (where `[bot]` is still the current bot nickn
 * `delmodes`/`clearmodes`: Clear an automode definition for an account in a channel.
   * `!delmodes` `[channel]` `[account]`
   * `!clearmodes` `[channel]` `[account]`
-* `printmodes`: Print all automodes to the local terminal.
-  * `[bot]: printmodes`
 * `op`: Request automodes to be applied to you, if they weren't for some reason.
   * `!op`
 
-## bashquotes
-The Bash Quotes plugin fetches quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID.
-
-It supports the following commands:
-* `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
-  * `!bash` `[optional bash.org quote ID]`
-
 ## chatbot
-The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It is the oldest part of the bot.
+The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
 
 It supports the following commands:
 * `say`/`echo`: Repeat text. Amazing.
@@ -111,6 +102,8 @@ It supports the following commands:
   * `!echo` `[text...]`
 * `8ball`: Generate an 8-ball response.
   * `!8ball`
+* `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
+  * `!bash` `[optional bash.org quote ID]`
 
 ## help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
