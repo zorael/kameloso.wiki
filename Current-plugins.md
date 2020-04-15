@@ -162,12 +162,8 @@ The Quotes plugin provides the ability to save and replay user quotes.
 These are not currently automatically replayed, such as when a user joins, but can rather be actively queried by use of the `quote` verb.
 
 It supports the following commands:
-* `quote`: Fetch and echo a quote for a specified user.
-  * `!quote` `[account]`
-* `addquote`: Add a new quote for a specified user.
-  * `!addquote` `[account]` `[text...]`
-* `printquotes`: Print all available quotes to the local terminal, for debugging.
-  * `[bot]: printquotes`
+* `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
+  * `!quote` `[account]` `[new quote]`
 * `reloadquotes`: Reload quotes file, such as after having manually modified it.
   * `[bot]: reloadquotes`
 
