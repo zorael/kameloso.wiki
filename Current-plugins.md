@@ -116,8 +116,6 @@ The Notes plugin allows people to leave messages to each other, for offline comm
 It supports the following commands:
 * `note`: Leave a note to a user, to be replayed when they come online.
   * `!note` `[account]` `[text...]`
-* `printnotes`: Print all queued notes to the local terminal.
-  * `[bot]: printnotes`
 * `reloadnotes`: Reload notes from file, such as after having manually modified it.
   * `[bot]: reloadnotes`
 
