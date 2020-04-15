@@ -74,7 +74,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: auth`
 * `status`: Query the bot for some basic internal bot status, output to the local terminal.
   * `[bot]: status`
-* `reload`: Forced plugins to *reload*. What that does is up to implementation.
+* `reload`: Forces plugins to *reload*. What that does is up to implementation.
   * `!reload`
 * `summary`: Tells the bot to print a connection summary to the local terminal.
   * `[bot]: summary`
@@ -85,11 +85,10 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
 
 It supports the following commands (where `[bot]` is still the current bot nickname):
-* `addmode`: Add an automode definition for an account in a channel.
-  * `!addmode` `[channel]` `[+mode]` `[account]`
-* `delmodes`/`clearmodes`: Clear an automode definition for an account in a channel.
-  * `!delmodes` `[channel]` `[account]`
-  * `!clearmodes` `[channel]` `[account]`
+* `automode`: Add new, list existing or clear all automodes for a user, in the context of the current channel.
+  * `!automode` `add` `[account]` `[mode]`
+  * `!automode` `clear` `[account]`
+  * `!automode` `list`
 * `op`: Request automodes to be applied to you, if they weren't for some reason.
   * `!op`
 
@@ -161,6 +160,7 @@ These are not currently automatically replayed, such as when a user joins, but c
 
 It supports the following commands:
 * `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
+  * `!quote` `[account]`
   * `!quote` `[account]` `[new quote]`
 * `reloadquotes`: Reload quotes file, such as after having manually modified it.
   * `[bot]: reloadquotes`
