@@ -84,7 +84,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 ## automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
 
-It supports the following commands (where `[bot]` is still the current bot nickname):
+It supports the following commands:
 * `automode`: Add new, list existing or clear all automodes for a user, in the context of the current channel.
   * `!automode` `add` `[account]` `[mode]`
   * `!automode` `clear` `[account]`
@@ -96,7 +96,7 @@ It supports the following commands (where `[bot]` is still the current bot nickn
 The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
 
 It supports the following commands:
-* `say`/`echo`: Repeat text. Amazing.
+* `say`/`echo`: Repeats text. Amazing.
   * `!say` `[text...]`
   * `!echo` `[text...]`
 * `8ball`: Generate an 8-ball response.
