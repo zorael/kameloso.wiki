@@ -12,7 +12,6 @@ The following lists assumes a prefix of `!`.
 ## Table of contents
 * [admin](#admin)
 * [automode](#automode)
-* [bashquotes](#bashquotes)
 * [chatbot](#chatbot)
 * [help](#help)
 * [notes](#notes)
