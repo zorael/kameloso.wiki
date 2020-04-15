@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-04-10. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-04-15. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -23,6 +23,7 @@ The following lists assumes a prefix of `!`.
 * [sedreplace](#sedreplace)
 * [seen](#seen)
 * [twitchbot](#twitchbot)
+* [votes](#votes)
 * [webtitles](#webtitles)
 
 ## admin
@@ -193,12 +194,6 @@ It supports the following commands:
   * `!stop`
 * `uptime`: Query the bot for how long the stream has ben ongoing.
   * `!uptime`
-* `vote`/`poll`: Instigate a vote between two or more options.
-  * `!vote` `[duration]` `option1` `option2` `option3` `[...]`
-  * `!poll` `[duration]` `option1` `option2` `option3` `[...]`
-* `abortvote`/`abortpoll`: Aborts a currently ongoing vote/poll. Results are not published.
-  * `!abortvote`
-  * `!abortpoll`
 * `phrase`: Add or remove banned phrases.
   * `!phrase` `ban` `[phrase...]`
   * `!phrase` `unban` `[phrase index]` 
@@ -215,6 +210,17 @@ It supports the following commands:
   * `timer` `del` `[timer index]`
   * `timer` `list` `[optional timer index starting number]`
   * `timer` `clear`
+
+## votes
+The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
+
+It supports the following commands:
+* `vote`/`poll`: Instigate a vote between two or more options.
+  * `!vote` `[duration]` `option1` `option2` `option3` `[...]`
+  * `!poll` `[duration]` `option1` `option2` `option3` `[...]`
+* `abortvote`/`abortpoll`: Aborts a currently ongoing vote/poll. Results are not published.
+  * `!abortvote`
+  * `!abortpoll`
 
 ## webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
