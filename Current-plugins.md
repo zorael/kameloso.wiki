@@ -74,7 +74,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: auth`
 * `status`: Query the bot for some basic internal bot status, output to the local terminal.
   * `[bot]: status`
-* `reload`: Forces plugins to *reload*. What that does is up to implementation.
+* `reload`: Forces plugins to *reload*. What that does is up to implementation, but generally they reload resources from disk.
   * `!reload`
 * `summary`: Tells the bot to print a connection summary to the local terminal.
   * `[bot]: summary`
