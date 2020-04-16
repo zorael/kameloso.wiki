@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-04-15. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-04-16. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -115,8 +115,6 @@ The Notes plugin allows people to leave messages to each other, for offline comm
 It supports the following commands:
 * `note`: Leave a note to a user, to be replayed when they come online.
   * `!note` `[account]` `[text...]`
-* `reloadnotes`: Reload notes from file, such as after having manually modified it.
-  * `[bot]: reloadnotes`
 
 ## oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
@@ -162,13 +160,12 @@ It supports the following commands:
 * `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
   * `!quote` `[account]`
   * `!quote` `[account]` `[new quote]`
-* `reloadquotes`: Reload quotes file, such as after having manually modified it.
-  * `[bot]: reloadquotes`
 
 ## sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
 It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/` and similar. It supports a delimiter of `/`, `|`, `#`, `@`, ` `, `_` and `;`, but more can be trivially added.
+    //File(filename, "w").writeln(JSONValue(resource).toPrettyString);
 
 ## seen
 The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
