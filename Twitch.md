@@ -6,8 +6,8 @@ To connect to Twitch servers you must supply an [OAuth token](https://en.wikiped
 [IRCBot]
 nickname            twitchaccount
 pass                oauth:the50letteroauthstringgoeshere
-homes               #twitchaccount
-channels            #streamer1,#streamer2,#streamer3
+homeChannels        #twitchaccount
+guestChannels       #streamer1,#streamer2,#streamer3
 
 [IRCServer]
 address             irc.chat.twitch.tv
@@ -75,7 +75,8 @@ Streamer123 | !oneliner del github
         Bob | !commands
    kameloso | Available commands: !asdf, !youtube
 
-Streamer123 | !vote 60 snik snek
+(...assuming the Votes plugin is enabled and a prefix of '!'...)
+Streamer123 | !poll 60 snik snek
    kameloso | Voting commenced! Please place your vote for one of: snik, snek (60 seconds)
         Bob | snik
       Alice | snek
