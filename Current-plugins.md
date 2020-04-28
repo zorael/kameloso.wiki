@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-04-16. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-04-28. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
