@@ -205,11 +205,10 @@ It supports the following commands:
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
 
 It supports the following commands:
-* `vote`/`poll`: Instigate a vote between two or more options, or stops an ongoing one. Pass `abort` to stop.
-  * `!vote` `[duration]` `option1` `option2` `option3` `[...]`
+* `poll`: Instigate a vote between two or more options, or stops an ongoing one. Pass `abort` to abort, or `end` to end early (and show results).
   * `!poll` `[duration]` `option1` `option2` `option3` `[...]`
-  * `!vote` `abort`
   * `!poll` `abort`
+  * `!poll` `end`
 
 ## webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
