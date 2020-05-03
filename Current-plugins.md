@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-04-28. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-05-03. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
 
 In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
 
@@ -80,6 +80,8 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: summary`
 * `bus`: Sends an internal bus message to plugins.
   * `[bot]: bus` `[message header]` `[optional content...]`
+* `cycle`: Cycles a channel (parting it and rejoining it immediately afterwards.
+  * `[bot]: cycle` `[optional channel]` `[optional join key]`
 
 ## automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
@@ -196,10 +198,12 @@ It supports the following commands:
 * `permit`: Allows a user to paste a link for the next 60 seconds, if this is not allowed.
   * `!permit` `[nickname]`
 * `timer`: Adds to, removes from or clears the list of timered announcements. These are sent occasionally and can be used to advertise about social media, etc.
-  * `timer` `add` `[message threshold]` `[time threshold]` `[stagger seconds]` `[timer text]`
-  * `timer` `del` `[timer index]`
-  * `timer` `list` `[optional timer index starting number]`
-  * `timer` `clear`
+  * `!timer` `add` `[message threshold]` `[time threshold]` `[stagger seconds]` `[timer text]`
+  * `!timer` `del` `[timer index]`
+  * `!timer` `list` `[optional timer index starting number]`
+  * `!timer` `clear`
+* `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
+  * `!followage` `[optional username]`
 
 ## votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
