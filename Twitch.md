@@ -28,6 +28,8 @@ There is a basic streamer assistant bot plugin but it is opt-in during compilati
 
 Much but not all of the bot can be used on Twitch servers. Notably there is no point having the Automodes plugin enabled, as modes are not really set in such a way there.
 
+Note: To use some commands (currently only the `!followage` command) you need a Twitch API key, which you can get by registering the application [here](https://dev.twitch.tv/console/apps/create). Then simply enter the key in the configuration file; `apiKey` under `[TwitchBot]`. The majority of the plugin will work just fine without it, though.
+
 **Please make the bot a moderator to prevent its messages from being as aggressively rate-limited.**
 
 ### Example use
@@ -130,5 +132,10 @@ Streamer123 | !whitelist add Alice
    kameloso | whitelisted Alice.
       Alice | https://youtu.be/2kr7KDCsIws
               -- link allowed --
+
+        Bob | !followage
+   kameloso | You have been a follower for 31 weeks, 4 hours and 22 minutes, since September 2019.
+        Bob | !followage alice
+   kameloso | Alice has been a follower for 1 week, 1 hour and 1 minute, since April 2019.
 ```
 Feedback and ideas welcome.
