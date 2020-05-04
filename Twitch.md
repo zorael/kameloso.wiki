@@ -28,7 +28,7 @@ There is a basic streamer assistant bot plugin but it is opt-in during compilati
 
 Much but not all of the bot can be used on Twitch servers. Notably there is no point having the Automodes plugin enabled, as modes are not really set in such a way there.
 
-Note: To use some commands (currently only the `!followage` command) you need a Twitch API key, which you can get by registering the application [here](https://dev.twitch.tv/console/apps/create). Give it an address of `https://localhost`, then simply enter the key in the configuration file; `apiKey` under `[TwitchBot]`.  Mind that the majority of the plugin will work just fine without it.
+Note: To use some commands (currently only the `!followage` command) you need a Twitch API key, which you can get by registering the application [here](https://dev.twitch.tv/console/apps/create). Give it an address of `https://localhost`, then simply enter the produced key in the configuration file; `apiKey` under `[TwitchBot]`. The majority of the plugin will work just fine without it, so it's far from a necessity.
 
 **Please make the bot a moderator to prevent its messages from being as aggressively rate-limited.**
 
