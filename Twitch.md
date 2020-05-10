@@ -1,20 +1,37 @@
 ## Connecting
 
-To connect to Twitch servers you must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass**. Generate one [here](https://twitchapps.com/tmi), then add it to your `kameloso.conf` in the `pass` field.
+To connect to Twitch servers must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass** (not password). These authorisation tokens are unique to your user paired with the application in question. By extension, this is something that must be done separately for each and every program you want to use that wants to access Twitch.
+
+Run the bot with `--set twitchbot.keyGenerationMode` to start the captive process of generating one. It will open a browser window, in which you are asked to log onto Twitch *on Twitch's own servers*. Verify this by checking the page address; it should end with `twitch.tv`, with the little lock symbol showing the connection is secure.
+
+> Note: At no point is the bot privy to your login credentials! The logging-in is wholly done on Twitch's own servers, and no information is sent to any third parties. The code that deals with this is open for audit; [`onCAPImpl` in `twitchbot/apifeatures.d`](source/kameloso/plugins/twitchbot/apifeatures.d)
+
+After entering your login and password and clicking `Authorize`, you will be redirected to an empty "this site can't be reached" page. Copy the URL address of it and paste it into the terminal, when asked. It will parse the address, extract your authorisation token, and offer to save it to the `kameloso.conf` configuration file.
+
+If you prefer to generate the token manually, here is the URL you need to follow. The only thing the generation process does is open it for you, and help with saving the end key to disk.
+
+```
+https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=tjyryd2ojnqr8a51ml19kn1yi2n0v1&redirect_uri=http://localhost&scope=channel:moderate+chat:edit+chat:read+whispers:edit+whispers:read+channel:read:subscriptions+bits:read+user:edit:broadcast+channel_editor
+```
 
 ```ini
+[IRCClient]
+nickname            yourtwitchaccount
+user                ignored
+realName            likewise
+
 [IRCBot]
-nickname            twitchaccount
-pass                oauth:the50letteroauthstringgoeshere
-homeChannels        #twitchaccount
+#account
+#password
+pass                oauth:personalaccesstokengoeshere
+admins              otheraccount
+homeChannels        #yourtwitchaccount,#otheraccount
 guestChannels       #streamer1,#streamer2,#streamer3
 
 [IRCServer]
 address             irc.chat.twitch.tv
 port                6667
 ```
-
-> `pass` is not the same as `password`. It is supplied very early during login (or *registration*) to allow you to connect -- even before negotiating username and nickname, which is otherwise the very first thing to happen. `password` is something that is sent to a services bot (like `NickServ` or `AuthServ`) after registration has finished and you have successfully logged onto the server. (Only in the case of SASL authentication is `password` used during registration.)
 
 Mind that in many ways Twitch does not behave as a full IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. Participants in a channel are not always enumerated upon joining one, and you cannot query the server for the list. You cannot ask the server for information about a single user either. You cannot readily trust who is **+o** and who isn't, as it will oscillate to **-o** at irregular intervals. You can also only join channels for which a corresponding Twitch user account exists.
 
@@ -27,8 +44,6 @@ Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they co
 There is a basic streamer assistant bot plugin but it is opt-in during compilation; build the `twitch` configuration to compile it. Even if built it can be disabled in the configuration file under the `[TwitchBot]` section. If the section doesn't exist, regenerate the file after having compiled with the bot included. (It will not show up when generating the file if the plugin is not compiled in.)
 
 Much but not all of the bot can be used on Twitch servers. Notably there is no point having the Automodes plugin enabled, as modes are not really set in such a way there.
-
-Note: To use some commands (currently only the `!followage` command) you need a Twitch API key, which you can get by registering the application [here](https://dev.twitch.tv/console/apps/create). Give it an address of `https://localhost`, then simply enter the produced key in the configuration file; `apiKey` under `[TwitchBot]`. The majority of the plugin will work just fine without it, so it's far from a necessity.
 
 **Please make the bot a moderator to prevent its messages from being as aggressively rate-limited.**
 
