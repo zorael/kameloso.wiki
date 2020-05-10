@@ -1,13 +1,13 @@
-This is a list of the current plugins as of 2020-05-03. It is not automatically generated, so some commands may be missing. Furthermore, some commands may be gated to only be available in debug builds.
-
-In several cases an account is expected to be specified, but if no such account is known the nickname with the same name is queried. If that person is logged onto an account, that account will be used. Otherwise it is assumed it was a properly entered account that was simply not just online at the time, and the original is used.
+This is a list of the current plugins as of 2020-05-10. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
 *  `kameloso: sudo PRIVMSG #channel :Hello, world!`
 *  `kameloso: users`
 
-The following lists assumes a prefix of `!`.
+Use the `!help` command to get an accurate list of all the plugins currently available in the build configuration you compiled.
+
+> The following list assumes a prefix of `!`.
 
 ## Table of contents
 * [admin](#admin)
@@ -218,7 +218,3 @@ It supports the following commands:
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
 
 It does not take any commands but rather listens for messages that look like HTTP URLs.
-
-If the `redditLookup` setting is set, it will take the caught URLs and looks them up on Reddit, to see if they have been posted there.
-
-It does this by simply appending the URL to https://www.reddit.com/, which makes Reddit either redirect you to a login page, to a submit-this-link page, or to a/the post that links to that URL.
