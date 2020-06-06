@@ -14,7 +14,7 @@ If you prefer to generate the token manually, here is the URL you need to follow
 https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=tjyryd2ojnqr8a51ml19kn1yi2n0v1&redirect_uri=http://localhost&scope=bits:read+channel:edit:commercial+channel:read:subscriptions+user:edit+user:edit:broadcast+channel_editor+user_blocks_edit+user_blocks_read+user_follows_edit+channel:moderate+chat:edit+chat:read+whispers:edit+whispers:read
 ```
 
-The port for connecting to Twitch with SSL is **443**.
+The Twitch SSL port is **443**.
 
 ```ini
 [IRCClient]
