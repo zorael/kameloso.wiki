@@ -5,36 +5,45 @@ The default location of the file varies between platforms.
 Open it up and peruse it to get an idea of what settings are available.
 
 ```ini
-# kameloso v1.4.0 configuration file (2019-Sep-30 01:27:05)
+# kameloso v1.8.2 configuration file (2020-Jun-06 17:53:21)
 
 [IRCClient]
-nickname                kameloso
-user                    kameloso
-ident                   NaN
-realName                kameloso IRC bot
+nickname                myNickname
+user                    myUser
+realName                John Doe
 
 [IRCBot]
 #account
 #password
 #pass
-quitReason              beep boop I am a bot
-admins                  zorael
-homes                   #home
-channels                #otherChannel
+quitReason              kameloso IRC bot v$version @ $source
+partReason              kameloso IRC bot v$version @ $source
+admins                  normalNick
+homeChannels            #localfriends
+guestChannels           #d,#freenode
 
 [IRCServer]
 address                 irc.freenode.net
-port                    6667
+port                    6697
+
+[Connection]
+reconnectOnFailure      true
+endlesslyConnect        true
+ipv6                    true
+#privateKeyFile
+#certFile
+#caBundleFile
+ssl                     true
 
 [Core]
 monochrome              false
-reconnectOnFailure      true
 brightTerminal          false
-ipv6                    true
+preferHostmasks         false
 hideOutgoing            false
 colouredOutgoing        true
 saveOnExit              false
-endlesslyConnect        false
+exitSummary             true
+eagerLookups            false
 prefix                  "!"
 
 ...
