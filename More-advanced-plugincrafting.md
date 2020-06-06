@@ -6,21 +6,21 @@ Plugin behaviour, or rather the behaviour of the annotated functions that make u
 struct BotCommand
 {
     PrefixPolicy policy;
-    string string_;
+    string word;
 }
 ```
 
-A *bot command* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation and question marks. `string_` should be set with the string of the prefix you want to catch. It filters messages by *what they start with*.
+A *bot command* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation and question marks. `word` should be set with the string of the prefix you want to catch. It filters messages by *what they start with*.
 
 ```d
 struct BotRegex
 {
     PrefixPolicy policy;
-    Regex!char engine;
+    string expr;
 }
 ```
 
-A *bot regex* is like a bot command, except it takes a regular expression engine and is applied to the whole message. It can either be supplied a runtime regex engine, or a compile-time engine (`ctRegex!"..."`) for faster matching at the cost of compilation time and compiled binary size.
+A *bot regex* is like a bot command, except it takes a regular expression string and is applied to the whole message.
 
 ### Bot nickname prefixing commands
 `PrefixPolicy` decides how a string must start for it to be considered a command. It has five settings;
@@ -65,17 +65,18 @@ void onHello(MyPlugin plugin, const IRCEvent event)
 }
 ```
 
-Expressed as a regular expression, the above would be triggered if a message contained the word `hello`. You can replace the use of `ctRegex` with `.regex` if you want to use the runtime engine instead of the compile-time one.
+Expressed as a regular expression, the above would be triggered if a message contained the word `hello`.
 
-`@BotRegex(PrefixPolicy.direct, "\bhello\b".regex)`
+`@BotRegex(PrefixPolicy.direct, "\bhello\b")`
 
 See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expression.html) as well as the [Phobos page on std.regex](https://dlang.org/phobos/std_regex.html) for more information about crafting expressions.
 
 ## Privilege levels
 
-The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are*. If the bot doesn't know, it will query the server for information and try to catch the account name.
+The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are* in the context of the current channel. If the bot doesn't know, it will query the server for information and try to catch the account name.
 
 * `admin`, or you; the bot's administrator(s).
+* `operator`, or someone in your operator list.
 * `whitelist`, or someone in your whitelist class list.
 * `registered`, or anyone logged onto *services* (where possible).
 * `anyone`, or simply everyone, but will still do account lookups.
