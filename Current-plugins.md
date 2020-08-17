@@ -113,13 +113,15 @@ The Counter plugin allows you to create runtime counter commands to keep count o
 
 It supports the following commands:
 * `counter`: Manages counters.
-  * `!counter` `[add|del|reset|list]` `[counter name unless listing]`
-* `[word]`: Increments, decrements, assigns or zeroes out a counter.
+  * `!counter` `[add|del|list]` `[counter name unless listing]`
+  * `!counter` `add` `[counter word]`
+  * `!counter` `del` `[counter word]`
+  * `!counter` `list`
+* `[word]`: Increments, decrements or assigns a counter a specific value.
   * `![word]
   * `![word+][optional number]`
   * `![word-][optional number]`
   * `![word=][number]`
-  * `![word*]`
 
 ## help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
@@ -196,8 +198,8 @@ The Stopwatch plugin allows you to create stopwatch-like timers, to get how much
 It supports the following commands:
 * `stopwatch`: Manages stopwatches.
   * `!stopwatch` `start`
-  * `!stopwatch` `stop`
-  * `!stopwatch` `[status|""]`
+  * `!stopwatch` `stop` `[optional stopwatch ID]`
+  * `!stopwatch` `[status]` `[optional stopwatch ID]`
   * `!stopwatch` `clear`
 
 ## twitchbot
