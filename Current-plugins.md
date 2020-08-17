@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-05-21. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-08-17. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -13,6 +13,7 @@ Use the `!help` command to get an accurate list of all the plugins currently ava
 * [admin](#admin)
 * [automode](#automode)
 * [chatbot](#chatbot)
+* [counter](#counter)
 * [help](#help)
 * [notes](#notes)
 * [oneliners](#oneliners)
@@ -21,6 +22,7 @@ Use the `!help` command to get an accurate list of all the plugins currently ava
 * [quotes](#quotes)
 * [sedreplace](#sedreplace)
 * [seen](#seen)
+* [stopwatch](#stopwatch)
 * [twitchbot](#twitchbot)
 * [votes](#votes)
 * [webtitles](#webtitles)
@@ -106,6 +108,19 @@ It supports the following commands:
 * `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
   * `!bash` `[optional bash.org quote ID]`
 
+## counter
+The Counter plugin allows you to create runtime counter commands to keep count of how many times something has occurred. This can be used to track deaths in video game streams, for instance.
+
+It supports the following commands:
+* `counter`: Manages counters.
+  * `!counter` `[add|del|reset|list]` `[counter name unless listing]`
+* `[word]`: Increments, decrements, assigns or zeroes out a counter.
+  * `![word]
+  * `![word+][optional number]`
+  * `![word-][optional number]`
+  * `![word=][number]`
+  * `![word*]`
+
 ## help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
 * `help`: Send a list of all* available commands to the requester, in the channel or in a private query message depending on applicability and configuration.
@@ -174,6 +189,16 @@ The Seen plugin implements `seen` functionality; the ability for someone to quer
 It supports the following commands:
 * `seen`: Query the bot for when a user was last seen.
   * `!seen` `[account]`
+
+## stopwatch
+The Stopwatch plugin allows you to create stopwatch-like timers, to get how much time passed between the creation of one and the cessation of it.
+
+It supports the following commands:
+* `stopwatch`: Manages stopwatches.
+  * `!stopwatch` `start`
+  * `!stopwatch` `stop`
+  * `!stopwatch` `[status|""]`
+  * `!stopwatch` `clear`
 
 ## twitchbot
 The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. It is disabled by default and must be enabled via the configuration file.
