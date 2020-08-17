@@ -113,7 +113,6 @@ The Counter plugin allows you to create runtime counter commands to keep count o
 
 It supports the following commands:
 * `counter`: Manages counters.
-  * `!counter` `[add|del|list]` `[counter name unless listing]`
   * `!counter` `add` `[counter word]`
   * `!counter` `del` `[counter word]`
   * `!counter` `list`
