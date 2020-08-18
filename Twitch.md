@@ -154,5 +154,8 @@ Streamer123 | !whitelist add Alice
    kameloso | You have been a follower for 31 weeks, 4 hours and 22 minutes, since September 2019.
         Bob | !followage alice
    kameloso | Alice has been a follower for 1 week, 1 hour and 1 minute, since April 2019.
+
+      Alice | !so ray
+   kameloso | Shoutout to Ray! Visit them at https://twitch.tv/*****! (last seen streaming Persona 5 Royal)
 ```
 Feedback and ideas welcome.
