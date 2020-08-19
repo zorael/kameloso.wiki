@@ -32,7 +32,7 @@ guestChannels       #streamer1,#streamer2,#streamer3
 
 [IRCServer]
 address             irc.chat.twitch.tv
-port                6667
+port                443
 ```
 
 Mind that in many ways Twitch does not behave as a full IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. Participants in a channel are not always enumerated upon joining one, and you cannot query the server for the list. You cannot ask the server for information about a single user either. You cannot readily trust who is **+o** and who isn't, as it will oscillate to **-o** at irregular intervals. You can also only join channels for which a corresponding Twitch user account exists.
