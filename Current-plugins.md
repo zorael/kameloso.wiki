@@ -117,7 +117,7 @@ It supports the following commands:
   * `!counter` `del` `[counter word]`
   * `!counter` `list`
 * `[word]`: Increments, decrements or assigns a counter a specific value.
-  * `![word]
+  * `![word]`
   * `![word+][optional number]`
   * `![word-][optional number]`
   * `![word=][number]`
