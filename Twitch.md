@@ -1,3 +1,11 @@
+Most of the bot's features will work on Twitch. The **Automode** plugin is an exception (as modes are not really applicable on Twitch), and it will auto-disable itself appropriately.
+
+That said, in many ways Twitch chat does not behave as a full IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. Participants in a channel are not always enumerated upon joining one, and you cannot query the server for the list. You cannot ask the server for information about a single user either. You cannot readily trust who is **+o** and who isn't, as it will oscillate to **-o** at irregular intervals. You can also only join channels for which a corresponding Twitch user account exists.
+
+See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
+
+Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they conflict with Twitch's own commands.
+
 ## Connecting
 
 To connect to Twitch servers you must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass** (not password). These authorisation tokens are unique to your user, *paired* with an application. As such, you need a new one for each and every program you want to access Twitch with, this one being no exception.
@@ -13,6 +21,8 @@ If you prefer to generate the token manually, here is the URL you need to follow
 ```
 https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=tjyryd2ojnqr8a51ml19kn1yi2n0v1&redirect_uri=http://localhost&scope=bits:read+channel:edit:commercial+channel:read:subscriptions+user:edit+user:edit:broadcast+channel_editor+user_blocks_edit+user_blocks_read+user_follows_edit+channel:moderate+chat:edit+chat:read+whispers:edit+whispers:read
 ```
+
+## Example configuration
 
 The Twitch SSL port is **443**.
 
@@ -34,12 +44,6 @@ guestChannels       #streamer1,#streamer2,#streamer3
 address             irc.chat.twitch.tv
 port                443
 ```
-
-Mind that in many ways Twitch does not behave as a full IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. Participants in a channel are not always enumerated upon joining one, and you cannot query the server for the list. You cannot ask the server for information about a single user either. You cannot readily trust who is **+o** and who isn't, as it will oscillate to **-o** at irregular intervals. You can also only join channels for which a corresponding Twitch user account exists.
-
-See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
-
-Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they conflict with Twitch's own commands.
 
 ## Streamer assistant bot
 
@@ -150,6 +154,17 @@ Streamer123 | !whitelist add Alice
       Alice | https://youtu.be/2kr7KDCsIws
               -- link allowed --
 
+Streamer123 | !counter add deaths
+   kameloso | Counter deaths added! Access it with !deaths.
+Streamer123 | !deaths+
+   kameloso | deaths +1! Current count: 1
+Streamer123 | !deaths+
+   kameloso | deaths +1! Current count: 2
+Streamer123 | !deaths
+   kameloso | Current deaths count: 2
+Streamer123 | !deaths=0
+   kameloso | deaths count assigned to 0!
+
         Bob | !followage
    kameloso | You have been a follower for 31 weeks, 4 hours and 22 minutes, since September 2019.
         Bob | !followage alice
@@ -158,4 +173,5 @@ Streamer123 | !whitelist add Alice
       Alice | !so ray
    kameloso | Shoutout to Ray! Visit them at https://twitch.tv/*****! (last seen streaming Persona 5 Royal)
 ```
+
 Feedback and ideas welcome.
