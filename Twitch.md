@@ -1,6 +1,6 @@
 Most of the bot's features will work on Twitch. The **Automode** plugin is an exception (as modes are not really applicable on Twitch), and it will auto-disable itself appropriately.
 
-That said, in many ways Twitch chat does not behave as a full IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. Participants in a channel are not always enumerated upon joining one, and you cannot query the server for the list. You cannot ask the server for information about a single user either. You cannot readily trust who is **+o** and who isn't, as it will oscillate to **-o** at irregular intervals. You can also only join channels for which a corresponding Twitch user account exists.
+That said, in many ways Twitch chat does not behave as a full IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. You can also only join channels for which a corresponding Twitch user account exists.
 
 See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
 
@@ -8,7 +8,7 @@ Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they co
 
 ## Connecting
 
-To connect to Twitch servers you must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass** (not password). These authorisation tokens are unique to your user, *paired* with an application. As such, you need a new one for each and every program you want to access Twitch with, this one being no exception.
+To connect you must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass** (not password). These authorisation tokens are unique to your user, *paired* with an application. As such, you need a new one for each and every program you want to access Twitch with, this one being no exception.
 
 Run the bot with `--set twitchbot.keygen` to start the captive process of generating one. It will open a browser window, in which you are asked to log onto Twitch *on Twitch's own servers*. Verify this by checking the page address; it should end with `twitch.tv`, with the little lock symbol showing the connection is secure.
 
@@ -172,6 +172,13 @@ Streamer123 | !deaths=0
 
       Alice | !so ray
    kameloso | Shoutout to Ray! Visit them at https://twitch.tv/*****! (last seen streaming Persona 5 Royal)
+
+Streamer123 | !stopwatch start
+   kameloso | Stopwatch started!
+Streamer123 | !stopwatch
+   kameloso | Elapsed time: 18 mins 42 secs
+Streamer123 | !stopwatch stop
+   kameloso | Stopwatch stopped after 48 minutes 10 secs.
 ```
 
 Feedback and ideas welcome.
