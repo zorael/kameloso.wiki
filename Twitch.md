@@ -182,3 +182,9 @@ Streamer123 | !stopwatch stop
 ```
 
 Feedback and ideas welcome.
+
+## Limitations
+
+Certain events are not advertised over IRC and instead require [webhooks](https://dev.twitch.tv/docs/api/webhooks-guide) to detect. These sadly include follows, and likely stream starts (which is why broadcasters are required to call `!start` manually).
+
+Webhooks require running a local HTTP server and some way of receiving traffic to it through a firewall. It is arguably out of scope for a generic IRC bot like kameloso. Contributions are certainly welcome and will likely be accepted, but without such it remains low priority.
