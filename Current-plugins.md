@@ -229,9 +229,9 @@ It supports the following commands:
   * `!timer` `clear`
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
   * `!followage` `[optional username]`
-* `so`/`shoutout`: Emits a shoutout to another streamer, providing a link to their channel and echoing what game they last streamed.
-  * `!so` `[name of other streamer]`
+* `shoutout`/`so`: Emits a shoutout to another streamer, providing a link to their channel and echoing what game they last streamed.
   * `!shoutout` `[name of other streamer]`
+  * `!so` `[name of other streamer]`
 
 ## votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
