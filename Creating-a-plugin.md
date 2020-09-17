@@ -11,7 +11,7 @@ module kameloso.plugins.myplugin;
 
 private:
 
-import kameloso.plugins.core;
+import kameloso.plugins.common;
 import dialect.defs;
 
 // Implementation goes here, doesn't have to be public
