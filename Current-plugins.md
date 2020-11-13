@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-11-11. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-11-13. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -82,7 +82,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `bus`: Sends an internal bus message to plugins.
   * `[bot]: bus` `[message header]` `[optional content...]`
 * `cycle`: Cycles a channel (parting it and rejoining it immediately afterwards.
-  * `[bot]: cycle` `[optional channel]` `[optional join key]`
+  * `[bot]: cycle` `[optional channel]` `[optional delay in seconds]` `[optional join key]`
 
 ## automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
