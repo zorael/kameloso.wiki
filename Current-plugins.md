@@ -57,6 +57,10 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `!blacklist` `add` `[account or nickname]`
   * `!blacklist` `del` `[account or nickname]`
   * `!blacklist` `list`
+* `hostmask`: List, add or remove a hostmask-"account" binding. For use on servers that lack services.
+  * `!hostmask` `add` `[nickname!ident@address hostmask]`
+  * `!hostmask` `del` `[nickname!ident@address hostmask]`
+  * `!hostmask` `list`
 * `resetterm`: Print a terminal reset character to the local terminal, to recover if it has entered binary mode.
   * `[bot]: resetterm`
 * `printraw`: Toggle printing all incoming raw IRC strings.
