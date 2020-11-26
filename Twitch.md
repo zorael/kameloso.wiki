@@ -24,7 +24,7 @@ https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=tjyryd2ojnqr
 
 ## Example configuration
 
-The Twitch SSL port is **443**.
+The Twitch SSL port is **6697** (or **443**).
 
 ```ini
 [IRCClient]
