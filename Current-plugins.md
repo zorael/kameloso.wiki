@@ -208,7 +208,8 @@ It supports the following commands:
 * `stopwatch`: Manages stopwatches.
   * `!stopwatch` `start`
   * `!stopwatch` `stop` `[optional stopwatch ID]`
-  * `!stopwatch` `[status]` `[optional stopwatch ID]`
+  * `!stopwatch` `status` `[optional stopwatch ID]`
+  * `!stopwatch`
   * `!stopwatch` `clear`
 
 ## twitchbot
