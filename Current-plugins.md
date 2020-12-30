@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2020-12-22. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2020-12-30. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -181,6 +181,13 @@ It supports the following commands:
 * `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
   * `!quote` `[account]`
   * `!quote` `[account]` `[new quote]`
+* `modquote`: Modifies the text of an existing quote. Not specifying a new text will print the quote as it currently is.
+  * `!modquote` `[account]` `[quote index]`
+  * `!modquote` `[account]` `[quote index]` `[new text]`
+* `delquote`: Removes a quote from the quote database.
+  * `!delquote` `[account]` `[quote index]`
+* `mergequote`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
+  * `!mergequote` `[source]` `[target]`
 
 ## sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
