@@ -186,8 +186,8 @@ It supports the following commands:
   * `!modquote` `[account]` `[quote index]` `[new text]`
 * `delquote`: Removes a quote from the quote database.
   * `!delquote` `[account]` `[quote index]`
-* `mergequote`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
-  * `!mergequote` `[source]` `[target]`
+* `mergequotes`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
+  * `!mergequotes` `[source]` `[target]`
 
 ## sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
