@@ -199,7 +199,7 @@ The Seen plugin implements `seen` functionality; the ability for someone to quer
 
 It supports the following commands:
 * `seen`: Query the bot for when a user was last seen.
-  * `!seen` `[account]`
+  * `!seen` `[nickname]`
 
 ## stopwatch
 The Stopwatch plugin allows you to create stopwatch-like timers, to get how much time passed between the creation of one and the cessation of it.
