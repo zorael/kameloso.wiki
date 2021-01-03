@@ -166,7 +166,7 @@ $ echo ':admin set printer.filterMost=false' > kameloso@irc.freenode.net
 It has no commands.
 
 ## printer
-The Printer plugin takes all `kameloso.ircdefs.IRCEvent`s and prints them to the local terminal, formatted and optionally in colour.
+The Printer plugin takes all `dialect.ircdefs.IRCEvent`s and prints them to the local terminal, formatted and optionally in colour.
 
 This used to be part of the core program, but with UDAs it's easy to split off into its own plugin.
 
