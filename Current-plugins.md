@@ -44,7 +44,11 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `home`: Add or remove a home directory for the bot to operate in.
   * `!home` `add` `[channel]`
   * `!home` `del` `[channel]`
-  * `!home` `list`
+  * `!home` `list`* `operator`: List, add or remove an account (or nickname) to/from the list of operators/moderators allowed to trigger bot commands gated behind operator checks.
+* `staff`: List, add or remove an account (or nickname) to/from the list of owners of the current channel.
+  * `!staff` `add` `[account or nickname]`
+  * `!staff` `del` `[account or nickname]`
+  * `!staff` `list`
 * `operator`: List, add or remove an account (or nickname) to/from the list of operators/moderators allowed to trigger bot commands gated behind operator checks.
   * `!operator` `add` `[account or nickname]`
   * `!operator` `del` `[account or nickname]`
@@ -61,8 +65,6 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `!hostmask` `add` `[nickname!ident@address hostmask]`
   * `!hostmask` `del` `[nickname!ident@address hostmask]`
   * `!hostmask` `list`
-* `resetterm`: Print a terminal reset character to the local terminal, to recover if it has entered binary mode.
-  * `[bot]: resetterm`
 * `printraw`: Toggle printing all incoming raw IRC strings.
   * `[bot]: printraw`
 * `printbytes`: Toggle printing all incoming IRC messages split into bytes, for diagnostics.
