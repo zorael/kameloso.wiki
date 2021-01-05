@@ -1,0 +1,31 @@
+On certain events, the bot will call specific top-level functions in all plugin modules. They are not called if they are not available, so there's no need to define empty ones.
+
+Preferably do not use your plugin's constructors and destructors. Notably, any action that invokes the garbage collector in the destructor is likely to cause the program to crash.
+
+### `void start(MyPlugin plugin)`
+
+This is called to start the plugin and acts as a plugin constructor. It's called immediately after connection was established.
+
+### `void teardown(MyPlugin plugin)`
+
+This is the opposite of `start` and acts as a plugin destructor. Use it to shut down cleanly.
+
+### `void initResources(MyPlugin plugin)`
+
+This is called very early, before connecting, to let plugins initialise their resource (files). It should create them if they don't exist, but preferably not read them. (Do that in `start`.)
+
+### `void initialise(MyPlugin plugin)`
+
+This is called during plugin construction and, with the availability of `start` and `initResources`, should rarely need to be used.
+
+### `void postprocess(MyPlugin plugin, ref IRCEvent event)`
+
+This is called after an event has been parsed but before it is passed to plugins to react upon, to let plugins modify the event before it is passed around.
+
+### `void onBusMessage(MyPlugin plugin, string header, shared Sendable content)`
+
+This is called when a boxed bus message is sent between plugins. Use the header string to determine whether or not it was aimed toward your plugin.
+
+### `void reload(MyPlugin plugin)`
+
+This is called when a call to *reload* plugins comes along. What this does is implementation-defined, but it is generally used to re-read resource files.
