@@ -13,28 +13,29 @@ $ dfmt --split_operator_at_line_end=true --space_after_cast=false --compact_labe
 ```d
 // functionName (for grepping)
 /++
- +  Brief introduction to what the plugin does.
- +
- +  Brief explanation how it does it.
- +
- +  Example:
- +  ---
- +  // three dashes before and after
- +  ---
- +
- +  Params:
- +      templateParam = Description as if runtime param. Long lines
- +          are wrapped and indented.
- +      variableName = Description, wrap at ~80 columns.
- +      secondVariable = Description, same.
- +      thirdVariableIndented = Same.
- +
- +  Returns:
- +      A humanly-readable explanation of what the resulting value
- +      represents, potentially with concrete examples.
- +
- +  See_Also:
- +      rarelySeeThis
+    Brief introduction to what the plugin does.
+
+    Brief explanation how it does it.
+
+    Example:
+    ---
+    // three dashes before and after
+    ---
+
+    Params:
+        templateParam = Description as if runtime param. Long lines
+            are wrapped and indented.
+        variableName = Description, wrap at ~80 columns.
+        secondVariable = Description, same.
+        thirdVariableIndented = Same.
+
+    Returns:
+        A humanly-readable explanation of what the resulting value
+        represents, potentially with concrete examples.
+
+    See_Also:
+        [adrdoxNativeLink]
+        [rarelySeeThis]
  +/
 @AttributeStruct
 @AttributeStruct("with constructor")
@@ -114,7 +115,7 @@ unittest
 ## General style and expressions
 * British English, to prove a point.
 * Put `{` and `}` on their own lines.
-* Soft 80 column, hard 120 column wraps.
+* Very soft 80 column, hard 120 column wraps.
 * Try to write testable code whenever possible, place a unittest immediately after the function.
 * Always\* enclose expressions between parantheses; `if (((a == b) && (c == d)) || (e == f)) { /* ... */ }`
 * `if` statements don't need `{}` brackets iff it can fit on one line, and there is no `else` case.
@@ -134,10 +135,11 @@ unittest
 
 ## Plugins
 
-* Use UFCS liberally, but only where it makes sense.
+* Use UFCS, but only where it makes sense.
 * Keep all state inside the plugin class. This ensures that everything is reset on reconnections.
-* Initialise resources in `initResources` but generally populate non-JSON arrays after MOTD.
-* Use either `periodically` or `PING` to automate tasks. If neither suffice, use delayed Fibers.
+* Initialise resources in `initResources` but generally populate non-JSON arrays after `RPL_WELCOME` or after MOTD.
+* Use either a timed Fiber/delegate or `PING` to automate tasks.
+* Take `IRCEvent`s by `const ref` to minimise the copies made.
 
 ## Other
 
