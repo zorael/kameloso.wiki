@@ -53,11 +53,11 @@ void onHello(MyPlugin plugin, const IRCEvent event)
 }
 ```
 
-With `NickPolicy.direct` the above would be triggered by saying `!hello`, assuming `!` is set up to be the command prefix.
+With `PrefixPolicy.prefixed` the above would be triggered by saying `!hello`, assuming `!` is set up to be the command prefix.
 
 ```d
 @(IRCEvent.Type.CHAN)
-@BotRegex(PrefixPolicy.direct, ctRegex!"\bhello\b")
+@BotRegex(PrefixPolicy.direct, "\bhello\b")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
     import std.stdio : writeln;
@@ -71,13 +71,14 @@ Expressed as a regular expression, the above would be triggered if a message con
 
 See the [D Wiki page on Regular Expressions](https://dlang.org/regular-expression.html) as well as the [Phobos page on std.regex](https://dlang.org/phobos/std_regex.html) for more information about crafting expressions.
 
-## Privilege levels
+## Permissions
 
-The `PrivilegeLevel` UDA filters whether a user can access a function based on *who they are* in the context of the current channel. If the bot doesn't know, it will query the server for information and try to catch the account name.
+The `PermissionsRequired` UDA filters whether a user can access a function based on *who they are* in the context of the current channel. If the bot doesn't know, it will query the server for information and try to catch the account name.
 
 * `admin`, or you; the bot's administrator(s).
-* `operator`, or someone in your operator list.
-* `whitelist`, or someone in your whitelist class list.
+* `staff`, or the owners of a channel.
+* `operator`, or someone in the operator list for the current channel.
+* `whitelist`, or someone in the whitelist class list for the current channel.
 * `registered`, or anyone logged onto *services* (where possible).
 * `anyone`, or simply everyone, but will still do account lookups.
 * `ignore`, which will skip all checks.
@@ -86,7 +87,7 @@ Much like with the `BotCommand` and `BotRegex` UDAs but with sender being filter
 
 ```d
 @(IRCEvent.Type.CHAN)
-@(PrivilegeLevel.whitelist)  // <--
+@(PermissionsRequired.whitelist)  // <--
 @BotCommand(PrefixPolicy.nickname, "hello")
 void onHello(MyPlugin plugin, const IRCEvent event)
 {
@@ -95,7 +96,7 @@ void onHello(MyPlugin plugin, const IRCEvent event)
 }
 ```
 
-The function will now trigger if someone says `kameloso: hello`, iff they are in your `whitelist`. It will also trigger if you say it, in the admin role, but never if someone outside does. The prefixing `kameloso:` will be optional if sent in a query.
+The function will now trigger if someone says `kameloso: hello`, iff they are in your `whitelist` for the current channel. It will also trigger if you say it, in the admin role, but never if someone outside does. The prefixing `kameloso:` will be optional if sent in a query.
 
 ## Channel policy
 
@@ -126,7 +127,7 @@ In `plugins/admin.d`:
 ```d
 @(IRCEvent.Type.CHAN)
 @(IRCEvent.Type.QUERY)
-@(PrivilegeLevel.admin)
+@(PermissionsRequired.admin)
 @BotCommand(PrefixPolicy.nickname, "sudo")
 void onCommandSudo(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
@@ -137,7 +138,7 @@ In `plugins/chatbot.d`:
 
 ```d
 @(IRCEvent.Type.CHAN)
-@(PrivilegeLevel.whitelist)
+@(PermissionsRequired.whitelist)
 @BotCommand(PreixPolicy.prefixed, "8ball")
 void onCommand8ball(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
@@ -148,11 +149,11 @@ In `plugins/webtitles.d`, and note no `BotCommand`:
 
 ```d
 @(IRCEvent.Type.CHAN)
-@(PrivilegeLevel.whitelist)
+@(PermissionsRequired.whitelist)
 void onMessage(MyPlugin plugin, const IRCEvent event) { /* ... */ }
 ```
 
-This triggers on `CHAN` messages sent by anyone `whitelist`ed, with no command. This means it gets triggered on every message sent by that privilege level, with no filtering.
+This triggers on `CHAN` messages sent by anyone `whitelist`ed, with no command. This means it gets triggered on every message sent by that permissions level, with no filtering.
 
 In `plugins/seen.d`:
 
