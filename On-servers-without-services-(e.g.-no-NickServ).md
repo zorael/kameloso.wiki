@@ -1,6 +1,6 @@
 # Hostmasks
 
-When a user tries to evoke any bot response, such as with a chat command, normally the bot queries the server for what *services account* the user is logged onto. Logging onto these is generally done when connecting. This account name is then compared with first the list of administrators in the main `kameloso.conf` filie, and then the relevant sections of the `users.json`, to determine what *permissions class* the user belongs to. These are:
+When a user tries to evoke any bot response, such as with a chat command, normally the bot queries the server for what *services account* the user is logged onto. Logging onto these is generally done when connecting. This account name is then compared with first the list of administrators in the main `kameloso.conf` file, and then the relevant sections of the `users.json`, to determine what *permissions class* the user belongs to. These are:
 
 * `admin`, or administrators of the bot (program-wide, channel-independent)
 * `staff`, or the owners of a channel
