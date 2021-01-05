@@ -11,7 +11,7 @@ A skeletal plugin is 20 lines of code. You write it as a D module, with module-l
 The below plugin (or the `onHello` function of it) triggers on the message "!hello":
 
 ```d
-module myplugin;
+module kameloso.plugins.myplugin;
 
 import kameloso.plugins.common;
 import kameloso.messaging;
@@ -23,9 +23,9 @@ final class MyPlugin : IRCPlugin
 }
 
 @(IRCEvent.Type.CHAN)
-@(PrivilegeLevel.ignore)
+@(PermissionsRequired.ignore)
 @BotCommand(PrefixPolicy.prefixed, "hello")
-void onHello(MyPlugin plugin, const IRCEvent event)
+void onHello(MyPlugin plugin, const ref IRCEvent event)
 {
     chan(plugin.state, event.channel, "Hello World!");
 }
