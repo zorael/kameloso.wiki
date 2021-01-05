@@ -22,16 +22,15 @@ Strings that begin with a `:` colon are treated differently and are broadcasted 
 * `:admin set`: Change a plugin setting by name. Note that enabling plugins that were disabled at program start may not necessarily work.
 * `:admin save`: Saves current configuration to disk.
 * `:admin reload`: Asks all plugins to reload. What this does is implementation-defined.
-* `:admin whitelist [add|remove] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
-* `:admin whitelist [add|remove] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
-* `:admin whitelist [add|remove] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
-* `:admin dewhitelist`: Removes an account from the whitelist.
-* `:admin blacklist`: Blacklists an account
-* `:admin deblacklist`: Removes an account from the blacklist.
+* `:admin whitelist [add|remove|list] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
+* `:admin operator [add|remove|list] [channel] [account]`: Adds or removes an account from the operators in a channel.
+* `:admin staff [add|remove|list] [channel] [account]`: Adds or removes an account from the staff in a channel.
+* `:admin blacklist [add|remove|list] [channel] [account]`: Adds or removes an account from the blacklist of users in a channel.
+* `:admin summary`: Prints a connection statistic summary.
 
 ```bash
-$ echo ":admin whitelist joe" > /tmp/kameloso@irc.freenode.net
-$ echo ":admin blacklist fred" > /tmp/kameloso@irc.freenode.net
+$ echo ":admin whitelist add #channel joe" > /tmp/kameloso@irc.freenode.net
+$ echo ":admin blacklist add #other fred" > /tmp/kameloso@irc.freenode.net
 $ echo ":admin set printer.enabled=false" > /tmp/kameloso@irc.freenode.net
 $ echo ":admin save" > /tmp/kameloso@irc.freenode.net
 ```
