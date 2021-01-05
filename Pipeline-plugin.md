@@ -1,4 +1,4 @@
-On Posix systems (Linux, OSX, similar) the `Pipeline` plugin gets compiled. It creates a special file (a named pipe, or *fifo*) to which you can pipe text to either send commands to the server, or to control the bot. It will be named `[bot name]@[server address]` and is usually placed in `/tmp`, but this can be overridden to place it in the working directory via the `fifoInWorkingDir` setting.
+On Posix systems (Linux, macOS, similar) the Pipeline plugin gets compiled. It creates a special file (a named pipe, or *fifo*) to which you can pipe text to either send commands to the server, or to control the bot. It will be named `[bot name]@[server address]` and is usually placed in `/tmp`, but this can be overridden to place it in the working directory via the `fifoInWorkingDir` setting.
 
 ## To the server
 
@@ -19,10 +19,12 @@ Strings that begin with a `:` colon are treated differently and are broadcasted 
 * `:admin printraw`: (debug) Enables `printraw`, which prints all incoming server strings unmodified.
 * `:admin printbytes`: (debug) Iterates through the contents of received events character by character and prints them (with their ASCII codes).
 * `:admin printasserts`: (debug) Formats an assert block for incoming events, for easy copy-and-pasting into test modules.
-* `:admin resetterm`: Outputs ASCII character 15 to the terminal, to recover from when it has accidentally entered binary mode.
 * `:admin set`: Change a plugin setting by name. Note that enabling plugins that were disabled at program start may not necessarily work.
 * `:admin save`: Saves current configuration to disk.
-* `:admin whitelist`: Whitelists an account.
+* `:admin reload`: Asks all plugins to reload. What this does is implementation-defined.
+* `:admin whitelist [add|remove] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
+* `:admin whitelist [add|remove] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
+* `:admin whitelist [add|remove] [channel] [account]`: Adds or removes an account from the whitelist of users in a channel.
 * `:admin dewhitelist`: Removes an account from the whitelist.
 * `:admin blacklist`: Blacklists an account
 * `:admin deblacklist`: Removes an account from the blacklist.
