@@ -63,7 +63,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `!blacklist` `list`
 * `hostmask`: List, add or remove a hostmask-"account" binding. For use on servers that lack services.
   * `!hostmask` `add` `[account]` `[nickname!ident@address hostmask]`
-  * `!hostmask` `del` `[account]` `[nickname!ident@address hostmask]`
+  * `!hostmask` `del` `[nickname!ident@address hostmask]`
   * `!hostmask` `list`
 * `printraw`: Toggle printing all incoming raw IRC strings.
   * `[bot]: printraw`
