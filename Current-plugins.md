@@ -152,7 +152,7 @@ It supports the following commands:
 This functionality was historically part of the Twitch bot plugin.
 
 ## pipeline
-The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, OSX, ...).
+The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, macOS, ...).
 
 A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `:` colon are broadcast as messages aimed for a plugin. The `admin` plugin can be controlled this way.
 
@@ -161,6 +161,7 @@ $ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.freenode.net
 $ echo ':admin status' > kameloso@irc.freenode.net
 $ echo ':admin user harbl' > kameloso@irc.freenode.net
 $ echo ':admin save' > kameloso@irc.freenode.net
+$ echo ':admin hostmask add kameloso kameloso*!~kameloso@192.168.*' > kameloso@irc.freenode.net 
 $ echo ':admin set printer.filterMost=false' > kameloso@irc.freenode.net
 [...]
 ```
