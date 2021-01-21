@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2021-01-06. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2021-01-21. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -216,7 +216,7 @@ It supports the following commands:
   * `!stopwatch` `clear`
 
 ## twitchbot
-The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. It is disabled by default and must be enabled via the configuration file.
+The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
 It supports the following commands:
 * `start`: Register the channel/streamer as having started streaming.
