@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2021-01-21. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2021-01-30. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -199,6 +199,8 @@ It does not take any commands per se but rather listens for messages with patter
 
 ## seen
 The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
+
+> Note: By default only users in your home channels are tracked. To monitor and record all users (even those in guest channels), the `dub.sdl` file will have to be modified and the `OmniscientSeen` version enabled.
 
 It supports the following commands:
 * `seen`: Query the bot for when a user was last seen.
