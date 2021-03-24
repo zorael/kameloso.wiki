@@ -108,31 +108,6 @@ Streamer123 | !poll 60 snik snek
    kameloso | snik : 1 vote (33.3%)
    kameloso | snek : 2 votes (66.6%)
 
-Streamer123 | !disable
-   kameloso | Streamer bot disabled.
-        Bob | !commands
-        Bob | !asdf
-        Bob | !uptime
-        Bob | !enable
-Streamer123 | !enable
-   kameloso | Streamer bot enabled!
-        Bob | !uptime
-   kameloso | Streamer123 is currently not streaming.
-
-Streamer123 | !phrase ban I thought what I'd do was, I'd pretend I was one of those deaf-mutes
-   kameloso | New phrase ban added.
-Streamer123 | !phrase ban LUL
-   kameloso | New phrase ban added.
-        Bob | LUL LUL LUL
-              -- message has been deleted --
-        Bob | <timed out, 60 seconds>
-Streamer123 | !phrase list
-   kameloso | Currently banned phrases (1-2 of 2)
-   kameloso | 1: I thought what I'd do was, I'd pretend I was one of those deaf-mutes
-   kameloso | 2: LUL
-Streamer123 | !phrase unban 2
-   kameloso | 1/2 phrase bans removed.
-
 Streamer123 | !timer add 100 300 0 Check out $streamer's build at https://some.url.com/asdf!
    kameloso | Timer added.
 Streamer123 | !timer add 100 300 150 New VODs are up! https://youtube.com/streamer123
