@@ -63,9 +63,9 @@ kameloso joined #streamer123
 Streamer123 | !start
    kameloso | Broadcast start registered!
         Bob | !uptime
-   kameloso | Streamer123 has been live for 32 minutes and 13 secs.
+   kameloso | Streamer123 has been live for 32 minutes and 13 seconds.
 Streamer123 | !stop
-   kameloso | Broadcast ended. Streamer123 streamed for 1 hour, 42 minutes and 33 secs.
+   kameloso | Broadcast ended. Streamer123 streamed for 1 hour, 42 minutes and 33 seconds.
         Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
 
@@ -116,18 +116,6 @@ Streamer123 | !timer add 0 600 0 Join our community at https://discord.gg/高所
    kameloso | Timer added.
 Streamer123 | !timer del 2
    kameloso | 1/3 timers removed.
-
-        Bob | https://youtu.be/2kr7KDCsIws
-              -- message has been deleted --
-   kameloso | @Bob, stop posting links.
-        Bob | <timed out, 60 seconds>
-Streamer123 | !permit Bob
-   kameloso | @Bob; you are now permitted to post a link for 60 seconds.
-        Bob | https://youtu.be/2kr7KDCsIws
-Streamer123 | !whitelist add Alice
-   kameloso | whitelisted Alice.
-      Alice | https://youtu.be/2kr7KDCsIws
-              -- link allowed --
 
 Streamer123 | !counter add deaths
    kameloso | Counter deaths added! Access it with !deaths.
