@@ -139,9 +139,9 @@ Streamer123 | !deaths=0
 Streamer123 | !stopwatch start
    kameloso | Stopwatch started!
 Streamer123 | !stopwatch
-   kameloso | Elapsed time: 18 mins 42 secs
+   kameloso | Elapsed time: 18 minutes and 42 seconds
 Streamer123 | !stopwatch stop
-   kameloso | Stopwatch stopped after 48 minutes 10 secs.
+   kameloso | Stopwatch stopped after 48 minutes and 10 seconds.
 ```
 
 Feedback and ideas welcome.
