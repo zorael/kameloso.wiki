@@ -1,6 +1,6 @@
-This is a list of the current plugins as of 2021-03-07. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2021-08-12. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
-How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you are properly whitelisted if the command requires that), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
+How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you have the needed permissions), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
 *  `kameloso: sudo PRIVMSG #channel :Hello, world!`
 *  `kameloso: users`
@@ -69,8 +69,6 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: printraw`
 * `printbytes`: Toggle printing all incoming IRC messages split into bytes, for diagnostics.
   * `[bot]: printbytes`
-* `printasserts`: Toggle formatting assert blocks for all incoming IRC events, for copy/pasting into unit tests.
-  * `[bot]: printasserts`
 * `join`: Tell the bot to join a channel (but not set it as a home).
   * `[bot]: join` `[channel]`
 * `part`: Tell the bot to part from a channel.
