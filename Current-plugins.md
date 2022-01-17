@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2021-08-12. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-01-18. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you have the needed permissions), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -103,6 +103,8 @@ It supports the following commands:
 The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
 
 It supports the following commands:
+* `roll`: Randomises a number.
+  * `!roll`
 * `say`/`echo`: Repeats text. Amazing.
   * `!say` `[text...]`
   * `!echo` `[text...]`
@@ -181,10 +183,10 @@ These are not currently automatically replayed, such as when a user joins, but c
 It supports the following commands:
 * `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
   * `!quote` `[account]`
-  * `!quote` `[account]` `[new quote]`
+  * `!quote` `[account]` `[new quote...]`
 * `modquote`: Modifies the text of an existing quote. Not specifying a new text will print the quote as it currently is.
   * `!modquote` `[account]` `[quote index]`
-  * `!modquote` `[account]` `[quote index]` `[new text]`
+  * `!modquote` `[account]` `[quote index]` `[new text...]`
 * `delquote`: Removes a quote from the quote database.
   * `!delquote` `[account]` `[quote index]`
 * `mergequotes`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
@@ -226,7 +228,7 @@ It supports the following commands:
 * `uptime`: Query the bot for how long the stream has ben ongoing.
   * `!uptime`
 * `timer`: Adds to, removes from or clears the list of timered announcements. These are sent occasionally and can be used to advertise about social media, etc.
-  * `!timer` `add` `[message threshold]` `[time threshold]` `[stagger seconds]` `[timer text]`
+  * `!timer` `add` `[message threshold]` `[time threshold]` `[stagger seconds]` `[timer text...]`
   * `!timer` `del` `[timer index]`
   * `!timer` `list` `[optional timer index starting number]`
   * `!timer` `clear`
