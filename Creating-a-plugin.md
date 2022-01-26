@@ -29,7 +29,9 @@ This is enough. Everything else is the implementation of your plugin. Only the a
 To get it to actually do something, create some functions and *annotate* them with the *user-defined attribute* (**UDA**\[[2]\]) type member of enum `IRCEvent.Type` you want them to trigger upon. It is as simple as adding a `@(IRCEvent.Type.SOMETYPE)` to your function signature. These should be placed at the top module level, and not as methods to your class.
 
 ```d
-@(IRCEvent.Type.QUERY)
+@(IRCEventHandler()
+    .onEvent(IRCEvent.Type.QUERY)
+)
 void onQuery(MyPlugin plugin, const ref IRCEvent event)
 {
     writeln("I received a QUERY!");
