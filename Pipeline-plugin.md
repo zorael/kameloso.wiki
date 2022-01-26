@@ -5,7 +5,7 @@ On Posix systems (Linux, macOS, similar) the Pipeline plugin gets compiled. It c
 Sending strings to the server is as easy as just piping strings into the fifo. Assuming a nickname of `kameloso` and a server of `irc.freenode.net`;
 
 ```bash
-$ echo "PRIVMSG #channel :Hello world!" > kameloso@irc.freenode.net
+$ echo "PRIVMSG #channel :Hello world!" > kameloso@irc.libera.chat
 ```
 
 ## To the bot
