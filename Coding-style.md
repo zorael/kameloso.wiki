@@ -40,6 +40,7 @@ $ dfmt --split_operator_at_line_end=true --space_after_cast=false --compact_labe
 @(IRCEventHandler()
     .onEvent(IRCEvent.Type.ANY)
     .chainable(true)
+    .verbose(true)
     .addCommand(
         IRCEventHandler.Command()
             .word("word")
