@@ -37,9 +37,15 @@ $ dfmt --split_operator_at_line_end=true --space_after_cast=false --compact_labe
         [adrdoxNativeLink]
         [rarelySeeThis]
  +/
-@AttributeStruct
-@AttributeStruct("with constructor")
-@(AttributeEnum.member)
+@(IRCEventHandler()
+    .onEvent(IRCEvent.Type.ANY)
+    .chainable(true)
+    .addCommand(
+        IRCEventHandler.Command()
+            .word("word")
+            .policy(PrefixPolicy.prefixed)
+    )
+)
 void functionName(templateParam, T)(T variableName, T secondVariable,
     T thirdVariableIndented) // @safe inferred, only add if we need the guarantee
 if (someConstraint!T && ownUnindentedLine!T)
