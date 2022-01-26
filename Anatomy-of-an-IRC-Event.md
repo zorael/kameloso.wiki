@@ -22,9 +22,15 @@ final class MyPlugin : IRCPlugin
     mixin IRCPluginImpl;
 }
 
-@(IRCEvent.Type.CHAN)
-@(PermissionsRequired.ignore)
-@BotCommand(PrefixPolicy.prefixed, "hello")
+@(IRCEventHandler()
+    .onEvent(IRCEvent.Type.CHAN)
+    .permissionsRequired(Permissions.ignore)
+    .addCommand(
+        IRCEventHandler.Command()
+            .word("hello")
+            .policy(PrefixPolicy.prefixed)
+    )
+)
 void onHello(MyPlugin plugin, const ref IRCEvent event)
 {
     chan(plugin.state, event.channel, "Hello World!");
