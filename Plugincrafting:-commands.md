@@ -3,10 +3,24 @@ Plugin behaviour, or rather the behaviour of the annotated functions that make u
 ## Bot commands
 
 ```d
-struct BotCommand
+struct Command
 {
-    PrefixPolicy policy;
-    string word;
+    struct Given
+    {
+        PrefixPolicy policy;
+        string word;
+        string description;
+        string syntax;
+        bool hidden;
+    }
+
+    Given given;
+
+    ref auto policy(PrefixPolicy);
+    ref auto word(string);
+    ref auto description(string);
+    ref auto syntax(string);
+    ref auto hidden(bool);
 }
 ```
 
@@ -15,8 +29,21 @@ A *bot command* is the start of a message, delimited with (hardcoded) spaces, co
 ```d
 struct BotRegex
 {
-    PrefixPolicy policy;
-    string expr;
+    struct Given
+    {
+        PrefixPolicy policy;
+        StdRegex!char engine;
+        string expression;
+        string description;
+        bool hidden;
+    }
+
+    Given given;
+
+    ref auto policy(PrefixPolicy);
+    ref auto expression(string);
+    ref auto description(string);
+    ref auto hidden(bool);
 }
 ```
 
