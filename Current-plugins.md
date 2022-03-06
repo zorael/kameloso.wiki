@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-01-18. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-03-06. It is not automatically generated, so some commands may be missing, or stale ones may remain here while being deleted from the bot. Furthermore, some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you have the needed permissions), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -219,8 +219,8 @@ It supports the following commands:
 The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
 It supports the following commands:
-* `start`: Register the channel/streamer as having started streaming.
-  * `!start`
+* `start`: Register the channel/streamer as having started streaming, optionally with a time already elapsed in `HH:MM` or `MM` form.
+  * `!start` `[optional HH:MM or MM time already elapsed]`
 * `stop`: Register a stream as stopped.
   * `!stop`
 * `uptime`: Query the bot for how long the stream has ben ongoing.
@@ -233,8 +233,8 @@ It supports the following commands:
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
   * `!followage` `[optional username]`
 * `shoutout`/`so`: Emits a shoutout to another streamer, providing a link to their channel and echoing what game they last streamed.
-  * `!shoutout` `[name of other streamer]`
-  * `!so` `[name of other streamer]`
+  * `!shoutout` `[name of other streamer]` `[optional number of times to spam]`
+  * `!so` `[name of other streamer]` `[optional number of times to spam]`
 
 ## votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
