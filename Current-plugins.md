@@ -100,7 +100,7 @@ It supports the following commands:
   * `!op`
 
 ## chatbot
-The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `www.bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
+The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
 
 It supports the following commands:
 * `say`/`echo`: Repeats text. Amazing.
