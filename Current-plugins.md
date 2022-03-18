@@ -27,7 +27,7 @@ Use the `!help` command to get an accurate list of all the plugins currently ava
 * [votes](#votes)
 * [webtitles](#webtitles)
 
-## admin
+### admin
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed, but then some changes would only be possible to change by manually editing resource files. Some commands are only available if the program was compiled in debug mode.
 
 It supports the following commands (where `[bot]` is the bot's current nickname):
@@ -88,7 +88,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `cycle`: Cycles a channel (parting it and rejoining it immediately afterwards.
   * `[bot]: cycle` `[optional channel]` `[optional delay in seconds]` `[optional join key]`
 
-## automode
+### automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
 
 It supports the following commands:
@@ -99,7 +99,7 @@ It supports the following commands:
 * `op`: Request automodes to be applied to you, if they weren't for some reason.
   * `!op`
 
-## chatbot
+### chatbot
 The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
 
 It supports the following commands:
@@ -111,7 +111,7 @@ It supports the following commands:
 * `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
   * `!bash` `[optional bash.org quote ID]`
 
-## counter
+### counter
 The Counter plugin allows you to create runtime counter commands to keep count of how many times something has occurred. This can be used to track deaths in video game streams, for instance.
 
 It supports the following commands:
@@ -125,19 +125,21 @@ It supports the following commands:
   * `![word]-[optional number]`
   * `![word]=[number]`
 
-## help
+### help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
 * `help`: Send a list of all* available commands to the requester, in the channel or in a private query message depending on applicability and configuration.
   * `!help`
 
-## notes
+> "Soft" commands, like counters and oneliner triggers, are not included in the listing.
+
+### notes
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
 
 It supports the following commands:
 * `note`: Leave a note to a user, to be replayed when they come online.
   * `!note` `[account]` `[text...]`
 
-## oneliners
+### oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
 
 It supports the following commands:
@@ -149,7 +151,7 @@ It supports the following commands:
 
 This functionality was historically part of the Twitch bot plugin.
 
-## pipeline
+### pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, macOS, ...).
 
 A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `:` colon are broadcast as messages aimed for a plugin. The `admin` plugin can be controlled this way.
@@ -166,14 +168,14 @@ $ echo ':admin set printer.filterMost=false' > kameloso@irc.freenode.net
 
 It has no commands.
 
-## printer
+### printer
 The Printer plugin takes all `dialect.ircdefs.IRCEvent`s and prints them to the local terminal, formatted and optionally in colour.
 
 This used to be part of the core program, but with UDAs it's easy to split off into its own plugin.
 
 It has no commands.
 
-## quotes
+### quotes
 The Quotes plugin provides the ability to save and replay user quotes.
 
 These are not currently automatically replayed, such as when a user joins, but can rather be actively queried by use of the `quote` verb.
@@ -190,12 +192,12 @@ It supports the following commands:
 * `mergequotes`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
   * `!mergequotes` `[source]` `[target]`
 
-## sedreplace
+### sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
 It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/` and similar. It supports a delimiter of `/`, `|`, `#`, `@`, ` `, `_` and `;`, but more can be trivially added.
 
-## seen
+### seen
 The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
 
 > Note: By default only users in your home channels are tracked. To monitor and record all users (even those in guest channels), the `dub.sdl` file will have to be modified and the `OmniscientSeen` version enabled.
@@ -204,7 +206,7 @@ It supports the following commands:
 * `seen`: Query the bot for when a user was last seen.
   * `!seen` `[nickname]`
 
-## stopwatch
+### stopwatch
 The Stopwatch plugin allows you to create stopwatch-like timers, to get how much time passed between the creation of one and the cessation of it.
 
 It supports the following commands:
@@ -215,7 +217,7 @@ It supports the following commands:
   * `!stopwatch`
   * `!stopwatch` `clear`
 
-## twitchbot
+### twitchbot
 The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
 It supports the following commands:
@@ -236,7 +238,7 @@ It supports the following commands:
   * `!shoutout` `[name of other streamer]` `[optional number of times to spam]`
   * `!so` `[name of other streamer]` `[optional number of times to spam]`
 
-## votes
+### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
 
 It supports the following commands:
@@ -245,7 +247,7 @@ It supports the following commands:
   * `!poll` `abort`
   * `!poll` `end`
 
-## webtitles
+### webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
 
 It does not take any commands but rather listens for messages that look like HTTP URLs.
