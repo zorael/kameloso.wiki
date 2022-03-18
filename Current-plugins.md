@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-03-12. It is not automatically generated. Additionally, some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-03-12. Some commands may be gated to only be available in debug builds.
 
 How to trigger these commands varies based on both the hardcoded definitions of the command, and the `CoreSettings.prefix` that the configuration file defines. Assuming the default prefix of `!`, most commands can be toggled with `!command` (provided you have the needed permissions), but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -44,7 +44,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `home`: Add or remove a home directory for the bot to operate in.
   * `!home` `add` `[channel]`
   * `!home` `del` `[channel]`
-  * `!home` `list`* `operator`: List, add or remove an account (or nickname) to/from the list of operators/moderators allowed to trigger bot commands gated behind operator checks.
+  * `!home` `list`
 * `staff`: List, add or remove an account (or nickname) to/from the list of owners of the current channel.
   * `!staff` `add` `[account or nickname]`
   * `!staff` `del` `[account or nickname]`
