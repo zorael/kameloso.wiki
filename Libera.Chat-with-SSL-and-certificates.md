@@ -1,4 +1,3 @@
-# Libera.Chat SSL
 To set up connecting to [Libera.Chat](https://libera.chat) using SSL and a client certificate, you first need to have registered a services account by messaging `NickServ`. Preferably in a normal IRC client so you can input messages easily, but this can [also be done](#addendum) using the Pipeline plugin.
 
 > Refer to https://libera.chat/guides/certfp for details.
