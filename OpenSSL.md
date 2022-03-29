@@ -1,4 +1,4 @@
-**kameloso** uses [**OpenSSL**](https://www.openssl.org) to establish secure connections. It is the de facto standard SSL library in the Posix sphere (Linux, macOS, ...), but not so on Windows. If you run into errors about *failing to set up an SSL context* when attempting to connect on Windows, download and install **Win64/32 OpenSSL v3.0.x Light** from [here](https://slproweb.com/products/Win32OpenSSL.html), and opt to install to system directories when asked.
+**kameloso** uses [**OpenSSL**](https://www.openssl.org) to establish secure connections. It is the de facto standard SSL library in the Posix sphere (Linux, macOS, ...), but not so on Windows. If you run into errors about *failing to set up an SSL context* when attempting to connect on Windows, download and install **Win64/32 OpenSSL v1.1.1n Light** from [here](https://slproweb.com/products/Win32OpenSSL.html), and opt to install to Windows system directories when asked.
 
 ## Alternative shells
 
