@@ -11,11 +11,6 @@ An alternative is to use a different shell environment, such as any one of **Git
 * Windows Subsystem for Linux: https://docs.microsoft.com/en-us/windows/wsl/install
 * ...
 
-## Connecting
-
-To connect to an SSL server, it's generally enough to just connect to a standard SSL port, such as **6697** or **443**.
-
-If you're connecting to an SSL server on a non-standard port and the autodetection doesn't work, simply pass `--ssl` to the program to force it, or persistently set `ssl` to `true` in the configuration file, under `[Connection]`.
 
 ## SSL certificate verification
 
@@ -27,3 +22,9 @@ caBundleFile                cacert.pem
 ```
 
 You can also specify one at the command line with `--cacert`.
+
+## Connecting
+
+To connect to an SSL server, it's generally enough to just connect to a standard SSL port, such as **6697** or **443**.
+
+If you're connecting to an SSL server on a non-standard port and the autodetection doesn't work, simply pass `--ssl` to the program to force it, or persistently set `ssl` to `true` in the configuration file, under `[Connection]`.
