@@ -24,6 +24,8 @@ An alternative is to use a different shell environment, such as any one of **Git
 * Windows Subsystem for Linux: https://docs.microsoft.com/en-us/windows/wsl/install
 * ...
 
+Mind that some alternative shells still require you to download a certificate bundle.
+
 ## Connecting
 
 To connect to an SSL server, it's generally enough to just connect to a standard SSL port, such as **6697** or **443**.
