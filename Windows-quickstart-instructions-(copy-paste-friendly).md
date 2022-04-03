@@ -15,7 +15,7 @@ This will create a new configuration file `kameloso.conf`, in `%APPDATA%\kamelos
 kameloso.exe --get-openssl --get-cacert
 ```
 
-This will open the download page for **OpenSSL for Windows** in your web browser. Scroll down and download **v1.1.1 Light** (`MSI` or `EXE` doesn't matter), open it and opt to *install to Windows system directories* when asked.
+This will open the download page for **OpenSSL for Windows** in your web browser. Scroll down and download **v1.1.1 Light** (not **v3.0.x**. `MSI` or `EXE` doesn't matter), open it and opt to *install to Windows system directories* when asked.
 
 It will also download a `cacert.pem` file in a second tab. Place it in `%APPDATA%\kameloso` next to the configuration file. Use the file manager.
 
