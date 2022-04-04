@@ -31,7 +31,7 @@ This will set the certificate bundle filename in the configuration file to `cace
 kameloso.exe --gedit
 ```
 
-This will open the configuration file with a graphical text editor (default **Notepad**). Now enter your server information, username, passwords and passes, home and guest channels, administrator accounts, etc. Take a minute to scroll down and see what settings there are to change.
+This will open the configuration file with a **g**raphical text **edit**or (default **Notepad**). Now enter your server information, username, passwords and passes, home and guest channels, administrator accounts, etc. Take a minute to scroll down and see what settings there are to change.
 
 ### Twitch
 If you want to connect to Twitch and have entered a Twitch server address (`irc.chat.twitch.tv`), at this point log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following.
