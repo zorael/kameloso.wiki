@@ -11,14 +11,14 @@ chmod +x kameloso
 
 This will make the `kameloso` file executable.
 
-### Text editor
+### Configuration file
 ```sh
 ./kameloso --gedit
 ```
 
 This will create a new configuration file and open it with a **g**raphical text **edit**or (or whatever program you have set up to open `*.conf` files with). Now enter your server information, username, passwords and passes, home and guest channels, administrator accounts, etc. Take a minute to scroll down and see what settings there are to change.
 
-> You can make it `kameloso --edit` if you want to use a terminal text editor.
+> You can make it `kameloso --edit` if you want to use a terminal text editor, e.g. `vim` or `nano`.
 
 ### Twitch
 If you want to connect to Twitch and have entered a Twitch server address (`irc.chat.twitch.tv`), at this point log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following.
