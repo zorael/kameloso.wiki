@@ -9,7 +9,7 @@ Download `kameloso` from [**Releases**](https://github.com/zorael/kameloso/relea
 chmod +x kameloso
 ```
 
-This will make the `kameloso` file executable.
+This will make the `kameloso` file e**x**ecutable.
 
 ### Configuration file
 ```sh
