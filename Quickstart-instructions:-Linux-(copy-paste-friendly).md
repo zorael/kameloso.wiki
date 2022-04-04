@@ -1,4 +1,4 @@
-> Minor terminal knowledge required (traversing directories with `cd`, changing permissions with `chmod`).
+> Minor terminal knowledge required (traversing directories with `cd`).
 
 ### Download the program
 
