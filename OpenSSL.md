@@ -15,7 +15,7 @@ caBundleFile                cacert.pem
 
 ## Alternative shells
 
-An alternative is to use a different shell environment, such as any one of **Git for Windows** (Bash)/**MinGW64**, **MSYS2**, **Cygwin** and **Windows Subsystem for Linux** (likely among others), all/most of which either include said libraries or at the very least offer the ability to install them. Or just limit yourself to non-SSL connections and live without some plugin features. Mind that some alternative shells still require you to download a certificate bundle.
+An alternative is to use a different shell environment, such as any one of **Git for Windows** (Bash)/**MinGW64**, **MSYS2**, **Cygwin** and **Windows Subsystem for Linux** (likely among others), all/most of which either include said libraries or at the very least offer the ability to install them. Or just limit yourself to non-SSL connections and live without some plugin features.
 
 * Git for Windows: https://gitforwindows.org
 * MinGW64: https://www.mingw-w64.org
@@ -23,8 +23,6 @@ An alternative is to use a different shell environment, such as any one of **Git
 * Cygwin: https://www.cygwin.com
 * Windows Subsystem for Linux: https://docs.microsoft.com/en-us/windows/wsl/install
 * ...
-
-Mind that some alternative shells still require you to download a certificate bundle.
 
 ## Connecting
 
