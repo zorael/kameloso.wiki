@@ -34,7 +34,7 @@ Open your configuration file by passing `--gedit` or `--edit`.
 
 * Change the port to `6697` to enable SSL
 * Enter the path to your newly-created `libera.pem` as *both* `privateKeyFile` and `certFile` under `[Connection]`. Relative paths are resolved as starting in your configuration directory
-*  Set `ssl` to `true` (optional; inferred true by port `6697`)
+* Optional: set `ssl` to `true` (not required; inferred `true` by port `6697`)
 
 ```ini
 [Connection]
