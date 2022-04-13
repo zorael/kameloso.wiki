@@ -15,7 +15,7 @@ This will download and launch the installer for **OpenSSL for Windows**, require
 kameloso.exe --gedit
 ```
 
-This will create a configuration file and open it with a **g**raphical text **edit**or (default **Notepad**). Enter your server information, username, passwords and passes, home and guest channels, administrator accounts, etc. Take a minute to scroll down and see what settings there are to change.
+This will create a new configuration file and open it with a **g**raphical text **edit**or (default **Notepad**). Enter your server information, username, passwords and passes, home and guest channels, administrator accounts, etc. Take a minute to scroll down and see what settings there are to change.
 
 ### Twitch
 If you want to connect to Twitch and have entered a Twitch server address (`irc.chat.twitch.tv`), at this point log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following.
