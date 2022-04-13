@@ -11,7 +11,7 @@ chmod +x kameloso
 
 This will make the `kameloso` file e**x**ecutable.
 
-### Configuration file
+### Graphical editor and implicitly creating configuration file
 ```sh
 ./kameloso --gedit
 ```
@@ -27,11 +27,11 @@ If you want to connect to Twitch and have entered a Twitch server address (`irc.
 ./kameloso --set twitchbot.keygen
 ```
 
-Then follow the on-screen instructions. If you have a bot account you want to use and you'd rather not log out your main account, simply use a private/incognito window.
+Follow the on-screen instructions. If you have a bot account you want to use and you'd rather not log out your main account, simply use a private/incognito window.
 
 ### Done
 ```h
 ./kameloso
 ```
 
-This will make the bot read the configuration file and connect to your server as you set it up to do.
+This will make the bot read the configuration file and connect to your server.
