@@ -2,7 +2,7 @@
 
 ## Connecting
 
-To connect to an SSL server, it's generally enough to just connect to a standard SSL port, such as **6697** or **443**.
+To connect to an SSL server it's generally enough to just connect to a standard SSL port, such as **6697** or **443**.
 
 If you're connecting to an SSL server on a non-standard port and the autodetection doesn't work, simply pass `--ssl` to the program to force it, or persistently set `ssl` to `true` in the configuration file, under `[Connection]`.
 
