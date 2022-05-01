@@ -256,8 +256,9 @@ It supports the following commands:
   * `!so` `[name of other streamer]` `[optional number of times to spam]`
 * `ecount`: Reports how many times an emote has been seen in the channel. Note that only Twitch's own emotes are supported.
   * `!ecount` `[emote]`
-* `repeat`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
+* `repeat`/`spam`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
   * `!repeat` `[times]` `[text...]`
+  * `!spam` `[times]` `[text...]`
 * `vanish`/`poof`: Lets a viewer clear the chat of their own messages by timing them out briefly.
   * `!vanish`
   * `!poof` 
