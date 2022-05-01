@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-03-26. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-05-02. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `CoreSettings.prefix` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -146,7 +146,10 @@ The Oneliners plugin listens for custom commands and replies with preset lines. 
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
-  * `!oneliner` `add` `[trigger]` `[text...]`
+  * `!oneliner` `add` `[trigger]` `[type]` `[text...]`
+  * `!oneliner` `
+  * `!oneliner` `
+  * `!oneliner` `
   * `!oneliner` `del` `[trigger]`
 * `commands`: List current oneliners.
   * `!commands`
