@@ -23,6 +23,7 @@ Use the `!help` command to get an accurate list of all the plugins currently ava
 * [sedreplace](#sedreplace)
 * [seen](#seen)
 * [stopwatch](#stopwatch)
+* [timer](#timer)
 * [twitchbot](#twitchbot)
 * [votes](#votes)
 * [webtitles](#webtitles)
