@@ -225,7 +225,7 @@ It supports the following commands:
   * `!stopwatch` `clear`
 
 ### timer
-The Timer plugin allows you to create periodical announcement timers, that echo lines of text at regular intervals. "Regular intervals" are counted by time and by channel activity (messages seen). A timer may therefore have a periodicity of "100 messages and 600 seconds", with which it would repeat after seeing 100 messages *and* ten minutes passing ...provided you passed `both` as `[condition]` when creating it. If you pass `either`, it repeats after seeing 100 messages *or* ten minutes pass.
+The Timer plugin allows you to create periodical announcement timers that echo lines of text at regular intervals. "Regular intervals" are counted by time and by channel activity (messages seen). A timer may therefore have a periodicity of "100 messages and 600 seconds", with which it would repeat after seeing 100 messages *and* ten minutes passing ...provided you passed `both` as `[condition]` when creating it. If you pass `either`, it repeats after seeing 100 messages *or* ten minutes pass.
 
 `[type]` may be either `random` or `sequential`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each announcement or if it will echo them in an ordered fashion.
 
@@ -257,6 +257,9 @@ It supports the following commands:
   * `!ecount` `[emote]`
 * `repeat`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
   * `!repeat` `[times]` `[text...]`
+* `vanish`/`poof`: Lets a viewer clear the chat of their own messages by timing them out briefly.
+  * `!vanish`
+  * `!poof` 
 
 ### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
