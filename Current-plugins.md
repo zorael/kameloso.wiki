@@ -255,6 +255,8 @@ It supports the following commands:
   * `!so` `[name of other streamer]` `[optional number of times to spam]`
 * `ecount`: Reports how many times an emote has been seen in the channel. Note that only Twitch's own emotes are supported.
   * `!ecount` `[emote]`
+* `repeat`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
+  * `!repeat` `[times]` `[text...]`
 
 ### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
