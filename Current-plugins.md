@@ -144,13 +144,15 @@ It supports the following commands:
 ### oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
 
+`[type]` may be either `random` or `sequential`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each invocation or if it will echo them in an ordered fashion.
+
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
   * `!oneliner` `add` `[trigger]` `[type]` `[text...]`
-  * `!oneliner` `
-  * `!oneliner` `
-  * `!oneliner` `
-  * `!oneliner` `del` `[trigger]`
+  * `!oneliner` `insert` `[trigger]` `[position]` `[text...]`
+  * `!oneliner` `append` `[trigger]` `[text...]`
+  * `!oneliner` `del` `[trigger]` `[optional position]`
+  * `!oneliner` `list`
 * `commands`: List current oneliners.
   * `!commands`
 
@@ -222,6 +224,20 @@ It supports the following commands:
   * `!stopwatch`
   * `!stopwatch` `clear`
 
+### timer
+The Timer plugin allows you to create periodical announcement timers, that echo lines of text at regular intervals. "Regular intervals" are counted by time and by channel activity (messages seen). A timer may therefore have a periodicity of "100 messages and 600 seconds", with which it would repeat after seeing 100 messages *and* ten minutes passing ...provided you passed `both` as `[condition]` when creating it. If you pass `either`, it repeats after seeing 100 messages *or* ten minutes pass.
+
+`[type]` may be either `random` or `sequential`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each announcement or if it will echo them in an ordered fashion.
+
+It supports the follwing commands:
+* `timer`: Manages timers.
+  * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[stagger message count]` `[stagger time]`
+  * `!timer` `add` `[name]` `[text...]`
+  * `!timer` `insert` `[name]` `[position]` `[text...]`
+  * `!timer` `del` `[optional line number]`
+  * `!timer` `list`
+  * `!timer` `clear`
+
 ### twitchbot
 The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
@@ -232,16 +248,13 @@ It supports the following commands:
   * `!stop`
 * `uptime`: Query the bot for how long the stream has ben ongoing.
   * `!uptime`
-* `timer`: Adds to, removes from or clears the list of timered announcements. These are sent occasionally and can be used to advertise about social media, etc.
-  * `!timer` `add` `[message threshold]` `[time threshold]` `[stagger seconds]` `[timer text...]`
-  * `!timer` `del` `[timer index]`
-  * `!timer` `list` `[optional timer index starting number]`
-  * `!timer` `clear`
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
   * `!followage` `[optional username]`
 * `shoutout`/`so`: Emits a shoutout to another streamer, providing a link to their channel and echoing what game they last streamed.
   * `!shoutout` `[name of other streamer]` `[optional number of times to spam]`
   * `!so` `[name of other streamer]` `[optional number of times to spam]`
+* `ecount`: Reports how many times an emote has been seen in the channel. Note that only Twitch's own emotes are supported.
+  * `!ecount` `[emote]`
 
 ### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
