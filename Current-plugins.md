@@ -250,12 +250,14 @@ It supports the following commands:
 * `uptime`: Query the bot for how long the stream has ben ongoing.
   * `!uptime`
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
-  * `!followage` `[optional username]`
+  * `!followage` `[optional nickname]`
 * `shoutout`/`so`: Emits a shoutout to another streamer, providing a link to their channel and echoing what game they last streamed.
   * `!shoutout` `[name of other streamer]` `[optional number of times to spam]`
   * `!so` `[name of other streamer]` `[optional number of times to spam]`
 * `ecount`: Reports how many times an emote has been seen in the channel. Note that only Twitch's own emotes are supported.
   * `!ecount` `[emote]`
+* `watchtime`: Reports how long a user has been watching the channel's streams, in total. An optional nickname may be supplied.
+  * `!watchtime` `[optional nickname]`
 * `repeat`/`spam`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
   * `!repeat` `[times]` `[text...]`
   * `!spam` `[times]` `[text...]`
