@@ -8,48 +8,42 @@ Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they co
 
 ## Connecting
 
-To connect you must supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) **pass** (not password). These authorisation tokens are unique to your user, *paired* with an application. As such, you need a new one for each and every program you want to access Twitch with, this one being no exception.
+To connect to Twitch servers you must first build a configuration that includes support for it, which is currently either `twitch` or `dev`.
 
-Run the bot with `--set twitchbot.keygen` to start the captive process of generating one. It will open a browser window, in which you are asked to log onto Twitch *on Twitch's own servers*. Verify this by checking the page address; it should end with `twitch.tv`, with the little lock symbol showing the connection is secure.
+You must also supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) `pass` (not to be confused with `password`). These authorisation tokens are unique to your user paired with an application. As such, you need a new one for each and every program you want to access Twitch with.
 
-> Note: At no point is the bot privy to your login credentials! The logging-in is wholly done on Twitch's own servers, and no information is sent to any third parties. The code that deals with this is open for audit; [`generateKey` in `plugins/twitchbot/api.d`](https://github.com/zorael/kameloso/blob/master/source/kameloso/plugins/twitchbot/api.d)
+Run the bot with `--set twitch.keygen` to start the captive process of generating one. It will open a browser window, in which you are asked to log onto Twitch *on Twitch's own servers*. Verify this by checking the page address; it should end with `.twitch.tv`, with the little lock symbol showing the connection is secure.
 
-After entering your login and password and clicking `Authorize`, you will be redirected to an empty "this site can't be reached" page. Copy the URL address of it and paste it into the terminal, when asked. It will parse the address, extract your authorisation token, and offer to save it to your `kameloso.conf` configuration file.
+> Note: At no point is the bot privy to your Twitch login credentials! The logging-in is wholly done on Twitch's own servers, and no information is sent to any third parties. The code that deals with this is open for audit; [`generateKey` in `twitchbot/keygen.d`](source/kameloso/plugins/twitchbot/keygen.d).
 
-If you prefer to generate the token manually, here is the URL you need to follow. The only thing the generation process does is open it for you, and help with saving the end key to disk.
+After entering your login and password and clicking **Authorize**, you will be redirected to an empty "`this site can't be reached`" or "`unable to connect`" page. Copy the URL address of it and paste it into the terminal, when asked. It will parse the address, extract your authorisation token, and offer to save it to your configuration file.
 
-```
-https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=tjyryd2ojnqr8a51ml19kn1yi2n0v1&redirect_uri=http://localhost&scope=bits:read+channel:edit:commercial+channel:read:subscriptions+user:edit+user:edit:broadcast+channel_editor+user_blocks_edit+user_blocks_read+user_follows_edit+channel:moderate+chat:edit+chat:read+whispers:edit+whispers:read
-```
+If you prefer to generate the token manually, [**here is the URL you need to follow**](https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=tjyryd2ojnqr8a51ml19kn1yi2n0v1&redirect_uri=http://localhost&scope=channel:moderate+chat:edit+chat:read+whispers:edit+whispers:read&force_verify=true). The only thing the generation process does is open it for you, and automate saving the end key to disk.
 
 ## Example configuration
 
-The Twitch SSL port is **6697** (or **443**).
-
 ```ini
 [IRCClient]
-nickname            yourtwitchaccount
+nickname            botaccount
 user                ignored
 realName            likewise
 
 [IRCBot]
 #account
 #password
-pass                oauth:personalaccesstokengoeshere
-admins              otheraccount
-homeChannels        #yourtwitchaccount,#otheraccount
-guestChannels       #streamer1,#streamer2,#streamer3
+pass                personaloauthauthorisationtoken
+admins              mainaccount
+homeChannels        #mainaccount,#botaccount
+#guestChannels
 
 [IRCServer]
 address             irc.chat.twitch.tv
-port                443
+port                6697
 ```
 
+The Twitch SSL port is **6697** (and **443**). For non-encrypted traffic, use the default port **6667**.
+
 ## Streamer assistant bot
-
-There is a basic streamer assistant bot plugin but it is opt-in during compilation; build the `twitch` configuration to compile it. Even if built it can be disabled in the configuration file under the `[TwitchBot]` section. If the section doesn't exist, regenerate the file after having compiled with the bot included. (It will not show up when generating the file if the plugin is not compiled in.)
-
-Much but not all of the bot can be used on Twitch servers. Notably there is no point having the Automodes plugin enabled, as modes are not really set in such a way there.
 
 **Please make the bot a moderator to prevent its messages from being as aggressively rate-limited.**
 
@@ -70,33 +64,26 @@ Streamer123 | !stop
    kameloso | Streamer123 is currently not streaming.
 
 (...assuming the Oneliner plugin is enabled and a prefix of '!'...)
-        Bob | !commands
-   kameloso | There are no commands available right now.
-Streamer123 | !oneliner add asdf I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
-   kameloso | Oneliner !asdf added.
-Streamer123 | !oneliner add youtube Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
-   kameloso | Oneliner !youtube added.
-Streamer123 | !oneliner add vods https://twitch.tv/Streamer123/videos
+Streamer123 | !oneliner add
+   kameloso | Usage: !oneliner add [trigger] [type] [text...]
+Streamer123 | !oneliner add info random @$nickname: for more information just use Google
+   kameloso | Oneliner !info added.
+Streamer123 | !oneliner append info @$nickname: for more information just use Bing
+   kameloso | Oneliner inserted!
+Streamer123 | !oneliner add vods sequential See https://twitch.tv/zorael/videos for $streamer's on-demand videos (stored temporarily)
    kameloso | Oneliner !vods added.
-Streamer123 | !oneliner add github Build your own kameloso! See https://github.com/zorael/kameloso
-   kameloso | Oneliner !github added.
-        Bob | !commands
-   kameloso | Available commands: !asdf, !github, !vods, !youtube
-
-        Bob | !youtube
-   kameloso | Check out the replays on YouTube! https://www.youtube.com/user/Streamer123
-        Bob | !vods
-   kameloso | https://twitch.tv/Streamer123/videos
-        Bob | !github
-   kameloso | Build your own kameloso! See https://github.com/zorael/kameloso
+Streamer123 | !oneliner add source sequential I am $bot. Peruse my source at https://github.com/zorael/kameloso
+   kameloso | Oneliner !source added.
+Streamer123 | !info
+   kameloso | @you: for more information just use Google
+Streamer123 | !info
+   kameloso | @you: for more information just use Bing
+Streamer123 | !vods
+   kameloso | See https://twitch.tv/zorael/videos for Channel's on-demand videos (stored temporarily)
+Streamer123 | !commands
+   kameloso | Available commands: !info, !vods, !source
 Streamer123 | !oneliner del vods
    kameloso | Oneliner !vods removed.
-Streamer123 | !oneliner del github
-   kameloso | Oneliner !github removed.
-        Bob | !vods
-        Bob | !github
-        Bob | !commands
-   kameloso | Available commands: !asdf, !youtube
 
 (...assuming the Votes plugin is enabled and a prefix of '!'...)
 Streamer123 | !poll 60 snik snek
@@ -108,14 +95,18 @@ Streamer123 | !poll 60 snik snek
    kameloso | snik : 1 vote (33.3%)
    kameloso | snek : 2 votes (66.6%)
 
-Streamer123 | !timer add 100 300 0 Check out $streamer's build at https://some.url.com/asdf!
-   kameloso | Timer added.
-Streamer123 | !timer add 100 300 150 New VODs are up! https://youtube.com/streamer123
-   kameloso | Timer added.
-Streamer123 | !timer add 0 600 0 Join our community at https://discord.gg/高所恐怖症!
-   kameloso | Timer added.
-Streamer123 | !timer del 2
-   kameloso | 1/3 timers removed.
+Streamer123 | !timer new
+   kameloso | Usage: !timer new [name] [type] [condition] [message threshold] [time threshold] [stagger message count] [stagger time]
+Streamer123 | !timer new mytimer sequential both 100 600 0 0
+   kameloso | New timer added. Use !timer add to add lines.
+Streamer123 | !timer add mytimer This is an announcement on a timer
+   kameloso | Line added to timer mytimer.
+Streamer123 | !timer add mytimer It is sent after 100 messages have been seen and 600 seconds have passed
+   kameloso | Line added to timer mytimer.
+(...time passes, messages get sent...)
+   kameloso | This is an announcement on a timer
+(...time passes, messages get sent...)
+   kameloso | It is sent after 100 messages have been seen and 600 seconds have passed
 
 Streamer123 | !counter add deaths
    kameloso | Counter deaths added! Access it with !deaths.
@@ -133,8 +124,8 @@ Streamer123 | !deaths=0
         Bob | !followage alice
    kameloso | Alice has been a follower for 1 week, 1 hour and 1 minute, since April 2019.
 
-      Alice | !so ray
-   kameloso | Shoutout to Ray! Visit them at https://twitch.tv/*****! (last seen streaming Persona 5 Royal)
+      Alice | !so rayyousay
+   kameloso | Shoutout to RayYouSay! Visit them at https://twitch.tv/rayyousay! (last seen streaming Final Fantasy XIV: A Realm Reborn)
 
 Streamer123 | !stopwatch start
    kameloso | Stopwatch started!
@@ -142,6 +133,20 @@ Streamer123 | !stopwatch
    kameloso | Elapsed time: 18 minutes and 42 seconds
 Streamer123 | !stopwatch stop
    kameloso | Stopwatch stopped after 48 minutes and 10 seconds.
+
+      blorp | !watchtime
+   kameloso | You have been a viewer for a total of 23 hours and 7 minutes.
+      blorp | !watchtime blarp
+   kameloso | Blarp has been a viewer for a total of 1 hour and 24 minutes.
+      blorp | !watchtime blerp
+   kameloso | BLERP has not been watching this channel's streams.
+
+  Hirrsteff | !ecount FrankerZ
+   kameloso | FrankerZ has been used 127 times!
+  Hirrsteff | !ecount :D
+   kameloso | :D has been used 24 times!
+
+   asdfhjkl | !poof
 ```
 
 Feedback and ideas welcome.
