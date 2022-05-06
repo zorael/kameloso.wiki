@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-05-02. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-05-06. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `CoreSettings.prefix` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -145,7 +145,7 @@ It supports the following commands:
 ### oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
 
-`[type]` may be either `random` or `sequential`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each invocation or if it will echo them in an ordered fashion.
+`[type]` may be either `random` or `ordered`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each invocation or if it will echo them in an ordered fashion.
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
@@ -228,7 +228,7 @@ It supports the following commands:
 ### timer
 The Timer plugin allows you to create periodical announcement timers that echo lines of text at regular intervals. "Regular intervals" are counted by time and by channel activity (messages seen). A timer may therefore have a periodicity of "100 messages and 600 seconds", with which it would repeat after seeing 100 messages *and* ten minutes passing ...provided you passed `both` as `[condition]` when creating it. If you pass `either`, it repeats after seeing 100 messages *or* ten minutes pass.
 
-`[type]` may be either `random` or `sequential`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each announcement or if it will echo them in an ordered fashion.
+`[type]` may be either `random` or `ordered`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each announcement or if it will echo them in an ordered fashion.
 
 It supports the follwing commands:
 * `timer`: Manages timers.
