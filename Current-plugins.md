@@ -149,7 +149,7 @@ The Oneliners plugin listens for custom commands and replies with preset lines. 
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
-  * `!oneliner` `new` `[trigger]` `[type]` `[text...]`
+  * `!oneliner` `new` `[trigger]` `[type]`
   * `!oneliner` `insert` `[trigger]` `[position]` `[text...]`
   * `!oneliner` `add` `[trigger]` `[text...]`
   * `!oneliner` `del` `[trigger]` `[optional position]`
@@ -237,7 +237,6 @@ It supports the follwing commands:
   * `!timer` `insert` `[name]` `[position]` `[text...]`
   * `!timer` `del` `[optional line number]`
   * `!timer` `list`
-  * `!timer` `clear`
 
 ### twitchbot
 The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
