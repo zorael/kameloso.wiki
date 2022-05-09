@@ -149,9 +149,9 @@ The Oneliners plugin listens for custom commands and replies with preset lines. 
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
-  * `!oneliner` `add` `[trigger]` `[type]` `[text...]`
+  * `!oneliner` `new` `[trigger]` `[type]` `[text...]`
   * `!oneliner` `insert` `[trigger]` `[position]` `[text...]`
-  * `!oneliner` `append` `[trigger]` `[text...]`
+  * `!oneliner` `add` `[trigger]` `[text...]`
   * `!oneliner` `del` `[trigger]` `[optional position]`
   * `!oneliner` `list`
 * `commands`: List current oneliners.
