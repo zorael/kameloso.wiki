@@ -61,21 +61,26 @@ Streamer123 | !stop
         Bob | !uptime
    kameloso | Streamer123 is currently not streaming.
 
-(...assuming the Oneliner plugin is enabled and a prefix of '!'...)
-Streamer123 | !oneliner add
-   kameloso | Usage: !oneliner add [trigger] [type] [text...]
-Streamer123 | !oneliner add info random @$nickname: for more information just use Google
-   kameloso | Oneliner !info added.
-Streamer123 | !oneliner append info @$nickname: for more information just use Bing
-   kameloso | Oneliner inserted!
-Streamer123 | !oneliner add vods sequential See https://twitch.tv/zorael/videos for $streamer's on-demand videos (stored temporarily)
-   kameloso | Oneliner !vods added.
-Streamer123 | !oneliner add source sequential I am $bot. Peruse my source at https://github.com/zorael/kameloso
-   kameloso | Oneliner !source added.
+Streamer123 | !oneliner new
+   kameloso | Usage: !oneliner new [trigger] [type] [text...]
+Streamer123 | !oneliner new info random
+   kameloso | Oneliner !info created! Use !oneliner add to add lines.
+Streamer123 | !oneliner add info @$nickname: for more information just use Google
+   kameloso | Oneliner line added.
+Streamer123 | !oneliner add info @$nickname: for more information just use Bing
+   kameloso | Oneliner line added.
+Streamer123 | !oneliner new vods ordered
+   kameloso | Oneliner !vods created! Use !oneliner add to add lines.
+Streamer123 | !oneliner add vods See https://twitch.tv/zorael/videos for $streamer's on-demand videos (stored temporarily)
+   kameloso | Oneliner line added.
+Streamer123 | !oneliner new source ordered
+   kameloso | Oneliner !source created! Use !oneliner add to add lines.
+Streamer123 | !oneliner add source I am $bot. Peruse my source at https://github.com/zorael/kameloso
+   kameloso | Oneliner line added.
 Streamer123 | !info
-   kameloso | @you: for more information just use Google
+   kameloso | @Streamer123: for more information just use Google
 Streamer123 | !info
-   kameloso | @you: for more information just use Bing
+   kameloso | @Streamer123: for more information just use Bing
 Streamer123 | !vods
    kameloso | See https://twitch.tv/zorael/videos for Channel's on-demand videos (stored temporarily)
 Streamer123 | !commands
