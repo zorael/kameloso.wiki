@@ -1,11 +1,3 @@
-kameloso remains an IRC bot, but most features will work on Twitch, as its chat is IRC-*like*. The **Automode** plugin is an exception (as modes are not really applicable on Twitch), and it will auto-disable itself appropriately.
-
-That said, in many ways Twitch chat does not behave as a normal IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. You can also only join channels for which a corresponding Twitch user account exists.
-
-See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
-
-Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they conflict with Twitch's own commands.
-
 ## Connecting
 
 To connect to Twitch servers you must first build a configuration that includes support for it, which is currently either `twitch` or `dev`. All pre-compiled binaries available from under [Releases](https://github.com/zorael/kameloso/releases) already have this built-in.
@@ -46,6 +38,8 @@ The Twitch SSL port is **6697** (and **443**). For non-encrypted traffic, use th
 **Please make the bot a moderator to prevent its messages from being as aggressively rate-limited.**
 
 ### Example use
+
+Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they conflict with Twitch's own commands.
 
 ```
 kameloso joined #streamer123
@@ -154,7 +148,13 @@ Streamer123 | !stopwatch stop
 
 Feedback and ideas welcome.
 
-## Limitations
+## Limitations and caveats
+
+kameloso remains an IRC bot, but most features will work on Twitch, as its chat is IRC-*like*. The **Automode** plugin is an exception (as modes are not really applicable on Twitch), and it will auto-disable itself appropriately.
+
+That said, in many ways Twitch chat does not behave as a normal IRC server. Most common IRC commands go unrecognised. Joins and parts are not always advertised. You can also only join channels for which a corresponding Twitch user account exists.
+
+See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
 
 Certain events are not advertised over IRC and instead require [webhooks](https://dev.twitch.tv/docs/api/webhooks-guide) to detect. These sadly include follows, and likely stream starts (which is why broadcasters are required to call `!start` manually).
 
