@@ -31,7 +31,7 @@ address             irc.chat.twitch.tv
 port                6697
 ```
 
-The Twitch SSL port is **6697** (and **443**). For non-encrypted traffic, use the default port **6667**.
+The Twitch SSL port is **6697** (or **443**). For non-encrypted traffic, use the default port **6667**.
 
 ## Streamer assistant bot
 
