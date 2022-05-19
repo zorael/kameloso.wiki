@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-05-10. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-05-16. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -263,6 +263,8 @@ It supports the following commands:
 * `vanish`/`poof`: Lets a viewer clear the chat of their own messages by timing them out briefly.
   * `!vanish`
   * `!poof` 
+* `nuke`: Deletes recent messages containing a supplied word or phrase.
+  * `!nuke` `[word or phrase]`
 
 ### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
