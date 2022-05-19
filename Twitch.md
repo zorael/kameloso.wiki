@@ -144,6 +144,16 @@ Streamer123 | !stopwatch stop
    kameloso | :D has been used 24 times!
 
    asdfhjkl | !poof
+
+    meanie1 | oh yeah that character dies
+    meanie2 | lol they dont know he dies
+    meanie3 | HE DIES
+friendlyMod | !nuke dies
+(...retroactively becomes...)
+    meanie1 | <message deleted>
+    meanie2 | <message deleted>
+    meanie3 | <message deleted>
+friendlyMod | <message deleted>
 ```
 
 Feedback and ideas welcome.
