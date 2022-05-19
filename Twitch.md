@@ -39,7 +39,7 @@ The Twitch SSL port is **6697** (or **443**). For non-encrypted traffic, use the
 
 ### Example use
 
-Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch, as they conflict with Twitch's own commands.
+Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch.
 
 ```
 kameloso joined #streamer123
