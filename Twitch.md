@@ -147,11 +147,13 @@ Streamer123 | !stopwatch stop
 
     meanie1 | oh yeah that character dies
     meanie2 | lol they dont know he dies
+  bystander | wait what?
     meanie3 | HE DIES
 friendlyMod | !nuke dies
 (...retroactively becomes...)
     meanie1 | <message deleted>
     meanie2 | <message deleted>
+  bystander | wait what?
     meanie3 | <message deleted>
 friendlyMod | <message deleted>
 ```
