@@ -37,6 +37,10 @@ The Twitch SSL port is **6697** (or **443**). For non-encrypted traffic, use the
 
 **Please make the bot a moderator to prevent its messages from being as aggressively rate-limited.**
 
+### Song requests
+
+To get song requests to work, you need to register an application to interface with [Google (YouTube)](https://console.cloud.google.com/projectcreate) and/or [Spotify](https://developer.spotify.com/dashboard) servers. To initiate the guides for this, pass `--set twitch.googleKeygen` for YouTube and `--set twitch.spotifyKeygen` for Spotify, then simply follow the on-screen instructions. (They behave much like `--set twitch.keygen`.)
+
 ### Example use
 
 Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch.
@@ -156,6 +160,14 @@ friendlyMod | !nuke dies
   bystander | wait what?
     meanie3 | <message deleted>
 friendlyMod | <message deleted>
+
+(...assuming YouTube song requests enabled...)
+     zorael | !songrequest https://www.youtube.com/watch?v=D6os0Upx5A0
+   kameloso | Disasterpiece - Titan added to playlist.
+
+(...assuming Spotify song requests enabled...)
+        ray | !songrequest https://open.spotify.com/track/2pbQx0tRnUPR5BM3NOJhck?si=845f495252e2481e
+   kameloso | Disasterpiece - Titan added to playlist.
 ```
 
 Feedback and ideas welcome.
