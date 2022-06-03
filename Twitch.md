@@ -14,7 +14,7 @@ If you prefer to generate the token manually, [**here is the URL you need to fol
 
 ```ini
 [IRCClient]
-nickname            botaccount
+nickname            doesntmatter
 user                ignored
 realName            likewise
 
