@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-06-01. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-06-04. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -267,6 +267,12 @@ It supports the following commands:
   * `!nuke` `[word or phrase]`
 * `songrequest`: Requests songs by adding one to a YouTube or Spotify playlist the streamer then plays in the background.
   * `!songrequest` `[YouTube link, YouTube video ID, Spotify link or Spotify track ID]`
+* `settitle`: Sets the channel title.
+  * `!settitle` `[title text]`
+* `setgame`: Sets the current game. A game name of `0` resets it to no game. The name must match what it's called on Twitch; substring matches do not work.
+  * `!setgame` `[game name]`
+* `commercial`: Plays a commercial with the given duration. Must be one of `30`, `60`, `120`, `150` or `180`.
+  * `!commercial` `[length]`
 
 ### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
