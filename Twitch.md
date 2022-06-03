@@ -41,6 +41,16 @@ The Twitch SSL port is **6697** (or **443**). For non-encrypted traffic, use the
 
 To get song requests to work, you need to register an application to interface with [Google (YouTube)](https://console.cloud.google.com/projectcreate) and/or [Spotify](https://developer.spotify.com/dashboard) servers. To initiate the guides for this, pass `--set twitch.googleKeygen` for YouTube and `--set twitch.spotifyKeygen` for Spotify, then simply follow the on-screen instructions. (They behave much like `--set twitch.keygen`.)
 
+### Certain commands require higher permissions
+
+Some functionality, such as setting the channel title or currently played game, require credentials with the permissions of the channel owner. As such, if you want to use such commands you will need to generate OAuth access tokens for the main account separately, much as you generated some for the bot account. This will request keys from Twitch with more permissions, and the authorisation screen should reflect this.
+
+```shell
+$ kameloso --set twitch.superKeygen
+```
+
+> Note: Mind that you need to be logged in as your main account while doing this, or the tokens generated will be ones for the wrong channel.
+
 ### Example use
 
 Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch.
@@ -168,6 +178,9 @@ friendlyMod | <message deleted>
 (...assuming Spotify song requests enabled...)
         ray | !songrequest https://open.spotify.com/track/2pbQx0tRnUPR5BM3NOJhck?si=845f495252e2481e
    kameloso | Disasterpiece - Titan added to playlist.
+
+    someMod | !settitle First playthrough, no backseaters
+    someMod | !setgame Elden Ring
 ```
 
 Feedback and ideas welcome.
