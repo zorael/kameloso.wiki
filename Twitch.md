@@ -181,6 +181,7 @@ friendlyMod | <message deleted>
 
     someMod | !settitle First playthrough, no backseaters
     someMod | !setgame Elden Ring
+    someMod | !commercial 30
 ```
 
 Feedback and ideas welcome.
