@@ -12,4 +12,4 @@ While rare now, if you see errors about not being able to verify certificates, y
 
 ## Why not use Windows' own Secure Channel SSL?
 
-Ideally we would, but there are no ready D libraries for it.
+Ideally we would, but there are no ready D libraries wrappers for it.
