@@ -9,3 +9,7 @@ If you're connecting to an SSL server on a non-standard port and the autodetecti
 ## SSL certificate verification
 
 While rare now, if you see errors about not being able to verify certificates, you may also need to supply a certificate bundle file. Pass `--get-cacert` to download and automatically enable the [`cacert.pem`](https://curl.se/ca/cacert.pem) file extracted from Mozilla Firefox by the cURL project.
+
+## Why not use Windows' own Secure Channel SSL?
+
+Ideally we would, but there are no ready D libraries for it.
