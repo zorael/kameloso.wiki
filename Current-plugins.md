@@ -9,6 +9,8 @@ Use the `!help` command to get an accurate list of all the plugins currently ava
 
 > The following list assumes a prefix of `!`.
 
+In places where a duration is required, you can either enter an amount in seconds, or in an abbreviated form `*d*h*m*s`. As in, `2h`, `1m20s`, `1d2h3m4s`, etc.
+
 ## Table of contents
 * [admin](#admin)
 * [automode](#automode)
