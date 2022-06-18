@@ -277,7 +277,7 @@ It supports the following commands:
 * `commercial`: Plays a commercial with the given duration. Must be one of `30`, `60`, `120`, `150` or `180`.
   * `!commercial` `[length]`
 * `startpoll`: Starts a Twitch poll. Experimental, needs help from an affiliate.
-  * `!startpoll` `[duration]` `[choice1]` `[choice2]` `[...]`
+  * `!startpoll` `"[poll title between quotes]"` `[duration]` `[choice1]` `[choice2]` `[...]`
 * `endpoll`: Ends a currently ongoing Twitch poll.
   * `!endpoll`
 
