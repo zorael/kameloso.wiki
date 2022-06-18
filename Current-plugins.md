@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-06-14. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-06-19. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -276,6 +276,10 @@ It supports the following commands:
   * `!setgame` `[game name]`
 * `commercial`: Plays a commercial with the given duration. Must be one of `30`, `60`, `120`, `150` or `180`.
   * `!commercial` `[length]`
+* `startpoll`: Starts a Twitch poll. Experimental, needs help from an affiliate.
+  * `!startpoll` `[duration]` `[choice1]` `[choice2]` `[...]`
+* `endpoll`: Ends a currently ongoing Twitch poll.
+  * `!endpoll`
 
 ### votes
 The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
