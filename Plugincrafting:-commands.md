@@ -6,46 +6,53 @@ Plugin behaviour, or rather the behaviour of the annotated functions that make u
 // Nested in IRCEventHandler!
 struct Command
 {
-    struct Given
-    {
-        PrefixPolicy policy;
-        string word;
-        string description;
-        string syntax;
-        bool hidden;
-    }
+    private import kameloso.traits : UnderscoreOpDispatcher;
 
-    Given given;
+    PrefixPolicy _policy;
+    string _word;
+    string _description;
+    string[] _syntaxes;
+    bool _hidden;
+
+    mixin UnderscoreOpDispatcher;
+}
+```
+
+The template mixin `UnderscoreOpDispatcher` mixes in an [`opDispatch`](https://tour.dlang.org/tour/en/gems/opdispatch-opapply) that simulates mutator (setter) functions for all members in that struct or class that start with an underscore, with the underscore omitted as the name of the function.
+
+```d
+struct Command
+{
+    PrefixPolicy _policy;
+    string _word;
+    string _description;
+    string[] _syntaxes;
+    bool _hidden;
+
+    // opDispatch then simulates the following:
 
     ref auto policy(PrefixPolicy);
     ref auto word(string);
     ref auto description(string);
-    ref auto syntax(string);
+    ref auto syntaxes(string);
     ref auto hidden(bool);
 }
 ```
 
-A *bot command* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation and question marks. `word` should be set with the string of the prefix you want to catch. It filters messages by *what they start with*.
+A *bot command* is the start of a message, delimited with (hardcoded) spaces, colons, exclamation and/or question marks. `word` should be set with the string of the prefix you want to catch. It filters messages by *what they start with*.
 
 ```d
 // Nested in IRCEventHandler!
 struct BotRegex
 {
-    struct Given
-    {
-        PrefixPolicy policy;
-        StdRegex!char engine;
-        string expression;
-        string description;
-        bool hidden;
-    }
+    private import kameloso.traits : UnderscoreOpDispatcher;
 
-    Given given;
+    PrefixPolicy _policy;
+    string _expression;
+    string _description;
+    bool _hidden;
 
-    ref auto policy(PrefixPolicy);
-    ref auto expression(string);
-    ref auto description(string);
-    ref auto hidden(bool);
+    mixin UnderscoreOpDispatcher;
 }
 ```
 
