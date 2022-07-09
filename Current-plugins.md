@@ -26,7 +26,7 @@ In places where a duration is required, you can either enter an amount in second
 * [seen](#seen)
 * [stopwatch](#stopwatch)
 * [timer](#timer)
-* [twitchbot](#twitchbot)
+* [twitch](#twitch)
 * [votes](#votes)
 * [webtitles](#webtitles)
 
@@ -241,8 +241,8 @@ It supports the follwing commands:
   * `!timer` `del` `[optional line number]`
   * `!timer` `list`
 
-### twitchbot
-The TwitchBot plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
+### twitch
+The Twitch plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
 It supports the following commands:
 * `start`: Register the channel/streamer as having started streaming, optionally with a time already elapsed in `HH:MM` or `MM` form.
