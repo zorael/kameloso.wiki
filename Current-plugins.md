@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-07-09. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-07-13. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -20,6 +20,7 @@ In places where a duration is required, you can either enter an amount in second
 * [notes](#notes)
 * [oneliners](#oneliners)
 * [pipeline](#pipeline)
+* [poll](#poll)
 * [printer](#printer)
 * [quotes](#quotes)
 * [sedreplace](#sedreplace)
@@ -27,7 +28,6 @@ In places where a duration is required, you can either enter an amount in second
 * [stopwatch](#stopwatch)
 * [timer](#timer)
 * [twitch](#twitch)
-* [votes](#votes)
 * [webtitles](#webtitles)
 
 ### admin
@@ -179,6 +179,15 @@ $ echo ':admin set printer.filterMost=false' > kameloso@irc.freenode.net
 
 It has no commands.
 
+### poll
+The Poll plugin allows you to start votes/polls for the users to vote on. You may have any number of poll choices, as long as they're more than one.
+
+It supports the following commands:
+* `poll`: Instigate a poll between two or more options, or stops an ongoing one. Pass `abort` to abort (discarding votes), or `end` to end early (and show results).
+  * `!poll` `[duration]` `[option1]` `[option2]` `[option3]` `[...]`
+  * `!poll` `abort`
+  * `!poll` `end`
+
 ### printer
 The Printer plugin takes all `dialect.ircdefs.IRCEvent`s and prints them to the local terminal, formatted and optionally in colour.
 
@@ -280,15 +289,6 @@ It supports the following commands:
   * `!startpoll` `"[poll title between quotes]"` `[duration]` `[choice1]` `[choice2]` `[...]`
 * `endpoll`: Ends a currently ongoing Twitch poll.
   * `!endpoll`
-
-### votes
-The Votes plugin allows you to start votes/polls for the users to vote on. You may have any number of vote choices, as long as they're more than one.
-
-It supports the following commands:
-* `poll`: Instigate a vote between two or more options, or stops an ongoing one. Pass `abort` to abort (discarding votes), or `end` to end early (and show results).
-  * `!poll` `[duration]` `[option1]` `[option2]` `[option3]` `[...]`
-  * `!poll` `abort`
-  * `!poll` `end`
 
 ### webtitles
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
