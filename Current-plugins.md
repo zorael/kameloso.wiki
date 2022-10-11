@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-07-13. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-10-11. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -262,9 +262,6 @@ It supports the following commands:
   * `!uptime`
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
   * `!followage` `[optional nickname]`
-* `shoutout`/`so`: Emits a shoutout to another streamer, providing a link to their channel and echoing what game they last streamed.
-  * `!shoutout` `[name of other streamer]` `[optional number of times to spam]`
-  * `!so` `[name of other streamer]` `[optional number of times to spam]`
 * `ecount`: Reports how many times an emote has been seen in the channel. Note that only Twitch's own emotes are supported.
   * `!ecount` `[emote]`
 * `watchtime`: Reports how long a user has been watching the channel's streams, in total. An optional nickname may be supplied.
