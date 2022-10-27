@@ -15,7 +15,7 @@ It will ask you to enter details for the certificate, but just enter anything. A
 Second, get the `sha512` fingerprint for your new certificate:
 
 ```sh
-openssl x509 -in libera.pem -noout -fingerprint -sha512 | awk -F= '{gsub(":",""); print tolower ($2)}'
+openssl x509 -in libera.pem -noout -fingerprint -sha512 | awk -F= '{ gsub(":", ""); print tolower ($2) }'
 ```
 
 Copy the string this outputs.
