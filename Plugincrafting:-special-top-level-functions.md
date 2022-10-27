@@ -2,9 +2,14 @@ On certain events, the bot will call specific top-level functions in all plugin 
 
 Preferably do not use your plugin's constructors and destructors. Notably, any action that invokes the garbage collector in the destructor is likely to cause the program to crash.
 
+
+### `void setup(MyPlugin plugin)`
+
+This is called to set up the plugin and acts as a plugin constructor.
+
 ### `void start(MyPlugin plugin)`
 
-This is called to start the plugin and acts as a plugin constructor. It's called immediately after connection was established.
+This is called to start the plugin. It's called immediately after connection was established.
 
 ### `void teardown(MyPlugin plugin)`
 
