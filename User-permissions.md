@@ -1,5 +1,3 @@
-# Hostmasks
-
 When a user tries to evoke any bot response, such as with a chat command, normally the bot queries the server for what *services account* the user is logged onto. Logging onto these is generally done when connecting. This account name is then compared with first the list of administrators in the main `kameloso.conf` file, and then the relevant sections of the `users.json`, to determine what *permissions class* the user belongs to. These are:
 
 * `admin`, or administrators of the bot (program-wide, channel-independent)
@@ -10,6 +8,8 @@ When a user tries to evoke any bot response, such as with a chat command, normal
 * `blacklist`, or users specifically banned from using the bot (conditions apply)
 
 Many servers don't offer services though, leaving the bot unable to uniquely identify one user with one nickname from another who simply renamed to that nickname (spoofing).
+
+## Hostmasks; on servers without services (e.g. no NickServ)
 
 Historically, before services, identification was done by examining the [`ident`](https://en.wikipedia.org/wiki/Ident_protocol) and the address the user is connecting from. To spoof the nickname of someone whose address was known and recorded, you would then have to be connecting from the same IP, which is a lot more difficult than a simple rename.
 
