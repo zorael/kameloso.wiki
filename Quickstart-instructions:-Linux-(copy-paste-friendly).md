@@ -21,10 +21,10 @@ This will create a new configuration file and open it with a **g**raphical text 
 > You can make it `kameloso --edit` if you want to use a terminal text editor, e.g. `vim` or `nano`.
 
 ### Twitch
-If you want to connect to Twitch and have entered a Twitch server address (`irc.chat.twitch.tv`), at this point log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following.
+If you want to connect to Twitch, log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following instead of the `--gedit` step above.
 
 ```sh
-./kameloso --set twitchbot.keygen
+./kameloso --setup-twitch
 ```
 
 Follow the on-screen instructions. If you have a bot account you want to use and you'd rather not log out your main account, simply use a private/incognito window.
