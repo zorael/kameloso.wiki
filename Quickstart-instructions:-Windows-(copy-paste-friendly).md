@@ -18,10 +18,10 @@ kameloso.exe --gedit
 This will create a new configuration file and open it with a **g**raphical text **edit**or (default **Notepad**). Enter your server information, username, passwords and passes, home and guest channels, administrator accounts, etc. Take a minute to scroll down and see what settings there are to change.
 
 ### Twitch
-If you want to connect to Twitch and have entered a Twitch server address (`irc.chat.twitch.tv`), at this point log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following.
+If you want to connect to Twitch, log into [`www.twitch.tv`](https://www.twitch.tv) in a browser with the account you want to connect as, then run the following instead of the `--gedit` step above.
 
 ```sh
-kameloso.exe --set twitchbot.keygen
+kameloso.exe --setup-twitch
 ```
 
 Follow the on-screen instructions. If you have a bot account you want to use and you'd rather not log out your main account, simply use a private/incognito window.
