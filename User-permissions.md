@@ -3,7 +3,8 @@ When a user tries to evoke any bot response, such as with a chat command, normal
 * `admin`, or administrators of the bot (program-wide, channel-independent)
 * `staff`, or the owners of a channel
 * `operator`, or the moderators of a channel, *not* necessarily those with `+o` operator privileges
-* `whitelist`, or elevated normal users of a channel; known-good users
+* `elevated`, or elevated normal users of a channel; known-good users
+* `whitelist`, or slightly-above-average normal users of a channel, but not as privileged as `elevated`
 * `anyone`, or any user without any special privileges
 * `blacklist`, or users specifically banned from using the bot (conditions apply)
 
