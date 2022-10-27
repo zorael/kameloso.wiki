@@ -1,3 +1,5 @@
+> Some of the steps below can be automated by passing `--setup-twitch`.
+
 ## Connecting
 
 To connect to Twitch servers you must first build a configuration that includes support for it, which is currently either `twitch` or `dev`. All pre-compiled binaries available from under [Releases](https://github.com/zorael/kameloso/releases) already have this built-in.
