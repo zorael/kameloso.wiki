@@ -17,6 +17,7 @@ import kameloso.plugins.common;
 import kameloso.messaging;
 import dialect.defs;
 
+@IRCPluginHook
 final class MyPlugin : IRCPlugin
 {
     mixin IRCPluginImpl;
@@ -36,5 +37,7 @@ void onHello(MyPlugin plugin, const ref IRCEvent event)
     chan(plugin.state, event.channel, "Hello World!");
 }
 ```
+
+The `IRCPluginHook` annotations merely declares that the annotated symbol is a plugin.
 
 See the [Seen plugin](https://github.com/zorael/kameloso/blob/master/source/kameloso/plugins/seen.d) for an example plugin with comments.
