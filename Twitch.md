@@ -1,4 +1,4 @@
-> Some of the steps below can be automated by passing `--setup-twitch`. The instructions in the [readme](README.md#Twitch) is currently more up-to-date.
+> Some of the steps below can be automated by passing `--setup-twitch`. The instructions in the [readme](/README.md#Twitch) is currently more up-to-date.
 
 ## Connecting
 
