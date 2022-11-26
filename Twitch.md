@@ -1,8 +1,8 @@
-> Some of the steps below can be automated by passing `--setup-twitch`.
+> Some of the steps below can be automated by passing `--setup-twitch`. The instructions in the [readme](README.md#Twitch) is currently more up-to-date.
 
 ## Connecting
 
-To connect to Twitch servers you must first build a configuration that includes support for it, which is currently either `twitch` or `dev`. All pre-compiled binaries available from under [Releases](https://github.com/zorael/kameloso/releases) already have this built-in.
+To connect to Twitch servers, you must first compile the `twitch` build configuration to include Twitch support. **All pre-compiled binaries available from under [Releases](https://github.com/zorael/kameloso/releases) already have this built-in.**
 
 You must also supply an [OAuth token](https://en.wikipedia.org/wiki/OAuth) API key. Run the bot with `--set twitch.keygen` to start the captive process of generating one. It will open a browser window, in which you are asked to log onto Twitch *on Twitch's own servers*. Verify this by checking the page address; it should end with `.twitch.tv`, with the little lock symbol showing the connection is secure.
 
