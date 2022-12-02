@@ -52,7 +52,7 @@ prefix                      "!"
 
 Strings may be optionally quoted.
 
-## [IRCClient]
+## `[IRCClient]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -60,7 +60,7 @@ Strings may be optionally quoted.
 | `user` | User string to register as on the server. Generally not important. | 
 | `realName` | GECOS "real name". |
 
-## [IRCBot]
+## `[IRCBot]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -73,14 +73,14 @@ Strings may be optionally quoted.
 | `homeChannels` | Home channels the bot should operate in. |
 | `guestChannels` | Guest channesl the bot should idle in. |
 
-## [IRCServer]
+## `[IRCServer]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `address` | Server address. |
 | `port` | Server port, default **6667**. |
 
-## [Connection]
+## `[Connection]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -93,7 +93,7 @@ Strings may be optionally quoted.
 | `messageRate` | (Advanced) How often to send messages to the server, in seconds. |
 | `messageBurst` | (Advanced) How many messages can be sent in one go, before throttling. |
 
-## [Core]
+## `[Core]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -109,7 +109,7 @@ Strings may be optionally quoted.
 | `resourceDirectory` | Path to directory to save resource files in. |
 | `prefix` | Command prefix string (e.g. the `!` in `!command`). |
 
-## [Printer]
+## `[Printer]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -124,7 +124,7 @@ Strings may be optionally quoted.
 | `logGuestChannels` | Also log guest channels. |
 | `logPrivateMessages` | Also log private messages. |
 
-## [Connect]
+## `[Connect]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -133,26 +133,26 @@ Strings may be optionally quoted.
 | `exitOnSASLFailure` | Halt connection attempt if SASL login fails. |
 | `sendAfterConnect` | `;;`-separated strings to send to the server after successfully connecting. |
 
-## [Admin]
+## `[Admin]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Admin plugin. |
 
-## [Chatbot]
+## `[Chatbot]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Chatbot plugin. |
 | `bashDotOrgQuotes` | Enable `bash.org`-quoting. |
 
-## [Notes]
+## `[Notes]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Notes plugin. |
 
-## [SedReplace]
+## `[SedReplace]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -160,26 +160,26 @@ Strings may be optionally quoted.
 | `history` | Number of messages to keep in memory, to allow for `s/foo/bar/g`-replacing. |
 | `relaxSyntax` | Allow malformed `s/foo/bar` syntax (that are missing closing `/`). |
 
-## [Seen]
+## `[Seen]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Seen plugin. |
 | `ignoreNonChatEvents` | Only consider channel messages as activity. |
 
-## [Automode]
+## `[Automode]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Automode plugin. |
 
-## [Quotes]
+## `[Quotes]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Quotes plugin.
 
-## [Twitch]
+## `[Twitch]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -193,7 +193,7 @@ Strings may be optionally quoted.
 | `promoteModerators` | Automatically assign moderators `operator` permissions. |
 | `promoteVIPs` | Automatically assign VIPs `elevated` permissions. |
 
-## [Help]
+## `[Help]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -201,15 +201,14 @@ Strings may be optionally quoted.
 | `repliesInQuery` | Send help listing in a private message to the invoking user. |
 | `includePrefix` | Includes the prefix (e.g. `!`) in help entries. |
 
-
-## [Oneliners]
+## `[Oneliners]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Oneliners plugin. |
 | `cooldown` | Minimum amount of seconds that must pass between two oneliner invocations. |
 
-## [Poll]
+## `[Poll]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -218,27 +217,27 @@ Strings may be optionally quoted.
 | `forbidPrefixedChoices` | Don't allow for creation of commands beginning with the prefix (e.g. `!`). |
 | `onlyRegisteredMayVote` | Don't count votes made by users not logged onto services. (Does nothing on Twitch.) |
 
-## [Stopwatch]
+## `[Stopwatch]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Stopwatch plugin. |
 
-## [Counter]
+## `[Counter]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Counter plugin. |
 | `minimumPermissionsNeeded` | Permissions needed to use a counter command. |
 
-## [Webtitles]
+## `[Webtitles]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Webtitles plugin. |
 | `descriptions` | Also include page descriptions when reporting the title. |
 
-## [Pipeline]
+## `[Pipeline]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -246,7 +245,7 @@ Strings may be optionally quoted.
 | `fifoInWorkingDir` | Save the named FIFO pipe in the current working directory. |
 | `bumpFilenameIfItExists` | Append a number to the FIFO pipe filename if it exists, instead of halting. |
 
-## [Timer]
+## `[Timer]`
 
 | Entry | Description |
 | ----- | ----------- |
