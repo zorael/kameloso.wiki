@@ -58,7 +58,7 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `nickname` | Nickname. |
 | `user` | User string to register as on the server. Generally not important. | 
-| `realName` | GECOS "real name". |
+| `realName` | "Real name" field. |
 
 ## `[IRCBot]`
 
