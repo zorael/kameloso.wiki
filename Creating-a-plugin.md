@@ -22,6 +22,8 @@ final class MyPlugin : IRCPlugin
 {
     mixin IRCPluginImpl;
 }
+
+mixin ModuleRegistration;
 ```
 
 This is enough. Everything else is the implementation of your plugin. Only the actual plugin class has to be public.
@@ -59,31 +61,11 @@ mixin ChannelAwareness;  // requires UserAwareness
 
 ## Getting it up and running
 
-Next you need to:
+You simply need to...
 
 1. add the plugin module to the compilation process. Assuming use of `dub` to build the project, it should be enough to simply drop your source file into the `source/plugins` directory.
-2. get the plugin imported. This merely requires adding the *string name* of your module to the `PluginModules` list in `source/kameloso/plugins/package.d`. The order does matter, but unless you're writing something really obscure you might as well place it at the end.
+2. get the plugin instantiated on program startup/connect. This merely requires mixing in the `ModuleRegistration` mixin from `kameloso.plugins.common.core`, at the module-level.
 
-That is enough. If the string name of your module resolves to a valid module (which it must for compilation to succeed), any top-level classes in it that inherit from `IRCPlugin` will be instantiated upon program start. If you have disabling logic, such as a `version(WithMyPlugin):` early in the file, it must be placed below the module declaration.
-
-Like so:
-
-```d
-// PluginModules
-/++
- +  A list of all plugin modules, by string name so they can be resolved even in
- +  `singleFile` mode. These will be instantiated in the order listed.
- +/
-alias PluginModules = AliasSeq!(
-    "kameloso.plugins.persistence",
-    "kameloso.plugins.printer.base",
-    "kameloso.plugins.connect",
-    // ...
-    "kameloso.plugins.webtitles",
-    "kameloso.plugins.pipeline",
-    "kameloso.plugins.myplugin",  // <---
-);
-```
 Save, compile and test!
 
 [1]: https://github.com/zorael/dialect/wiki/Anatomy-of-an-IRC-Event
