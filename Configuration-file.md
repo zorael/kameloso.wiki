@@ -71,7 +71,7 @@ Strings may be optionally quoted.
 | `partReason` | Default string to give when parting from a channel. |
 | `admins` | Comma-separated names of accounts of users that should enjoy global administrative privileges. |
 | `homeChannels` | Home channels the bot should operate in. |
-| `guestChannels` | Guest channesl the bot should idle in. |
+| `guestChannels` | Guest channels the bot should idle in. |
 
 ## `[IRCServer]`
 
