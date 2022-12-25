@@ -177,7 +177,8 @@ Strings may be optionally quoted.
 
 | Entry | Description |
 | ----- | ----------- |
-| `enabled` | Enables the Quotes plugin.
+| `enabled` | Enables the Quotes plugin. |
+| `alwaysPickFirstMatch` | When searching for a quote, if there were more than one match, always pick the first. |
 
 ## `[Twitch]`
 
@@ -250,3 +251,10 @@ Strings may be optionally quoted.
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Timer plugin. |
+
+
+## `[Time]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Time plugin. |
