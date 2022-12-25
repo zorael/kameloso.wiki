@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-10-11. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-12-25. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -26,6 +26,7 @@ In places where a duration is required, you can either enter an amount in second
 * [sedreplace](#sedreplace)
 * [seen](#seen)
 * [stopwatch](#stopwatch)
+* [time](#time)
 * [timer](#timer)
 * [twitch](#twitch)
 * [webtitles](#webtitles)
@@ -196,19 +197,21 @@ This used to be part of the core program, but with UDAs it's easy to split off i
 It has no commands.
 
 ### quotes
-The Quotes plugin provides the ability to save and replay user quotes.
+The Quotes plugin provides the ability to save and replay user quotes. A search term may be supplied to find a specific quote, or a quote may be replaced based on its given internal index.
 
-These are not currently automatically replayed, such as when a user joins, but can rather be actively queried by use of the `quote` verb.
+Nicknames need not be supplied on Twitch. All commands assume that quotes were meant for the owner of the channel.
+
+These are not currently automatically replayed, such as when a user joins a channel, but can rather be actively queried by use of the `quote` verb.
 
 It supports the following commands:
 * `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
-  * `!quote` `[account]`
-  * `!quote` `[account]` `[new quote...]`
+  * `!quote` `[nickname]`
+  * `!quote` `[nickname]` `[#index]`
+  * `!quote` `[nickname]` `[search terms]`
 * `modquote`: Modifies the text of an existing quote. Not specifying a new text will print the quote as it currently is.
-  * `!modquote` `[account]` `[quote index]`
-  * `!modquote` `[account]` `[quote index]` `[new text...]`
+  * `!modquote` `[nickname]` `[quote index]` `[new quote text]`
 * `delquote`: Removes a quote from the quote database.
-  * `!delquote` `[account]` `[quote index]`
+  * `!delquote` `[nickname]` `[quote index]`
 * `mergequotes`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
   * `!mergequotes` `[source]` `[target]`
 
@@ -236,6 +239,16 @@ It supports the following commands:
   * `!stopwatch` `status` `[optional stopwatch ID]`
   * `!stopwatch`
   * `!stopwatch` `clear`
+
+### time
+The Time plugin allows you to query what time it is in a given timezone. If no timezone was specified, the time local to the bot is reported, alternatively a specific timezone if overridden in a resource file (per channel).
+
+It supports the following commands:
+* `time`: Reports the time.
+  * `!time`
+  * `!time` `[optional timezone]`
+* `setzone`: Overrides the time zone time is reported in when no explicit timezone is supplied.
+  * `!setzone` `[timezone]`
 
 ### timer
 The Timer plugin allows you to create periodical announcement timers that echo lines of text at regular intervals. "Regular intervals" are counted by time and by channel activity (messages seen). A timer may therefore have a periodicity of "100 messages and 600 seconds", with which it would repeat after seeing 100 messages *and* ten minutes passing ...provided you passed `both` as `[condition]` when creating it. If you pass `either`, it repeats after seeing 100 messages *or* ten minutes pass.
