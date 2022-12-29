@@ -61,15 +61,7 @@ Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch.
 kameloso joined #streamer123
 
         Bob | !uptime
-   kameloso | Streamer123 is currently not streaming.
-Streamer123 | !start
-   kameloso | Broadcast start registered!
-        Bob | !uptime
-   kameloso | Streamer123 has been live for 32 minutes and 13 seconds.
-Streamer123 | !stop
-   kameloso | Broadcast ended. Streamer123 streamed for 1 hour, 42 minutes and 33 seconds.
-        Bob | !uptime
-   kameloso | Streamer123 is currently not streaming.
+   kameloso | Streamer123 has been live for 32 minutes and 13 seconds, with 27 viewers. (Maximum at any one time has so far been 45 viewers.)
 
 Streamer123 | !oneliner new
    kameloso | Usage: !oneliner new [trigger] [type] [text...]
@@ -133,9 +125,9 @@ Streamer123 | !deaths=0
    kameloso | deaths count assigned to 0!
 
         Bob | !followage
-   kameloso | You have been a follower for 31 weeks, 4 hours and 22 minutes, since September 2019.
-        Bob | !followage alice
-   kameloso | Alice has been a follower for 1 week, 1 hour and 1 minute, since April 2019.
+   kameloso | You have been a follower for 3 years, 4 months and 2 days, since September 2019.
+        Bob | !followage mopiim
+   kameloso | mopiim has been a follower for 7 years, 10 months, 1 week and 4 days, since March 2015.
 
       Alice | !so rayyousay
    kameloso | Shoutout to RayYouSay! Visit them at https://twitch.tv/rayyousay! (last seen streaming Final Fantasy XIV: A Realm Reborn)
@@ -166,6 +158,7 @@ Streamer123 | !stopwatch stop
   bystander | wait what?
     meanie3 | HE DIES
 friendlyMod | !nuke dies
+
 (...retroactively becomes...)
     meanie1 | <message deleted>
     meanie2 | <message deleted>
@@ -184,6 +177,11 @@ friendlyMod | <message deleted>
     someMod | !settitle First playthrough, no backseaters
     someMod | !setgame Elden Ring
     someMod | !commercial 30
+
+      shmoe | !time
+   kameloso | The time is currently 16:34 for Streamer123.
+     shmuck | !time London
+   kameloso | The time is currently 15:34 in London.
 ```
 
 Feedback and ideas welcome.
