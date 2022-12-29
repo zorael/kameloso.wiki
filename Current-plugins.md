@@ -260,7 +260,7 @@ It supports the follwing commands:
   * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[stagger message count]` `[stagger time]`
   * `!timer` `add` `[name]` `[text...]`
   * `!timer` `insert` `[name]` `[position]` `[text...]`
-  * `!timer` `del` `[optional line number]`
+  * `!timer` `del` `[name]` `[optional line number]`
   * `!timer` `list`
 
 ### twitch
