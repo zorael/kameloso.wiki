@@ -267,18 +267,16 @@ It supports the follwing commands:
 The Twitch plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
 It supports the following commands:
-* `start`: Register the channel/streamer as having started streaming, optionally with a time already elapsed in `HH:MM` or `MM` form.
-  * `!start` `[optional HH:MM or MM time already elapsed]`
-* `stop`: Register a stream as stopped.
-  * `!stop`
 * `uptime`: Query the bot for how long the stream has ben ongoing.
   * `!uptime`
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
   * `!followage` `[optional nickname]`
+  * `!followage` `[nickname]`
 * `ecount`: Reports how many times an emote has been seen in the channel. Note that only Twitch's own emotes are supported.
   * `!ecount` `[emote]`
 * `watchtime`: Reports how long a user has been watching the channel's streams, in total. An optional nickname may be supplied.
   * `!watchtime` `[optional nickname]`
+  * `!watchtime` `[nickname]`
 * `repeat`/`spam`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
   * `!repeat` `[times]` `[text...]`
   * `!spam` `[times]` `[text...]`
