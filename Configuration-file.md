@@ -151,6 +151,7 @@ Strings may be optionally quoted.
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Notes plugin. |
+| `playBackOnAnyActivity` | Also playback notes when users show channel activity, and not just on joining. |
 
 ## `[SedReplace]`
 
