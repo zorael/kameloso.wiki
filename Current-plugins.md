@@ -154,7 +154,7 @@ It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
   * `!oneliner` `new` `[trigger]` `[type]`
   * `!oneliner` `add` `[trigger]` `[text...]`
-  * `!oneliner` `edit` `[trigger]` `[new text...]`
+  * `!oneliner` `edit` `[trigger]` `[position]` `[new text...]`
   * `!oneliner` `insert` `[trigger]` `[position]` `[text...]`
   * `!oneliner` `del` `[trigger]` `[optional position]`
   * `!oneliner` `list`
@@ -162,6 +162,34 @@ It supports the following commands:
   * `!commands`
 
 This functionality was historically part of the Twitch bot plugin.
+
+#### Example `8ball` oneliner
+
+With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball);
+
+```
+!oneliner new 8ball random
+!oneliner add 8ball It is certain
+!oneliner add 8ball It is decidedly so
+!oneliner add 8ball Without a doubt
+!oneliner add 8ball Yes, definitely
+!oneliner add 8ball You may rely on it
+!oneliner add 8ball As I see it, yes
+!oneliner add 8ball Most likely
+!oneliner add 8ball Outlook good
+!oneliner add 8ball Yes
+!oneliner add 8ball Signs point to yes
+!oneliner add 8ball Reply hazy try again
+!oneliner add 8ball Ask again later
+!oneliner add 8ball Better not tell you now
+!oneliner add 8ball Cannot predict now
+!oneliner add 8ball Concentrate and ask again
+!oneliner add 8ball Don't count on it
+!oneliner add 8ball My reply is no
+!oneliner add 8ball My sources say no
+!oneliner add 8ball Outlook not so good
+!oneliner add 8ball Very doubtful
+```
 
 ### pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, macOS, ...).
@@ -262,6 +290,14 @@ It supports the follwing commands:
   * `!timer` `insert` `[name]` `[position]` `[text...]`
   * `!timer` `del` `[name]` `[optional line number]`
   * `!timer` `list`
+
+#### Example timer
+
+```
+!timer new vods ordered both 100 600 0
+!timer add vods I am on YouTube! Catch my VODs at https://youtube.com/@SomeStreamer
+!timer add vods VODs are also on Twitch! https://twitch.tv/somestreamer/videos/all
+```
 
 ### twitch
 The Twitch plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
