@@ -14,6 +14,7 @@ In places where a duration is required, you can either enter an amount in second
 ## Table of contents
 * [admin](#admin)
 * [automode](#automode)
+* [bash](#bash)
 * [chatbot](#chatbot)
 * [counter](#counter)
 * [help](#help)
@@ -105,15 +106,22 @@ It supports the following commands:
 * `op`: Request automodes to be applied to you, if they weren't for some reason.
   * `!op`
 
+### bash
+The Bash plugin fetches quotes from [bash.org](http://bash.org) and displays them in a channel (or to a private query). It can fetch a random one or a specific one by quote ID. 
+
+It supports the following commands:
+* `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
+  * `!bash` `[optional bash.org quote ID]`
+
 ### chatbot
-The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It can also fetch quotes from `bash.org` and displays them in a channel (or to a private query). It can fetch a random one or one by quote ID. It is the oldest part of the bot.
+The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It is the oldest part of the bot.
 
 It supports the following commands:
 * `say`/`echo`: Repeats text. Amazing.
   * `!say` `[text...]`
   * `!echo` `[text...]`
-* `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
-  * `!bash` `[optional bash.org quote ID]`
+* `DANCE`: [Dances](http://bash.org/?4281).
+  * `DANCE!`
 
 ### counter
 The Counter plugin allows you to create runtime counter commands to keep count of how many times something has occurred. This can be used to track deaths in video game streams, for instance.
