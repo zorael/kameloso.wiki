@@ -1,4 +1,4 @@
-This is a list of the current plugins as of 2022-12-29. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of 2022-12-30. Some commands may be gated to only be available in debug builds.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
 
@@ -112,8 +112,6 @@ It supports the following commands:
 * `say`/`echo`: Repeats text. Amazing.
   * `!say` `[text...]`
   * `!echo` `[text...]`
-* `8ball`: Generate an 8-ball response.
-  * `!8ball`
 * `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
   * `!bash` `[optional bash.org quote ID]`
 
@@ -236,6 +234,8 @@ It supports the following commands:
   * `!quote` `[nickname]`
   * `!quote` `[nickname]` `[#index]`
   * `!quote` `[nickname]` `[search terms]`
+* `addquote`: Adds a new quote.
+  * `!addquote` `[nickname]` `[quote text]`
 * `modquote`: Modifies the text of an existing quote. Not specifying a new text will print the quote as it currently is.
   * `!modquote` `[nickname]` `[quote index]` `[new quote text]`
 * `delquote`: Removes a quote from the quote database.
@@ -249,7 +249,7 @@ The SedReplace plugin stores a buffer of the last said line of every user, and i
 It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/` and similar. It supports a delimiter of `/`, `|`, `#`, `@`, ` `, `_` and `;`, but more can be trivially added.
 
 ### seen
-The Seen plugin implements `seen` functionality; the ability for someone to query when a given nickname was last seen online.
+The Seen plugin implements `!seen` functionality; the ability for someone to query when a given nickname was last seen online.
 
 > Note: By default only users in your home channels are tracked. To monitor and record all users (even those in guest channels), the `dub.sdl` file will have to be modified and the `OmniscientSeen` version enabled.
 
@@ -293,8 +293,10 @@ It supports the follwing commands:
 
 #### Example timer
 
+This one cycles through two messages with a periodicity of 100 messages and 600 seconds.
+
 ```
-!timer new vods ordered both 100 600 0
+!timer new vods ordered both 100 600s 0
 !timer add vods I am on YouTube! Catch my VODs at https://youtube.com/@SomeStreamer
 !timer add vods VODs are also on Twitch! https://twitch.tv/somestreamer/videos/all
 ```
