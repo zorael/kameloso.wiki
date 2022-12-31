@@ -1,11 +1,8 @@
-This is a list of the current plugins as of 2022-12-30. Some commands may be gated to only be available in debug builds.
+This is a list of the current plugins as of **2022-12-30**.
 
-Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), most commands can be triggered with `!command`, but some require that you prefix the message with the bot's name. This is only used in special administrator-y cases. Much of the Admin plugin requires this; notably everything outputting text to the local terminal. Feedback appreciated if it feels awkward.
+Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
-*  `kameloso: sudo PRIVMSG #channel :Hello, world!`
-*  `kameloso: users`
-
-Use the `!help` command to get an accurate list of all the plugins currently available in the build configuration you compiled.
+Use the `!help` command to get an accurate list of all the plugins currently available in the build configuration you compiled, and the commands they offer.
 
 > The following list assumes a prefix of `!`.
 
