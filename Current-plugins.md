@@ -271,7 +271,7 @@ It supports the following commands:
   * `!stopwatch` `stop` `[optional stopwatch ID]` (requires `operator` privileges for IDs other than your own)
   * `!stopwatch` `status` `[optional stopwatch ID]`
   * `!stopwatch`
-  * `!stopwatch` `clear`
+  * `!stopwatch` `clear` (requires `operator` privileges)
 
 ### time
 The Time plugin allows you to query what time it is in a given timezone. If no timezone was specified, the time local to the bot is reported, alternatively a specific timezone if overridden in a resource file (per channel).
