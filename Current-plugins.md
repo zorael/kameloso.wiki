@@ -268,7 +268,7 @@ The Stopwatch plugin allows you to create stopwatch-like timers, to get how much
 It supports the following commands:
 * `stopwatch`: Manages stopwatches.
   * `!stopwatch` `start`
-  * `!stopwatch` `stop` `[optional stopwatch ID]`
+  * `!stopwatch` `stop` `[optional stopwatch ID]` (requires `operator` privileges for IDs other than your own)
   * `!stopwatch` `status` `[optional stopwatch ID]`
   * `!stopwatch`
   * `!stopwatch` `clear`
