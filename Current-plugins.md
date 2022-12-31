@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2022-12-30**.
+This is a list of the current plugins as of **2022-12-31**.
 
 Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -78,7 +78,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `part`: Tell the bot to part from a channel.
   * `[bot]: part` `[channel]`
 * `set`: Change a plugin's setting. Enabling or disabling a plugin this way yields undefined behaviour.
-  * `[bot]: set` `plugin`.`setting`=`value`
+  * `[bot]: set` `[plugin].[setting]=[value]`
 * `auth`: Reauthenticate with services.
   * `[bot]: auth`
 * `status`: Query the bot for some basic internal bot status, output to the local terminal.
