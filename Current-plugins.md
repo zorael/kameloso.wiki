@@ -224,7 +224,7 @@ It supports the following commands:
   * `!poll` `end`
 
 ### printer
-The Printer plugin takes all `dialect.ircdefs.IRCEvent`s and prints them to the local terminal, formatted and optionally in colour.
+The Printer plugin takes incoming events and prints them to the local terminal, formatted and optionally in colour.
 
 This used to be part of the core program, but with UDAs it's easy to split off into its own plugin.
 
