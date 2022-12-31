@@ -293,6 +293,7 @@ It supports the follwing commands:
   * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[stagger message count]` `[stagger time]`
   * `!timer` `add` `[name]` `[text]`
   * `!timer` `insert` `[name]` `[position]` `[text]`
+  * `!timer` `edit` `[name]` `[position]` `[new text]`
   * `!timer` `del` `[name]` `[optional line number]`
   * `!timer` `list`
 
