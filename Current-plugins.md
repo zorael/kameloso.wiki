@@ -337,7 +337,7 @@ It supports the following commands:
   * `!settitle` `[title text]`
 * `setgame`: Sets the current game. A game name of `0` resets it to no game. The name must match what it's called on Twitch; substring matches do not work.
   * `!setgame` `[game name]`
-* `commercial`: Plays a commercial with the given duration. Must be one of `30`, `60`, `120`, `150` or `180`.
+* `commercial`: Plays a commercial with the given duration in seconds. Must be one of `30`, `60`, `120`, `150` or `180`.
   * `!commercial` `[length]`
 * `startpoll`: Starts a Twitch poll. Experimental, needs help from an affiliate.
   * `!startpoll` `"[poll title between quotes]"` `[duration]` `[choice1]` `[choice2]` `[...]`
