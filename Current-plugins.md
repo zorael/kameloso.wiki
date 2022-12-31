@@ -91,9 +91,9 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `summary`: Tells the bot to print a connection summary to the local terminal.
   * `[bot]: summary`
 * `bus`: Sends an internal bus message to plugins.
-  * `[bot]: bus` `[message header]` `[optional content...]`
+  * `[bot]: bus` `[message header]` `[optional content]`
 * `cycle`: Cycles a channel (parting it and rejoining it immediately afterwards.
-  * `[bot]: cycle` `[optional channel]` `[optional delay in seconds]` `[optional join key]`
+  * `[bot]: cycle` `[optional channel]` `[optional delay]` `[optional join key]`
 
 ### automode
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
@@ -118,8 +118,8 @@ The Chatbot plugin provides common chat functionality. This includes magic 8ball
 
 It supports the following commands:
 * `say`/`echo`: Repeats text. Amazing.
-  * `!say` `[text...]`
-  * `!echo` `[text...]`
+  * `!say` `[text]`
+  * `!echo` `[text]`
 * `DANCE`: [Dances](http://bash.org/?4281).
   * `DANCE!`
 
@@ -149,7 +149,7 @@ The Notes plugin allows people to leave messages to each other, for offline comm
 
 It supports the following commands:
 * `note`: Leave a note to a user, to be replayed when they come online.
-  * `!note` `[account]` `[text...]`
+  * `!note` `[account]` `[text]`
 
 ### oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
@@ -159,9 +159,9 @@ The Oneliners plugin listens for custom commands and replies with preset lines. 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
   * `!oneliner` `new` `[trigger]` `[type]`
-  * `!oneliner` `add` `[trigger]` `[text...]`
-  * `!oneliner` `edit` `[trigger]` `[position]` `[new text...]`
-  * `!oneliner` `insert` `[trigger]` `[position]` `[text...]`
+  * `!oneliner` `add` `[trigger]` `[text]`
+  * `!oneliner` `edit` `[trigger]` `[position]` `[new text]`
+  * `!oneliner` `insert` `[trigger]` `[position]` `[text]`
   * `!oneliner` `del` `[trigger]` `[optional position]`
   * `!oneliner` `list`
 * `commands`: List current oneliners.
@@ -294,17 +294,17 @@ The Timer plugin allows you to create periodical announcement timers that echo l
 It supports the follwing commands:
 * `timer`: Manages timers.
   * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[stagger message count]` `[stagger time]`
-  * `!timer` `add` `[name]` `[text...]`
-  * `!timer` `insert` `[name]` `[position]` `[text...]`
+  * `!timer` `add` `[name]` `[text]`
+  * `!timer` `insert` `[name]` `[position]` `[text]`
   * `!timer` `del` `[name]` `[optional line number]`
   * `!timer` `list`
 
 #### Example timer
 
-This one cycles through two messages with a periodicity of 100 messages and 600 seconds.
+This one cycles through two messages with a periodicity of 100 messages and 10 minutes.
 
 ```
-!timer new vods ordered both 100 600s 0
+!timer new vods ordered both 100 10m 0
 !timer add vods I am on YouTube! Catch my VODs at https://youtube.com/@SomeStreamer
 !timer add vods VODs are also on Twitch! https://twitch.tv/somestreamer/videos/all
 ```
@@ -324,8 +324,8 @@ It supports the following commands:
   * `!watchtime` `[optional nickname]`
   * `!watchtime` `[nickname]`
 * `repeat`/`spam`: Repeats a message *n* number of times, spamming the chat with something. The maximum amount of times is hardcoded to **10**.
-  * `!repeat` `[times]` `[text...]`
-  * `!spam` `[times]` `[text...]`
+  * `!repeat` `[times]` `[text]`
+  * `!spam` `[times]` `[text]`
 * `vanish`/`poof`: Lets a viewer clear the chat of their own messages by timing them out briefly.
   * `!vanish`
   * `!poof` 
