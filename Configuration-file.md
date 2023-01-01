@@ -133,18 +133,58 @@ Strings may be optionally quoted.
 | `exitOnSASLFailure` | Halt connection attempt if SASL login fails. |
 | `sendAfterConnect` | `;;`-separated strings to send to the server after successfully connecting. |
 
+## `[Twitch]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Twitch plugin. |
+| `ecount` | Enables `ecount` emote-counting. |
+| `watchtime` | Enables tracking viewer watch time. |
+| `watchtimeExcludesLurkers` | Viewers' watch time is only counted if they show chat activity. |
+| `songrequestMode` | Song request mode; one of `disabled`, `youtube` or `spotify`. |
+| `songrequestPermsNeeded` | User permissions needed to issue a song request. |
+| `promoteBroadcasters` | Automatically assign broadcasters `staff` permissions. |
+| `promoteModerators` | Automatically assign moderators `operator` permissions. |
+| `promoteVIPs` | Automatically assign VIPs `elevated` permissions. |
+
 ## `[Admin]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Admin plugin. |
 
+## `[Automode]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Automode plugin. |
+
+## `[Bash]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the `bash.org` quotes plugin. |
+
 ## `[Chatbot]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Chatbot plugin. |
-| `bashDotOrgQuotes` | Enable `bash.org`-quoting. |
+
+## `[Counter]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Counter plugin. |
+| `minimumPermissionsNeeded` | Permissions needed to use a counter command. |
+
+## `[Help]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Help plugin. |
+| `repliesInQuery` | Send help listing in a private message to the invoking user. |
+| `includePrefix` | Includes the prefix (e.g. `!`) in help entries. |
 
 ## `[Notes]`
 
@@ -152,6 +192,37 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enables the Notes plugin. |
 | `playBackOnAnyActivity` | Also playback notes when users show channel activity, and not just on joining. |
+
+## `[Oneliners]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Oneliners plugin. |
+| `cooldown` | Minimum amount of seconds that must pass between two oneliner invocations. |
+
+## `[Pipeline]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Pipeline plugin. |
+| `fifoInWorkingDir` | Save the named FIFO pipe in the current working directory. |
+| `bumpFilenameIfItExists` | Append a number to the FIFO pipe filename if it exists, instead of halting. |
+
+## `[Poll]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Poll plugin. |
+| `onlyOnlineUsersCount` | Discount a vote if the user parts the channel or goes offline. |
+| `forbidPrefixedChoices` | Don't allow for creation of commands beginning with the prefix (e.g. `!`). |
+| `onlyRegisteredMayVote` | Don't count votes made by users not logged onto services. (Does nothing on Twitch.) |
+
+## `[Quotes]`
+
+| Entry | Description |
+| ----- | ----------- |
+| `enabled` | Enables the Quotes plugin. |
+| `alwaysPickFirstMatch` | When searching for a quote, if there were more than one match, always pick the first. |
 
 ## `[SedReplace]`
 
@@ -168,84 +239,17 @@ Strings may be optionally quoted.
 | `enabled` | Enables the Seen plugin. |
 | `ignoreNonChatEvents` | Only consider channel messages as activity. |
 
-## `[Automode]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Automode plugin. |
-
-## `[Quotes]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Quotes plugin. |
-| `alwaysPickFirstMatch` | When searching for a quote, if there were more than one match, always pick the first. |
-
-## `[Twitch]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Twitch plugin. |
-| `ecount` | Enables `ecount` emote-counting. |
-| `watchtime` | Enables tracking viewer watch time. |
-| `watchtimeExcludesLurkers` | Viewers' watch time is only counted if they show chat activity. |
-| `songrequestMode` | Song request mode; one of `disabled`, `youtube` or `spotify`. |
-| `songrequestPermsNeeded` | User permissions needed to issue a song request. |
-| `promoteBroadcasters` | Automatically assign broadcasters `staff` permissions. |
-| `promoteModerators` | Automatically assign moderators `operator` permissions. |
-| `promoteVIPs` | Automatically assign VIPs `elevated` permissions. |
-
-## `[Help]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Help plugin. |
-| `repliesInQuery` | Send help listing in a private message to the invoking user. |
-| `includePrefix` | Includes the prefix (e.g. `!`) in help entries. |
-
-## `[Oneliners]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Oneliners plugin. |
-| `cooldown` | Minimum amount of seconds that must pass between two oneliner invocations. |
-
-## `[Poll]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Poll plugin. |
-| `onlyOnlineUsersCount` | Discount a vote if the user parts the channel or goes offline. |
-| `forbidPrefixedChoices` | Don't allow for creation of commands beginning with the prefix (e.g. `!`). |
-| `onlyRegisteredMayVote` | Don't count votes made by users not logged onto services. (Does nothing on Twitch.) |
-
 ## `[Stopwatch]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Stopwatch plugin. |
 
-## `[Counter]`
+## `[Time]`
 
 | Entry | Description |
 | ----- | ----------- |
-| `enabled` | Enables the Counter plugin. |
-| `minimumPermissionsNeeded` | Permissions needed to use a counter command. |
-
-## `[Webtitles]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Webtitles plugin. |
-| `descriptions` | Also include page descriptions when reporting the title. |
-
-## `[Pipeline]`
-
-| Entry | Description |
-| ----- | ----------- |
-| `enabled` | Enables the Pipeline plugin. |
-| `fifoInWorkingDir` | Save the named FIFO pipe in the current working directory. |
-| `bumpFilenameIfItExists` | Append a number to the FIFO pipe filename if it exists, instead of halting. |
+| `enabled` | Enables the Time plugin. |
 
 ## `[Timer]`
 
@@ -253,9 +257,9 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enables the Timer plugin. |
 
-
-## `[Time]`
+## `[Webtitles]`
 
 | Entry | Description |
 | ----- | ----------- |
-| `enabled` | Enables the Time plugin. |
+| `enabled` | Enables the Webtitles plugin. |
+| `descriptions` | Also include page descriptions when reporting the title. |
