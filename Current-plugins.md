@@ -78,7 +78,10 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `part`: Tell the bot to part from a channel.
   * `[bot]: part` `[channel]`
 * `set`: Change a plugin's setting. Enabling or disabling a plugin this way yields undefined behaviour.
-  * `[bot]: set` `[plugin].[setting]=[value]`
+  * `[bot]: set` `[plugin]`.`[setting]`=`[value]`
+* `get`: Fetches the value of a plugin's setting, or a list of all its setting if no settings name supplied.
+  * `[bot]: get` `[plugin]`.`[setting]`
+  * `[bot]: get` `[plugin]`
 * `auth`: Reauthenticate with services.
   * `[bot]: auth`
 * `status`: Query the bot for some basic internal bot status, output to the local terminal.
