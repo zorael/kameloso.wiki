@@ -1,6 +1,6 @@
-This is a list of the current plugins as of **2023-01-01**.
+This is a list of the current plugins as of **2023-01-07**.
 
-Assuming the default prefix of `!` (as defined as `prefix` under `[Core]` in the configuration file), commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
+Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
 Use the `!help` command to get an accurate list of all the plugins currently available in the build configuration you compiled, and the commands they offer.
 
@@ -106,6 +106,12 @@ It supports the following commands:
 * `op`: Request automodes to be applied to you, if they weren't for some reason.
   * `!op`
 
+#### Examples
+```
+!automode add friend +o
+!automode add associate +v
+```
+
 ### bash
 The Bash plugin fetches quotes from [bash.org](http://bash.org) and displays them in a channel (or to a private query). It can fetch a random one or a specific one by quote ID. 
 
@@ -137,10 +143,21 @@ It supports the following commands:
   * `![word]-[optional number]`
   * `![word]=[number]`
 
+#### Examples
+```
+you    | !counter add deaths
+friend | !deaths+
+other  | !deaths+2
+third  | !deaths=0
+```
+
 ### help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
 * `help`: Send a list of all* available commands to the requester, in the channel or in a private query message depending on applicability and configuration.
   * `!help`
+  * `!help` `[plugin]`
+  * `!help` `[plugin]` `[command]`
+  * `!help` `![command]`
 
 > "Soft" commands, like counters and oneliner triggers, are not included in the listing.
 
@@ -150,6 +167,13 @@ The Notes plugin allows people to leave messages to each other, for offline comm
 It supports the following commands:
 * `note`: Leave a note to a user, to be replayed when they come online.
   * `!note` `[account]` `[text]`
+
+#### Examples
+```
+you    | !note friend Call me regarding the thing
+[...]
+friend | !note you Learn to pick up
+```
 
 ### oneliners
 The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
@@ -170,7 +194,6 @@ It supports the following commands:
 This functionality was historically part of the Twitch bot plugin.
 
 #### Example `8ball` oneliner
-
 With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball);
 
 ```
@@ -202,6 +225,7 @@ The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to
 
 A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `:` colon are broadcast as messages aimed for a plugin. The `admin` plugin can be controlled this way.
 
+#### Examples
 ```bash
 $ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.freenode.net
 $ echo ':admin status' > kameloso@irc.freenode.net
@@ -222,6 +246,14 @@ It supports the following commands:
   * `!poll` `[duration]` `[option1]` `[option2]` `[option3]` `[...]`
   * `!poll` `abort`
   * `!poll` `end`
+
+#### Examples
+```
+you    | !poll 300s burgers pizza salads
+friend | pizza
+other  | burgers
+third  | pizza
+```
 
 ### printer
 The Printer plugin takes incoming events and prints them to the local terminal, formatted and optionally in colour.
@@ -251,10 +283,22 @@ It supports the following commands:
 * `mergequotes`: Merges the quotes of two users, copying them from the source into the target and removing the originals.
   * `!mergequotes` `[source]` `[target]`
 
+#### Examples
+```
+!addquote friend I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
+!quote friend
+```
+
 ### sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
 It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/` and similar. It supports a delimiter of `/`, `|`, `#`, `@`, ` `, `_` and `;`, but more can be trivially added.
+
+#### Examples
+```
+I am chatting on Librea.Chat
+s/Librea/Libera/
+```
 
 ### seen
 The Seen plugin implements `!seen` functionality; the ability for someone to query when a given nickname was last seen online.
