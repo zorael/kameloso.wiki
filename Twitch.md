@@ -1,3 +1,5 @@
+> If you're interested in trying the bot but don't want to run it yourself, contact me and I'll host an instance on a headless server.
+
 > Some of the steps below can be automated by passing `--setup-twitch`. The instructions in the [readme](https://github.com/zorael/kameloso/blob/master/README.md#Twitch) are currently more up-to-date.
 
 ## Connecting
