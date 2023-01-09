@@ -115,7 +115,7 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enable the Printer plugin. |
 | `monitor` | Monitor chat by printing activity to the terminal. |
-| `randomNickColours` | Colour nicknames in random colours. |
+| `colourfulNicknames` | Colour nicknames in colours based on their nickname hash. |
 | `motd` | Display the Message Of The Day upon connecting. |
 | `filterMost` | Filter most noisy messages. |
 | `filterWhois` | Filter results to WHOIS queries. |
