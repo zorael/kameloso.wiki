@@ -152,7 +152,7 @@ other  | !deaths+2
 third  | !deaths=0
 ```
 
-You can customise your own pattern of the messages used with `!counter format`. There is one pattern for **queries** (**?**), **increments** (**+**), **decrements** (**-**), and one for **assignments** (**=**). To specify a pattern for queries, you would simply issue a command like thus:
+You can customise your own pattern of the messages used with `counter format`. There is one pattern for **queries** (**?**), **increments** (**+**), **decrements** (**-**), and one for **assignments** (**=**). To specify a pattern for queries, you would simply issue a command like thus:
 
 ```
 !counter format deaths ? The current deaths count is $count.
