@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-01-07**.
+This is a list of the current plugins as of **2023-01-24**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -136,6 +136,7 @@ It supports the following commands:
 * `counter`: Manages counters.
   * `!counter` `add` `[counter word]`
   * `!counter` `del` `[counter word]`
+  * `!counter` `format` `[counter word]` `[one of ?, +, - and =]` `[new format pattern]`
   * `!counter` `list`
 * `[word]`: Increments, decrements or assigns a counter a specific value.
   * `![word]`
@@ -150,6 +151,29 @@ friend | !deaths+
 other  | !deaths+2
 third  | !deaths=0
 ```
+
+You can customise your own pattern of the messages used with `!counter format`. There is one pattern for **queries** (**?**), **increments** (**+**), **decrements** (**-**), and one for **assignments** (**=**). To specify a pattern for queries, you would simply issue a command like thus:
+
+```
+!counter format deaths ? The current deaths count is $count.
+```
+
+Then replace `?` with `+` to modify the increment pattern, `-` to modify the decrement pattern, and `=` to modify the assignment pattern.
+
+Some keywords/tokens in patterns are automatically replaced with more helpful values.
+
+| Token | Description |
+| ----- | ----------- |
+| `$step` | By how much a counter increment/decrement modified the count. |
+| `$count` | The current count, post-any increments or decrements. |
+| `$word` | The counter word. |
+| `$botNickname` | Bot nickname. |
+| `$bot` | Bot display name. (Twitch only) |
+| `$channel` | Channel name. |
+| `$streamerNickname` | Streamer nickname. (Twitch only) |
+| `$streamer` | Streamer display name. (Twitch only) |
+| `$nickname` | Nickname of user invoking the counter. |
+| `$displayName` | Display name of user invoking the counter. (Twitch only) |
 
 ### help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
