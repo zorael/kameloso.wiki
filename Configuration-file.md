@@ -199,7 +199,6 @@ Strings may be optionally quoted.
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Oneliners plugin. |
-| `cooldown` | Minimum amount of seconds that must pass between two oneliner invocations. |
 
 ## `[Pipeline]`
 
@@ -251,6 +250,7 @@ Strings may be optionally quoted.
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Time plugin. |
+| `amPM` | Reports the time in AM/PM format. |
 
 ## `[Timer]`
 
