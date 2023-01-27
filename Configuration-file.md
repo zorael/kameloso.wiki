@@ -215,7 +215,7 @@ Strings may be optionally quoted.
 | `enabled` | Enables the Poll plugin. |
 | `onlyOnlineUsersCount` | Discount a vote if the user parts the channel or goes offline. |
 | `forbidPrefixedChoices` | Don't allow for creation of commands beginning with the prefix (e.g. `!`). |
-| `onlyRegisteredMayVote` | Don't count votes made by users not logged onto services. (Does nothing on Twitch.) |
+| `minimumPermissionsNeeded` | User level required to vote. |
 
 ## `[Quotes]`
 
