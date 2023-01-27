@@ -143,6 +143,7 @@ Strings may be optionally quoted.
 | `watchtimeExcludesLurkers` | Viewers' watch time is only counted if they show chat activity. |
 | `songrequestMode` | Song request mode; one of `disabled`, `youtube` or `spotify`. |
 | `songrequestPermsNeeded` | User permissions needed to issue a song request. |
+| `fakeChannelFromQueries` | Whispers sent are counted as having taken place in that person's channel chat. |
 | `promoteBroadcasters` | Automatically assign broadcasters `staff` permissions. |
 | `promoteModerators` | Automatically assign moderators `operator` permissions. |
 | `promoteVIPs` | Automatically assign VIPs `elevated` permissions. |
