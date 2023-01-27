@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-01-24**.
+This is a list of the current plugins as of **2023-01-27**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -206,7 +206,7 @@ The Oneliners plugin listens for custom commands and replies with preset lines. 
 
 It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
-  * `!oneliner` `new` `[trigger]` `[type]`
+  * `!oneliner` `new` `[trigger]` `[type]` `[optional cooldown]`
   * `!oneliner` `add` `[trigger]` `[text]`
   * `!oneliner` `edit` `[trigger]` `[position]` `[new text]`
   * `!oneliner` `insert` `[trigger]` `[position]` `[text]`
@@ -221,7 +221,7 @@ This functionality was historically part of the Twitch bot plugin.
 With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball);
 
 ```
-!oneliner new 8ball random
+!oneliner new 8ball random 3s
 !oneliner add 8ball It is certain
 !oneliner add 8ball It is decidedly so
 !oneliner add 8ball Without a doubt
