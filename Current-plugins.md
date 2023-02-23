@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-01-27**.
+This is a list of the current plugins as of **2023-02-23**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -55,6 +55,10 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `!operator` `add` `[account or nickname]`
   * `!operator` `del` `[account or nickname]`
   * `!operator` `list`
+* `elevated`: List, add or remove an account (or nickname) to/from the list of people allowed to trigger bot commands gated behind elevated checks.
+  * `!elevated` `add` `[account or nickname]`
+  * `!elevated` `del` `[account or nickname]`
+  * `!elevated` `list`
 * `whitelist`: List, add or remove an account (or nickname) to/from the whitelist of people allowed to trigger bot commands gated behind whitelist checks.
   * `!whitelist` `add` `[account or nickname]`
   * `!whitelist` `del` `[account or nickname]`
