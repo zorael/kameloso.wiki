@@ -9,25 +9,28 @@ Use the `!help` command to get an accurate list of all the plugins currently ava
 In places where a duration is required, you can either enter an amount in seconds, or in an abbreviated form `*d*h*m*s`. As in, `2h`, `1m20s`, `1d2h3m4s`, etc.
 
 ## Table of contents
-* [admin](#admin)
-* [automode](#automode)
-* [bash](#bash)
-* [chatbot](#chatbot)
-* [counter](#counter)
-* [help](#help)
-* [notes](#notes)
-* [oneliners](#oneliners)
-* [pipeline](#pipeline)
-* [poll](#poll)
-* [printer](#printer)
-* [quotes](#quotes)
-* [sedreplace](#sedreplace)
-* [seen](#seen)
-* [stopwatch](#stopwatch)
-* [time](#time)
-* [timer](#timer)
-* [twitch](#twitch)
-* [webtitles](#webtitles)
+
+| Section | Description |
+| ------- | ----------- |
+| [admin](#admin) | Administration and debugging of the bot |
+| [automode](#automode) | Automatically assigning modes to users |
+| [bash](#bash) | Fetches quotes from [`bash.org`](http://bash.org) |
+| [chatbot](#chatbot) | Legacy |
+| [counter](#counter) | Serving counters; words with values that you can increment and decrement |
+| [help](#help) | Providing an online listing of all commands |
+| [notes](#notes) | Saving notes to offline users, replaying them when they come online |
+| [oneliners](#oneliners) | Define oneliners; commands that just repeat one or more lines of text |
+| [pipeline](#pipeline) | Piping commands to the bot from a terminal (Linux/macOS/other Posix)
+| [poll](#poll) | Channel polls |
+| [printer](#printer) | Monitoring chat in your terminal |
+| [quotes](#quotes) | Maintaining a database of user quotes |
+| [sedreplace](#sedreplace) | `s/this/that/` substitution |
+| [seen](#seen) | `!seen`; when a user was last seen online |
+| [stopwatch](#stopwatch) | Primitive stopwatches |
+| [time](#time) | Reporting what time it is in a given timezone |
+| [timer](#timer) | Timed announcements |
+| [twitch](#twitch) | Twitch-specific commands and features |
+| [webtitles](#webtitles) | Reporting titles of pasted URLs |
 
 ### admin
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed, but then some changes would only be possible to change by manually editing resource files. Some commands are only available if the program was compiled in debug mode.
