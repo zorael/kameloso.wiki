@@ -19,7 +19,7 @@ Features are split into **plugins**. Not all plugins offer commands, but they ar
 
 ## User classes
 
-Commands are often restricted so that not everyone can use them. The bot ranks users into *user classes*, and commands are declared as needing a permissions level of this or that class (or higher). On a normal IRC server users have to be assigned classes manually, whereas on Twitch they can additionally be inferred so that all moderators get a specific class, all VIPs another, all subscribers a third, etc. Classes are per-channel, so one bot instance can serve any number of channels in parallel. There is an **administrator class** that you can assign yourself to, which spans across all channels.
+Commands are often restricted so that not everyone can use them. The bot ranks users into *user classes*, and commands are declared as needing a permissions level of this or that class (or higher). On a normal IRC server users have to be assigned classes manually, whereas on Twitch they can additionally be inferred so that all moderators get a specific class, all VIPs another, all subscribers a third, etc. Classes are per-channel, so one bot instance can serve any* arbitrary number of channels in parallel. There is an **administrator class** that you can assign yourself to, which spans across all channels.
 
 The available classes are:
 
