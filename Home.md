@@ -4,7 +4,7 @@
 
 A command is a word preceded by a *prefix*. The default prefix is `!`, and an example command would as such be `!word`.
 
-Features are split into **plugins**. Not all plugins offer commands, but they are the main way you interact with most plugins. For the list of plugins and how to use them, see [Current plugins](https://github.com/zorael/kameloso/wiki/Current-plugins). Plugins are enabled and disabled in the [**configuration file**](https://github.com/zorael/kameloso/wiki/Configuration-file).
+Features are split into **plugins**. Not all plugins offer commands, but they are the main way you interact with most plugins. For the list of plugins and how to use them, see [**Current plugins**](https://github.com/zorael/kameloso/wiki/Current-plugins). Plugins are enabled and disabled in the [**configuration file**](https://github.com/zorael/kameloso/wiki/Configuration-file).
 
 ## Table of contents
 
@@ -34,11 +34,13 @@ The available classes are:
 | `anyone` | Normal, unknown users. |
 | `blacklist` | Known bad users. |
 
-A class of `admin` can only be assigned in the configuration file. `registered` and `anyone` can only be inferred and not manually assigned. Nothing is ever inferred to `whitelist`. Additionally, an IRC channel "op" is not automatically inferred to be `operator` and requires manual assignment.
+A class of `admin` can only be assigned in the configuration file. `registered` and `anyone` can only be inferred and not manually assigned. Nothing is ever inferred to `whitelist`. Additionally, an IRC channel "op" is not automatically inferred to be `operator` and requires manual assignment. Manual assignment can be done using the [Admin plugin](https://github.com/zorael/kameloso/wiki/Current-plugins#admin) or by modifying the [`users.json` file](https://github.com/zorael/kameloso#other-files).
 
 ## User identification
 
-Users are identified by what *services account* they are logged in as. Services are a common way for IRC servers to manage permissions and privileges. Examples would be `NickServ` and `AuthServ`. Not all servers support services though, and on those servers may be identified by the traditional hostmasks by changing a setting in the configuration file. On Twitch, users are simply identified by their account name.
+Users are identified by what *services account* they are logged in as. [**Services**](https://en.wikipedia.org/wiki/IRC_services) are a common way for IRC servers to manage permissions and privileges. Common examples would be `NickServ` and `AuthServ`. Not all servers support services though, and on those servers may be identified by the traditional [hostmasks](https://en.wikipedia.org/wiki/Internet_Relay_Chat#Hostmasks) by changing a setting in the configuration file. On Twitch, users are simply identified by their account name.
+
+A user that cannot be uniquely identified is assigned the class `anyone`.
 
 ## Channels
 
