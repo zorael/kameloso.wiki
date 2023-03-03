@@ -196,6 +196,6 @@ That said, in many ways Twitch chat does not behave as a normal IRC server. Most
 
 See [this Twitch help page on moderation](https://help.twitch.tv/customer/en/portal/articles/659095-twitch-chat-and-moderation-commands) and [this page on harassment](https://help.twitch.tv/customer/portal/articles/2329145-how-to-manage-harassment-in-chat) for available moderator commands to send as normal channel `PRIVMSG` messages.
 
-Certain events are not advertised over IRC and instead require [webhooks](https://dev.twitch.tv/docs/api/webhooks-guide) to detect. These sadly include follows, and likely stream starts (which is why broadcasters are required to call `!start` manually).
+Certain events are not advertised over IRC and instead require [webhooks](https://dev.twitch.tv/docs/api/webhooks-guide) to detect. These sadly include follows, and as such the bot is not able to detect those in real-time.
 
 Webhooks require running a local HTTP server and some way of receiving traffic to it through a firewall. It is arguably out of scope for a generic IRC bot like kameloso. Contributions are certainly welcome and will likely be accepted, but without such it remains low priority.
