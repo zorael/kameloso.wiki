@@ -1,8 +1,8 @@
-On Posix systems (Linux, macOS, similar) the Pipeline plugin gets compiled. It creates a special file (a named pipe, or *fifo*) to which you can pipe text to either send commands to the server, or to control the bot. It will be named `[bot name]@[server address]` and is usually placed in `/tmp`, but this can be overridden to place it in the working directory via the `fifoInWorkingDir` setting.
+On Posix systems (Linux, macOS, similar) the Pipeline plugin gets compiled. It creates a special file (a named pipe, or `FIFO`) to which you can pipe text to either send commands to the server, or to control the bot. It will be named `[bot name]@[server address]` and is usually placed in `/tmp`, but this can be overridden to place it in the working directory via the `fifoInWorkingDir` setting.
 
 ## To the server
 
-Sending strings to the server is as easy as just piping strings into the fifo. Assuming a nickname of `kameloso` and a server of `irc.freenode.net`;
+Sending strings to the server is as easy as just piping strings into the fifo. Assuming a nickname of `kameloso` and a server of `irc.libera.chat`;
 
 ```bash
 $ echo "PRIVMSG #channel :Hello world!" > kameloso@irc.libera.chat
