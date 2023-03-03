@@ -22,7 +22,7 @@ Copy the string this outputs.
 
 Optionally third, move your newly-created `libera.pam` into your *configuration directory*.
 
-* **Linux** and other Posix: `$HOME/.config/kameloso` (alternatively where `$XDG_CONFIG_HOME` points)
+* **Linux** and other Posix: `$HOME/.config/kameloso` (overridden by `$XDG_CONFIG_HOME`)
 * **Windows**: `%APPDATA%\kameloso`
 * **macOS**: `$HOME/Library/Application Support/kameloso`
 
