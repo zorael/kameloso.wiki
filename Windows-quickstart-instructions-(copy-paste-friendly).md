@@ -1,1 +1,0 @@
-Moved: [Quickstart instructions: Windows (copy paste friendly)](https://github.com/zorael/kameloso/wiki/Quickstart-instructions:-Windows-(copy-paste-friendly))
