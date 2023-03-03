@@ -23,7 +23,7 @@ final class MyPlugin : IRCPlugin
     mixin IRCPluginImpl;
 }
 
-mixin ModuleRegistration;
+mixin ModuleRegistration!MyPlugin;
 ```
 
 This is enough. Everything else is the implementation of your plugin. Only the actual plugin class has to be public.
