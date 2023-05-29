@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-02-23**.
+This is a list of the current plugins as of **2023-05-29**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -224,6 +224,19 @@ It supports the following commands:
 
 This functionality was historically part of the Twitch bot plugin.
 
+Some keywords/tokens in messages are automatically replaced with more helpful values.
+
+| Token | Description |
+| ----- | ----------- |
+| `$botNickname` | Bot nickname. |
+| `$bot` | Bot display name. (Twitch only) |
+| `$channel` | Channel name. |
+| `$streamerNickname` | Streamer nickname. (Twitch only) |
+| `$streamer` | Streamer display name. (Twitch only) |
+| `$sender` | Nickname or display name of the user invoking the oneliner. |
+| `$senderNickname` | Nickname of the user invoking the oneliner. |
+| `$random(i..n)` or merely `$random` | Generates a number between `i` inclusive and `n` exclusive, or a default 0-99. |
+
 #### Example `8ball` oneliner
 With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball);
 
@@ -374,6 +387,14 @@ It supports the follwing commands:
   * `!timer` `edit` `[name]` `[position]` `[new text]`
   * `!timer` `del` `[name]` `[optional line number]`
   * `!timer` `list`
+
+Some keywords/tokens in timer messages are automatically replaced with more helpful values.
+
+| Token | Description |
+| ----- | ----------- |
+| `$bot` | Bot display name. (Twitch only) |
+| `$channel` | Channel name. |
+| `$random(i..n)` or merely `$random` | Generates a number between `i` inclusive and `n` exclusive, or a default 0-99. |
 
 #### Example timer
 
