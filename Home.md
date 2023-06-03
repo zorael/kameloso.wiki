@@ -1,10 +1,14 @@
 # Introduction
 
-**kameloso** is an IRC (and Twitch) bot. Broadly speaking, it connects to a server and idles in your channels, listening to **commands**.
+**kameloso** is an IRC bot with Twitch support. It's text-based and runs in a terminal or console.
 
-A command is a word preceded by a *prefix*. The default prefix is `!`, and an example command would as such be `!word`.
+### So what does it do
+
+Broadly speaking, it connects to a server and idles in your channels, listening to **commands**. A command is a word preceded by a *prefix*. The default prefix is `!`, and an example command would as such be `!word`.
 
 Features are split into **plugins**. Not all plugins offer commands, but they are the main way you interact with most plugins. For the list of plugins and how to use them, see [**Current plugins**](https://github.com/zorael/kameloso/wiki/Current-plugins). Plugins are enabled and disabled in the [**configuration file**](https://github.com/zorael/kameloso/wiki/Configuration-file).
+
+You can run a copy of it on your own machine! You only need very minor terminal/console know-how for this; in essence, only how to navigate directories and how to start programs. The [readme](https://github.com/zorael/kameloso/blob/master/README.md) contains a guide with step-by-step instructions on how to get started. There are pre-compiled binaries available for Windows and Linux under [Releases](https://github.com/zorael/kameloso/releases), so you don't even need to build it yourself. It works on other architectures too, like macOS, and the Raspberry Pi, but for those you do need to build it yourself.
 
 ## Table of contents
 
