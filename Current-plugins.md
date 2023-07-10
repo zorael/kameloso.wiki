@@ -24,6 +24,7 @@ In places where a duration is required, you can either enter an amount in second
 | [poll](#poll) | Channel polls |
 | [printer](#printer) | Monitoring chat in your terminal |
 | [quotes](#quotes) | Maintaining a database of user quotes |
+| [same](#same) | Example "same" plugin |
 | [sedreplace](#sedreplace) | `s/this/that/` substitution |
 | [seen](#seen) | `!seen`; when a user was last seen online |
 | [stopwatch](#stopwatch) | Primitive stopwatches |
@@ -337,6 +338,11 @@ It supports the following commands:
 !addquote friend I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
 !quote friend
 ```
+
+### same
+The example Same plugin shows how you can write event handlers that listen to any text, rather than just wait for `!commands`.
+
+It has no commands, but will react to someone saying "*same*". The purpose of it is purely educational.
 
 ### sedreplace
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
