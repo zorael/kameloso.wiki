@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-06-15**.
+This is a list of the current plugins as of **2023-07-10**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -103,7 +103,7 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
   * `[bot]: cycle` `[optional channel]` `[optional delay]` `[optional join key]`
 * `reconnect`: Disconnects from and immediately reconnects to the server.
   * `[bot]: reconnect` `[optional quit message]`
-* `reexec`: [Posix only] Re-executes the program.
+* `reexec`: Re-executes the program.
   * `[bot]: reexec` `[optional quit message]`
 
 
