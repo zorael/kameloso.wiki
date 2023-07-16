@@ -19,7 +19,7 @@ In places where a duration is required, you can either enter an amount in second
 | [counter](#counter) | Serving counters; words with values that you can increment and decrement |
 | [help](#help) | Providing an online listing of all commands |
 | [notes](#notes) | Saving notes to offline users, replaying them when they come online |
-| [oneliners](#oneliners) | Define oneliners; commands that just repeat one or more lines of text |
+| [oneliner](#oneliner) | Define oneliners; commands that just repeat one or more lines of text |
 | [pipeline](#pipeline) | Piping commands to the bot from a terminal (Linux/macOS/other Posix)
 | [poll](#poll) | Channel polls |
 | [printer](#printer) | Monitoring chat in your terminal |
@@ -212,8 +212,8 @@ you    | !note friend Call me regarding the thing
 friend | !note you Learn to pick up
 ```
 
-### oneliners
-The Oneliners plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
+### oneliner
+The Oneliner plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
 
 `[type]` may be either `random` or `ordered`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each invocation or if it will echo them in an ordered fashion.
 
