@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-07-16**.
+This is a list of the current plugins as of **2023-07-18**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -18,12 +18,12 @@ In places where a duration is required, you can either enter an amount in second
 | [chatbot](#chatbot) | Legacy |
 | [counter](#counter) | Serving counters; words with values that you can increment and decrement |
 | [help](#help) | Providing an online listing of all commands |
-| [notes](#notes) | Saving notes to offline users, replaying them when they come online |
+| [note](#note) | Saving notes to offline users, replaying them when they come online |
 | [oneliner](#oneliner) | Define oneliners; commands that just repeat one or more lines of text |
 | [pipeline](#pipeline) | Piping commands to the bot from a terminal (Linux/macOS/other Posix)
 | [poll](#poll) | Channel polls |
 | [printer](#printer) | Monitoring chat in your terminal |
-| [quotes](#quotes) | Maintaining a database of user quotes |
+| [quote](#quote) | Maintaining a database of user quotes |
 | [same](#same) | Example "same" plugin |
 | [sedreplace](#sedreplace) | `s/this/that/` substitution |
 | [seen](#seen) | `!seen`; when a user was last seen online |
@@ -31,7 +31,7 @@ In places where a duration is required, you can either enter an amount in second
 | [time](#time) | Reporting what time it is in a given timezone |
 | [timer](#timer) | Timed announcements |
 | [twitch](#twitch) | Twitch-specific commands and features |
-| [webtitles](#webtitles) | Reporting titles of pasted URLs |
+| [webtitle](#webtitle) | Reporting titles of pasted URLs |
 
 ### admin
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed, but then some changes would only be possible to change by manually editing resource files. Some commands are only available if the program was compiled in debug mode.
@@ -198,7 +198,7 @@ The Help plugin lists the available bot commands in a private query message. It 
 
 > "Soft" commands, like counters and oneliner triggers, are not included in the listing.
 
-### notes
+### note
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
 
 It supports the following commands:
@@ -312,7 +312,7 @@ This used to be part of the core program, but with UDAs it's easy to split off i
 
 It has no commands.
 
-### quotes
+### quote
 The Quotes plugin provides the ability to save and replay user quotes. A search term may be supplied to find a specific quote, or a quote may be replaced based on its given internal index.
 
 Nicknames need not be supplied on Twitch. All commands assume that quotes were meant for the owner of the channel.
@@ -454,7 +454,7 @@ It supports the following commands:
 * `shoutout`: Gives a shoutout to another streamer, just like the official `/shoutout` command does.
   * `!shoutout` `[nickname]` `[optional number of times to spam]`
 
-### webtitles
+### webtitle
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
 
 It does not take any commands but rather listens for messages that look like HTTP URLs.
