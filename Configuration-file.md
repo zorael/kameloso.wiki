@@ -206,7 +206,6 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enables the Pipeline plugin. |
 | `fifoInWorkingDir` | Save the named FIFO pipe in the current working directory. |
-| `bumpFilenameIfItExists` | Append a number to the FIFO pipe filename if it exists, instead of halting. |
 
 ## `[Poll]`
 
