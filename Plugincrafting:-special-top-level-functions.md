@@ -34,3 +34,7 @@ This is called when a boxed bus message is sent between plugins. Use the header 
 ### `void reload(MyPlugin plugin)`
 
 This is called when a call to *reload* plugins comes along. What this does is implementation-defined, but it is generally used to re-read resource files.
+
+### `void tick(MyPlugin plugin)`
+
+This is called once per main event loop iteration. Its use is situational.
