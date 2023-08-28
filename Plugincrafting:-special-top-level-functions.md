@@ -5,23 +5,19 @@ Preferably do not use your plugin's constructors and destructors. Notably, any a
 
 ### `void setup(MyPlugin plugin)`
 
-This is called to set up the plugin and acts as a plugin constructor.
-
-### `void start(MyPlugin plugin)`
-
-This is called to start the plugin. It's called immediately after connection was established.
+This is called to set up the plugin and acts as a post-connection-established plugin constructor.
 
 ### `void teardown(MyPlugin plugin)`
 
-This is the opposite of `start` and acts as a plugin destructor. Use it to shut down cleanly.
+This is the opposite of `start` and acts as a plugin destructor. Use it to shut down cleanly at any point.
 
 ### `void initResources(MyPlugin plugin)`
 
-This is called very early, before connecting, to let plugins initialise their resource (files). It should create them if they don't exist, but preferably not read them. (Do that in `start`.)
+This is called very early, before connection is attempted (but after address resolution), to let plugins initialise their resources; files or otherwise. It should create them if they don't exist, but preferably not read them into memory. (Do that at `setup`.)
 
 ### `bool initialise(MyPlugin plugin)`
 
-This is called during plugin construction and, with the availability of `start` and `initResources`, should rarely need to be used.
+This is called in the plugin constructor. Returning false conveys the meaning that "initialisation failed", and that the program should abort and exit.
 
 ### `void postprocess(MyPlugin plugin, ref IRCEvent event)`
 
@@ -37,4 +33,4 @@ This is called when a call to *reload* plugins comes along. What this does is im
 
 ### `bool tick(MyPlugin plugin)`
 
-This is called once per main event loop iteration. Its use is situational.
+This is called once per main event loop iteration. Its use is situational. Returning true conveys the meaning "something happened, check concurrency messages".
