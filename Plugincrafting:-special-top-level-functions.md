@@ -9,7 +9,7 @@ This is called to set up the plugin and acts as a post-connection-established pl
 
 ### `void teardown(MyPlugin plugin)`
 
-This is the opposite of `start` and acts as a plugin destructor. Use it to shut down cleanly at any point.
+This is the opposite of `setup` and acts as a plugin destructor. Use it to shut down cleanly at any point.
 
 ### `void initResources(MyPlugin plugin)`
 
