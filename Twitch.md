@@ -62,128 +62,128 @@ Note: dot "`.`" and slash "`/`" **prefixes** will not work on Twitch.
 ```
 kameloso joined #streamer123
 
-        Bob | !uptime
-   kameloso | Streamer123 has been live for 32 minutes and 13 seconds, with 27 viewers. (Maximum at any one time has so far been 45 viewers.)
+        <Bob> !uptime
+   <kameloso> Streamer123 has been live for 32 minutes and 13 seconds, with 27 viewers. (Maximum at any one time has so far been 45 viewers.)
 
-Streamer123 | !oneliner new
-   kameloso | Usage: !oneliner new [trigger] [type] [text...]
-Streamer123 | !oneliner new info random
-   kameloso | Oneliner !info created! Use !oneliner add to add lines.
-Streamer123 | !oneliner add info @$nickname: for more information just use Google
-   kameloso | Oneliner line added.
-Streamer123 | !oneliner add info @$nickname: for more information just use Bing
-   kameloso | Oneliner line added.
-Streamer123 | !oneliner new vods ordered
-   kameloso | Oneliner !vods created! Use !oneliner add to add lines.
-Streamer123 | !oneliner add vods See https://twitch.tv/zorael/videos for $streamer's on-demand videos (stored temporarily)
-   kameloso | Oneliner line added.
-Streamer123 | !oneliner new source ordered
-   kameloso | Oneliner !source created! Use !oneliner add to add lines.
-Streamer123 | !oneliner add source I am $bot. Peruse my source at https://github.com/zorael/kameloso
-   kameloso | Oneliner line added.
-Streamer123 | !info
-   kameloso | @Streamer123: for more information just use Google
-Streamer123 | !info
-   kameloso | @Streamer123: for more information just use Bing
-Streamer123 | !vods
-   kameloso | See https://twitch.tv/zorael/videos for Channel's on-demand videos (stored temporarily)
-Streamer123 | !commands
-   kameloso | Available commands: !info, !vods, !source
-Streamer123 | !oneliner del vods
-   kameloso | Oneliner !vods removed.
+<Streamer123> !oneliner new
+   <kameloso> Usage: !oneliner new [trigger] [type] [text...]
+<Streamer123> !oneliner new info random
+   <kameloso> Oneliner !info created! Use !oneliner add to add lines.
+<Streamer123> !oneliner add info @$nickname: for more information just use Google
+   <kameloso> Oneliner line added.
+<Streamer123> !oneliner add info @$nickname: for more information just use Bing
+   <kameloso> Oneliner line added.
+<Streamer123> !oneliner new vods ordered
+   <kameloso> Oneliner !vods created! Use !oneliner add to add lines.
+<Streamer123> !oneliner add vods See https://twitch.tv/zorael/videos for $streamer's on-demand videos (stored temporarily)
+   <kameloso> Oneliner line added.
+<Streamer123> !oneliner new source ordered
+   <kameloso> Oneliner !source created! Use !oneliner add to add lines.
+<Streamer123> !oneliner add source I am $bot. Peruse my source at https://github.com/zorael/kameloso
+   <kameloso> Oneliner line added.
+<Streamer123> !info
+   <kameloso> @Streamer123: for more information just use Google
+<Streamer123> !info
+   <kameloso> @Streamer123: for more information just use Bing
+<Streamer123> !vods
+   <kameloso> See https://twitch.tv/zorael/videos for Channel's on-demand videos (stored temporarily)
+<Streamer123> !commands
+   <kameloso> Available commands: !info, !vods, !source
+<Streamer123> !oneliner del vods
+   <kameloso> Oneliner !vods removed.
 
 (...assuming the Votes plugin is enabled and a prefix of '!'...)
-Streamer123 | !poll 60 snik snek
-   kameloso | Voting commenced! Please place your vote for one of: snik, snek (60 seconds)
-        Bob | snik
-      Alice | snek
-        Eve | snek
-   kameloso | Voting complete, results:
-   kameloso | snik : 1 vote (33.3%)
-   kameloso | snek : 2 votes (66.6%)
+<Streamer123> !poll 60 snik snek
+   <kameloso> Voting commenced! Please place your vote for one of: snik, snek (60 seconds)
+        <Bob> snik
+      <Alice> snek
+        <Eve> snek
+   <kameloso> Voting complete, results:
+   <kameloso> snik : 1 vote (33.3%)
+   <kameloso> snek : 2 votes (66.6%)
 
-Streamer123 | !timer new
-   kameloso | Usage: !timer new [name] [type] [condition] [message threshold] [time threshold] [stagger message count] [stagger time]
-Streamer123 | !timer new mytimer sequential both 100 600 0 0
-   kameloso | New timer added. Use !timer add to add lines.
-Streamer123 | !timer add mytimer This is an announcement on a timer
-   kameloso | Line added to timer mytimer.
-Streamer123 | !timer add mytimer It is sent after 100 messages have been seen and 600 seconds have passed
-   kameloso | Line added to timer mytimer.
+<Streamer123> !timer new
+   <kameloso> Usage: !timer new [name] [type] [condition] [message threshold] [time threshold] [stagger message count] [stagger time]
+<Streamer123> !timer new mytimer sequential both 100 600 0 0
+   <kameloso> New timer added. Use !timer add to add lines.
+<Streamer123> !timer add mytimer This is an announcement on a timer
+   <kameloso> Line added to timer mytimer.
+<Streamer123> !timer add mytimer It is sent after 100 messages have been seen and 600 seconds have passed
+   <kameloso> Line added to timer mytimer.
 (...time passes, messages get sent...)
-   kameloso | This is an announcement on a timer
+   <kameloso> This is an announcement on a timer
 (...time passes, messages get sent...)
-   kameloso | It is sent after 100 messages have been seen and 600 seconds have passed
+   <kameloso> It is sent after 100 messages have been seen and 600 seconds have passed
 
-Streamer123 | !counter add deaths
-   kameloso | Counter deaths added! Access it with !deaths.
-Streamer123 | !deaths+
-   kameloso | deaths +1! Current count: 1
-Streamer123 | !deaths+
-   kameloso | deaths +1! Current count: 2
-Streamer123 | !deaths
-   kameloso | Current deaths count: 2
-Streamer123 | !deaths=0
-   kameloso | deaths count assigned to 0!
+<Streamer123> !counter add deaths
+   <kameloso> Counter deaths added! Access it with !deaths.
+<Streamer123> !deaths+
+   <kameloso> deaths +1! Current count: 1
+<Streamer123> !deaths+
+   <kameloso> deaths +1! Current count: 2
+<Streamer123> !deaths
+   <kameloso> Current deaths count: 2
+<Streamer123> !deaths=0
+   <kameloso> deaths count assigned to 0!
 
-        Bob | !followage
-   kameloso | You have been a follower for 3 years, 4 months and 2 days, since September 2019.
-        Bob | !followage mopiim
-   kameloso | mopiim has been a follower for 7 years, 10 months, 1 week and 4 days, since March 2015.
+        <Bob> !followage
+   <kameloso> You have been a follower for 3 years, 4 months and 2 days, since September 2019.
+        <Bob> !followage mopiim
+   <kameloso> mopiim has been a follower for 7 years, 10 months, 1 week and 4 days, since March 2015.
 
-      Alice | !so rayyousay
-   kameloso | Shoutout to RayYouSay! Visit them at https://twitch.tv/rayyousay! (last seen streaming Final Fantasy XIV: A Realm Reborn)
+      <Alice> !so rayyousay
+   <kameloso> Shoutout to RayYouSay! Visit them at https://twitch.tv/rayyousay! (last seen streaming Final Fantasy XIV: A Realm Reborn)
 
-Streamer123 | !stopwatch start
-   kameloso | Stopwatch started!
-Streamer123 | !stopwatch
-   kameloso | Elapsed time: 18 minutes and 42 seconds
-Streamer123 | !stopwatch stop
-   kameloso | Stopwatch stopped after 48 minutes and 10 seconds.
+<Streamer123> !stopwatch start
+   <kameloso> Stopwatch started!
+<Streamer123> !stopwatch
+   <kameloso> Elapsed time: 18 minutes and 42 seconds
+<Streamer123> !stopwatch stop
+   <kameloso> Stopwatch stopped after 48 minutes and 10 seconds.
 
-      blorp | !watchtime
-   kameloso | You have been a viewer for a total of 23 hours and 7 minutes.
-      blorp | !watchtime blarp
-   kameloso | Blarp has been a viewer for a total of 1 hour and 24 minutes.
-      blorp | !watchtime blerp
-   kameloso | BLERP has not been watching this channel's streams.
+      <blorp> !watchtime
+   <kameloso> You have been a viewer for a total of 23 hours and 7 minutes.
+      <blorp> !watchtime blarp
+   <kameloso> Blarp has been a viewer for a total of 1 hour and 24 minutes.
+      <blorp> !watchtime blerp
+   <kameloso> BLERP has not been watching this channel's streams.
 
-  Hirrsteff | !ecount FrankerZ
-   kameloso | FrankerZ has been used 127 times!
-  Hirrsteff | !ecount :D
-   kameloso | :D has been used 24 times!
+  <Hirrsteff> !ecount FrankerZ
+   <kameloso> FrankerZ has been used 127 times!
+  <Hirrsteff> !ecount :D
+   <kameloso> :D has been used 24 times!
 
-   asdfhjkl | !poof
+   <asdfhjkl> !poof
 
-    meanie1 | oh yeah that character dies
-    meanie2 | lol they dont know he dies
-  bystander | wait what?
-    meanie3 | HE DIES
-friendlyMod | !nuke dies
+    <meanie1> oh yeah that character dies
+    <meanie2> lol they dont know he dies
+  <bystander> wait what?
+    <meanie3> HE DIES
+<friendlyMod> !nuke dies
 
 (...retroactively becomes...)
-    meanie1 | <message deleted>
-    meanie2 | <message deleted>
-  bystander | wait what?
-    meanie3 | <message deleted>
-friendlyMod | <message deleted>
+    <meanie1> <message deleted>
+    <meanie2> <message deleted>
+  <bystander> wait what?
+    <meanie3> <message deleted>
+<friendlyMod> <message deleted>
 
 (...assuming YouTube song requests enabled...)
-     zorael | !songrequest https://www.youtube.com/watch?v=D6os0Upx5A0
-   kameloso | Disasterpiece - Titan added to playlist.
+     <zorael> !songrequest https://www.youtube.com/watch?v=D6os0Upx5A0
+   <kameloso> Disasterpiece - Titan added to playlist.
 
 (...assuming Spotify song requests enabled...)
-        ray | !songrequest https://open.spotify.com/track/2pbQx0tRnUPR5BM3NOJhck?si=845f495252e2481e
-   kameloso | Disasterpiece - Titan added to playlist.
+        <ray> !songrequest https://open.spotify.com/track/2pbQx0tRnUPR5BM3NOJhck?si=845f495252e2481e
+   <kameloso> Disasterpiece - Titan added to playlist.
 
-    someMod | !settitle First playthrough, no backseaters
-    someMod | !setgame Elden Ring
-    someMod | !commercial 30
+    <someMod> !settitle First playthrough, no backseaters
+    <someMod> !setgame Elden Ring
+    <someMod> !commercial 30
 
-      shmoe | !time
-   kameloso | The time is currently 16:34 for Streamer123.
-     shmuck | !time London
-   kameloso | The time is currently 15:34 in London.
+      <shmoe> !time
+   <kameloso> The time is currently 16:34 for Streamer123.
+     <shmuck> !time London
+   <kameloso> The time is currently 15:34 in London.
 ```
 
 Feedback and ideas welcome.
