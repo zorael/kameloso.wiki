@@ -2,13 +2,13 @@ On certain events, the bot will call specific top-level functions in all plugin 
 
 Preferably do not use your plugin's constructors and destructors. Notably, any action that invokes the garbage collector in the destructor is likely to cause the program to crash.
 
-### `bool initialise(MyPlugin)`
+### `void initialise(MyPlugin)`
 
-This is called in the plugin constructor. Returning false conveys the meaning that "initialisation failed", and that the program should abort and exit.
+This is called after the plugin has been instantiated but before connecting.
 
 #### Use-cases
 
-When you have some code that you want run just as the plugins are instantiated, before address resolution.
+When you have some code that you want run as early as possible.
 
 ### `void setup(MyPlugin)`
 
