@@ -194,11 +194,11 @@ Strings may be optionally quoted.
 | `enabled` | Enables the Notes plugin. |
 | `playBackOnAnyActivity` | Also playback notes when users show channel activity, and not just on joining. |
 
-## `[Oneliners]`
+## `[Oneliner]`
 
 | Entry | Description |
 | ----- | ----------- |
-| `enabled` | Enables the Oneliners plugin. |
+| `enabled` | Enables the Oneliner plugin. |
 
 ## `[Pipeline]`
 
@@ -216,11 +216,12 @@ Strings may be optionally quoted.
 | `forbidPrefixedChoices` | Don't allow for creation of commands beginning with the prefix (e.g. `!`). |
 | `minimumPermissionsNeeded` | User level required to vote. |
 
-## `[Quotes]`
+## `[Quote]`
 
 | Entry | Description |
 | ----- | ----------- |
-| `enabled` | Enables the Quotes plugin. |
+| `enabled` | Enables the Quote plugin. |
+| `timePrecision` | How many units to use when parroting a quote; one of `year`, `month`, `day`, `minute`, `second` and `none`. |
 | `alwaysPickFirstMatch` | When searching for a quote, if there were more than one match, always pick the first. |
 
 ## `[SedReplace]`
@@ -257,9 +258,9 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enables the Timer plugin. |
 
-## `[Webtitles]`
+## `[Webtitle]`
 
 | Entry | Description |
 | ----- | ----------- |
-| `enabled` | Enables the Webtitles plugin. |
+| `enabled` | Enables the Webtitle plugin. |
 | `descriptions` | Also include page descriptions when reporting the title. |
