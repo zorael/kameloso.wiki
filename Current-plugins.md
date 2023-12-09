@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-07-23**.
+This is a list of the current plugins as of **2023-12-09**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -14,7 +14,7 @@ In places where a duration is required, you can either enter an amount in second
 | ------- | ----------- |
 | [admin](#admin) | Administration and debugging of the bot |
 | [automode](#automode) | Automatically assigning modes to users |
-| [bash](#bash) | Fetches quotes from [`bash.org`](http://bash.org) |
+| [bash](#bash) | Fetches quotes from [`bash.org`](http://bash.org) (disabled by default) |
 | [chatbot](#chatbot) | Legacy |
 | [counter](#counter) | Serving counters; words with values that you can increment and decrement |
 | [help](#help) | Providing an online listing of all commands |
@@ -126,7 +126,9 @@ It supports the following commands:
 ```
 
 ### bash
-The Bash plugin fetches quotes from [bash.org](http://bash.org) and displays them in a channel (or to a private query). It can fetch a random one or a specific one by quote ID. 
+The Bash plugin fetches quotes from [bash.org](http://bash.org) and displays them in a channel (or to a private query). It can fetch a random one or a specific one by quote ID.
+
+> This plugin is currently not compiled by default as [bash.org](http://bash.org) has been down for quite some time.
 
 It supports the following commands:
 * `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
