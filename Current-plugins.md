@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-12-09**.
+This is a list of the current plugins as of **2023-12-13**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -455,6 +455,8 @@ It supports the following commands:
   * `!endpoll`
 * `shoutout`: Gives a shoutout to another streamer, just like the official `/shoutout` command does.
   * `!shoutout` `[nickname]` `[optional number of times to spam]`
+* `subs`: Reports how many subscribers the channel has.
+  * `!subs`
 
 ### webtitle
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
