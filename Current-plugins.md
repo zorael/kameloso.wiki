@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-12-13**.
+This is a list of the current plugins as of **2023-12-31**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -275,18 +275,22 @@ With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball
 ### pipeline
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, macOS, ...).
 
-A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `:` colon are broadcast as messages aimed for a plugin. The `admin` plugin can be controlled this way.
+A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `#` octothorpe are broadcast as messages aimed for a plugin. Much of the `admin` plugin can be controlled this way.
 
 #### Examples
 ```bash
-$ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.freenode.net
-$ echo ':admin status' > kameloso@irc.freenode.net
-$ echo ':admin user harbl' > kameloso@irc.freenode.net
-$ echo ':admin save' > kameloso@irc.freenode.net
-$ echo ':admin hostmask add kameloso kameloso*!~kameloso@192.168.*' > kameloso@irc.freenode.net 
-$ echo ':admin set printer.filterMost=false' > kameloso@irc.freenode.net
+$ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.libera.chat
+$ echo '#admin status' > kameloso@irc.libera.chat
+$ echo '#admin user harbl' > kameloso@irc.libera.chat
+$ echo '#admin save' > kameloso@irc.libera.chat
+$ echo '#admin hostmask add kameloso kameloso*!~kameloso@192.168.*' > kameloso@irc.libera.chat
+$ echo '#admin set printer.filterMost=false' > kameloso@irc.libera.chat
+$ echo '#admin reexec' > kameloso@irc.libera.chat
+$ echo '#admin gc.stats' > kameloso@irc.libera.chat
 [...]
 ```
+
+(These are undocumented; use the source, Luke!)
 
 It has no commands.
 
