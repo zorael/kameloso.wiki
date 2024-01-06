@@ -1,6 +1,6 @@
 The generated `.conf` configuration file is of an `.ini` file-*like* format of entries and values, separated with whitespace. Each entry is placed in a section, underneath a header in the form of `[HeaderName]`.
 
-The default location of the file varies between platfors, but can often be opened in a graphical editor by passing the program `--gedit`. Open it and peruse it to get an idea of what settings are available.
+The default location of the file varies between platforms, but can often be opened in a graphical editor by passing the program `--gedit`. Open it and peruse it to get an idea of what settings are available.
 
 ```ini
 # kameloso v3.13.0 configuration file (2024-01-06 19:00:22)
