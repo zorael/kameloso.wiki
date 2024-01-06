@@ -1,11 +1,9 @@
-The generated `.conf` configuration file is of an `.ini` file-like format of entries and values, separated with whitespace. Each entry is placed in a section, underneath a header in the form of `[HeaderName]`.
+The generated `.conf` configuration file is of an `.ini` file-*like* format of entries and values, separated with whitespace. Each entry is placed in a section, underneath a header in the form of `[HeaderName]`.
 
-The default location of the file varies between platforms.
-
-Open it up and peruse it to get an idea of what settings are available.
+The default location of the file varies between platfors, but can often be opened in a graphical editor by passing the program `--gedit`. Open it and peruse it to get an idea of what settings are available.
 
 ```ini
-# kameloso v3.0.0-rc.4 configuration file (2022-Apr-04 19:44:32)
+# kameloso v3.13.0 configuration file (2024-01-06 19:00:22)
 
 [IRCClient]
 nickname                    myNickname
@@ -37,20 +35,35 @@ messageRate                 1.2
 messageBurst                3
 
 [Core]
-monochrome                  false
+colours                     true
 brightTerminal              false
+extendedColours             true
 preferHostmasks             false
 hideOutgoing                false
 colouredOutgoing            true
+extendedOutgoingColours     true
+reexecToReconnect           false
 saveOnExit                  false
 exitSummary                 false
 eagerLookups                false
+headless                    false
+#resourceDirectory
 prefix                      "!"
 
 ...
 ```
 
 Strings may be optionally quoted.
+
+Settings for which there exist no command-line argument flag can still be overridden with the `--set` flag;
+
+```console
+$ ./kameloso \
+    --set printer.motd \
+    --set printer.logs=false \
+    --set core.hideOutgoing=false \
+    --set connect.rejoinBehaviour=original
+```
 
 ## `[IRCClient]`
 
@@ -97,17 +110,20 @@ Strings may be optionally quoted.
 
 | Entry | Description |
 | ----- | ----------- |
-| `monochrome` | Disable terminal colours. |
+| `colours` | Enable terminal colours. |
 | `brightTerminal` | Use terminal colours suited for a bright terminal background. |
+| `extendedColours` | Whether or not to extend terminal colours beyond normal ANSI. |
 | `preferHostmasks` | Use hostmasks to identify users. |
 | `hideOutgoing` | Hide all outgoing text from being echoed in the terminal. |
 | `colouredOutgoing` | Colour text sent to the server. |
+| `extendedOutgoingColours` | Whether or not to extende outgoing colours beyond the normal mIRC-inspired set. |
+| `reexecToReconnect` | Re-execute the program to reconnect, instead of merely reconnecting. |
 | `saveOnExit` | Save all settings upon program exit. |
 | `exitSummary` | Display a connection summary on program exit. |
 | `eagerLookups` | Eagerly look up users in home channels, as opposed to lazily when needed. |
 | `headless` | Disable all terminal output. |
 | `resourceDirectory` | Path to directory to save resource files in. |
-| `prefix` | Command prefix string (e.g. the `!` in `!command`). |
+| `prefix` | Command prefix string (e.g. the `!` in `!command`). May be left empty. |
 
 ## `[Printer]`
 
@@ -131,6 +147,7 @@ Strings may be optionally quoted.
 | `regainNickname` | Attempt to regain your wanted nickname if it was taken (and became available). |
 | `joinOnInvite` | Automatically join channels upon being invited. |
 | `exitOnSASLFailure` | Halt connection attempt if SASL login fails. |
+| `rejoinBehaviour` | In what manner to rejoin channels on reconnect; one of `merge`, `mergeHomes`, `original` and `carryPrevious`. |
 | `sendAfterConnect` | `;;`-separated strings to send to the server after successfully connecting. |
 
 ## `[Twitch]`
@@ -147,6 +164,7 @@ Strings may be optionally quoted.
 | `promoteBroadcasters` | Automatically assign broadcasters `staff` permissions. |
 | `promoteModerators` | Automatically assign moderators `operator` permissions. |
 | `promoteVIPs` | Automatically assign VIPs `elevated` permissions. |
+| `workerThreads` | How many threads to spawn to offload HTTP requests to. |
 
 ## `[Admin]`
 
@@ -160,7 +178,7 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enables the Automode plugin. |
 
-## `[Bash]`
+## `[Bash]` (currently disabled by default)
 
 | Entry | Description |
 | ----- | ----------- |
@@ -187,7 +205,7 @@ Strings may be optionally quoted.
 | `repliesInQuery` | Send help listing in a private message to the invoking user. |
 | `includePrefix` | Includes the prefix (e.g. `!`) in help entries. |
 
-## `[Notes]`
+## `[Note]`
 
 | Entry | Description |
 | ----- | ----------- |
@@ -199,6 +217,7 @@ Strings may be optionally quoted.
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Oneliner plugin. |
+| `onelinersAsTwitchReplies` | (Twitch) Sends the oneliner as a reply rather than a normal channel message. |
 
 ## `[Pipeline]`
 
@@ -229,7 +248,6 @@ Strings may be optionally quoted.
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the SedReplace plugin. |
-| `history` | Number of messages to keep in memory, to allow for `s/foo/bar/g`-replacing. |
 | `relaxSyntax` | Allow malformed `s/foo/bar` syntax (that are missing closing `/`). |
 
 ## `[Seen]`
@@ -264,3 +282,4 @@ Strings may be optionally quoted.
 | ----- | ----------- |
 | `enabled` | Enables the Webtitle plugin. |
 | `descriptions` | Also include page descriptions when reporting the title. |
+| `workerThreads` | How many threads to spawn to offload HTTP requests to. |
