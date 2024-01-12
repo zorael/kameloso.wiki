@@ -1,4 +1,4 @@
-This is a list of the current plugins as of **2023-12-31**.
+This is a list of the current plugins as of **2024-01-12**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
 
@@ -182,13 +182,13 @@ Some keywords/tokens in patterns are automatically replaced with more helpful va
 | `$step` | By how much a counter increment/decrement modified the count. |
 | `$count` | The current count, post-any increments or decrements. |
 | `$word` | The counter word. |
+| `$bot` | Bot nickname, or display name on Twitch. |
 | `$botNickname` | Bot nickname. |
-| `$bot` | Bot display name. (Twitch only) |
 | `$channel` | Channel name. |
-| `$streamerNickname` | Streamer nickname. (Twitch only) |
-| `$streamer` | Streamer display name. (Twitch only) |
+| `$streamer` | (Twitch) Streamer display name. |
+| `$streamerNickname` | (Twitch) Streamer nickname. |
 | `$nickname` | Nickname of user invoking the counter. |
-| `$displayName` | Display name of user invoking the counter. (Twitch only) |
+| `$displayName` | (Twitch) Display name of user invoking the counter. |
 
 ### help
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
@@ -223,11 +223,13 @@ It supports the following commands:
 * `oneliner`: Add or remove a oneliner.
   * `!oneliner` `new` `[trigger]` `[type]` `[optional cooldown]`
   * `!oneliner` `add` `[trigger]` `[text]`
+  * `!oneliner` `alias` `[trigger]` `[existing trigger to alias]`
+  * `!oneliner` `modify` `[trigger]` `[type]` `[optional cooldown]`
   * `!oneliner` `edit` `[trigger]` `[position]` `[new text]`
   * `!oneliner` `insert` `[trigger]` `[position]` `[text]`
   * `!oneliner` `del` `[trigger]` `[optional position]`
   * `!oneliner` `list`
-* `commands`: List current oneliners.
+* `commands`: List current (non-alias) oneliners.
   * `!commands`
 
 This functionality was historically part of the Twitch bot plugin.
@@ -236,13 +238,17 @@ Some keywords/tokens in messages are automatically replaced with more helpful va
 
 | Token | Description |
 | ----- | ----------- |
+| `$bot` | Bot nickname, or display name on Twitch. |
 | `$botNickname` | Bot nickname. |
-| `$bot` | Bot display name. (Twitch only) |
-| `$channel` | Channel name. |
-| `$streamerNickname` | Streamer nickname. (Twitch only) |
-| `$streamer` | Streamer display name. (Twitch only) |
 | `$sender` | Nickname or display name of the user invoking the oneliner. |
 | `$senderNickname` | Nickname of the user invoking the oneliner. |
+| `$channel` | Channel name. |
+| `$streamer` | (Twitch) Streamer display name. |
+| `$streamerAccount` | (Twitch) Streamer account name. |
+| `$args` | All arguments passed to the oneliner (the `abc def ghi` in `!foo abc def ghi`) |
+| `$arg0` | The trigger word used to invoke the oneliner, with original casing. |
+| `$arg`*n* | The *n*th argument (1-9) passed to the oneliner, or an empty string if none. |
+| `$arg`*n*`name` | The *n*th argument (1-9) passed to the oneliner intepreted as a user name, or an empty string if none. |
 | `$random(i..n)` or merely `$random` | Generates a number between `i` inclusive and `n` exclusive, or a default 0-99. |
 
 #### Example `8ball` oneliner
@@ -270,6 +276,7 @@ With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball
 !oneliner add 8ball My sources say no
 !oneliner add 8ball Outlook not so good
 !oneliner add 8ball Very doubtful
+!oneliner alias eightball 8ball
 ```
 
 ### pipeline
@@ -398,20 +405,27 @@ The Timer plugin allows you to create periodical announcement timers that echo l
 
 It supports the follwing commands:
 * `timer`: Manages timers.
-  * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[stagger message count]` `[stagger time]`
+  * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[optional stagger message count]` `[optional stagger time]`
+  * `!timer` `modify` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[optional stagger message count]` `[optional stagger time]`
   * `!timer` `add` `[name]` `[text]`
   * `!timer` `insert` `[name]` `[position]` `[text]`
   * `!timer` `edit` `[name]` `[position]` `[new text]`
   * `!timer` `del` `[name]` `[optional line number]`
+  * `!timer` `suspend` `[name]`
+  * `!timer` `resume` `[name]`
   * `!timer` `list`
 
 Some keywords/tokens in timer messages are automatically replaced with more helpful values.
 
 | Token | Description |
 | ----- | ----------- |
-| `$bot` | Bot display name. (Twitch only) |
+| `$bot` | Bot nickname, or display name on Twitch. |
+| `$botNickname` | Bot nickname. |
 | `$channel` | Channel name. |
+| `$streamer` | (Twitch) Display name of broadcaster. |
+| `$streamerAccount` | (Twitch) Account name of broadcaster. |
 | `$random(i..n)` or merely `$random` | Generates a number between `i` inclusive and `n` exclusive, or a default 0-99. |
+
 
 #### Example timer
 
@@ -421,6 +435,7 @@ This one cycles through two messages with a periodicity of 100 messages and 10 m
 !timer new vods ordered both 100 10m 0
 !timer add vods I am on YouTube! Catch my VODs at https://youtube.com/@SomeStreamer
 !timer add vods VODs are also on Twitch! https://twitch.tv/somestreamer/videos/all
+!timer suspend vods
 ```
 
 ### twitch
