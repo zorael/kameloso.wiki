@@ -1,3 +1,5 @@
+# Current plugins
+
 This is a list of the current plugins as of **2024-01-12**.
 
 Assuming the default prefix of `!`, as defined as `prefix` under `[Core]` in the configuration file, commands can be triggered with `!command` (with some exceptions). Some commands may be gated to only be available in debug builds.
@@ -14,7 +16,7 @@ In places where a duration is required, you can either enter an amount in second
 | ------- | ----------- |
 | [admin](#admin) | Administration and debugging of the bot |
 | [automode](#automode) | Automatically assigning modes to users |
-| [bash](#bash) | Fetches quotes from [`bash.org`](http://bash.org) (disabled by default) |
+| [bash](#bash) | Fetches `bash.org` quotes from [`bashforever.com`](https://bashforever.com) |
 | [chatbot](#chatbot) | Legacy |
 | [counter](#counter) | Serving counters; words with values that you can increment and decrement |
 | [help](#help) | Providing an online listing of all commands |
@@ -34,9 +36,11 @@ In places where a duration is required, you can either enter an amount in second
 | [webtitle](#webtitle) | Reporting titles of pasted URLs |
 
 ### admin
+
 This is a plugin with administrative and debugging features. It is not mandatory in any sense but it does allow for some remote control of the bot. It can be safely disabled or removed if not needed, but then some changes would only be possible to change by manually editing resource files. Some commands are only available if the program was compiled in debug mode.
 
 It supports the following commands (where `[bot]` is the bot's current nickname):
+
 * `user`: Query the bot for information about a user, output to the local terminal.
   * `[bot]: user` `[nickname]`
 * `save`: Save current configuration to disk.
@@ -107,11 +111,12 @@ It supports the following commands (where `[bot]` is the bot's current nickname)
 * `reexec`: Re-executes the program.
   * `[bot]: reexec` `[optional quit message]`
 
-
 ### automode
+
 The Automode plugin automatically changes modes of users in channels as per saved definitions. Definitions are saved in a JSON file.
 
 It supports the following commands:
+
 * `automode`: Add new, list existing or clear all automodes for a user, in the context of the current channel.
   * `!automode` `add` `[account]` `[mode]`
   * `!automode` `clear` `[account]`
@@ -120,24 +125,27 @@ It supports the following commands:
   * `!op`
 
 #### Examples
+
 ```
 !automode add friend +o
 !automode add associate +v
 ```
 
 ### bash
-The Bash plugin fetches quotes from [bash.org](http://bash.org) and displays them in a channel (or to a private query). It can fetch a random one or a specific one by quote ID.
 
-> This plugin is currently not compiled by default as [bash.org](http://bash.org) has been down for quite some time.
+The Bash plugin fetches `bash.org` quotes from [bashforever.com](https://bashforever.com) and sends them to a channel (or to a private query). It can fetch a random one or a specific one by quote ID.
 
 It supports the following commands:
-* `bash`: Fetch a random or specified bash.org quote and echoes it to the current channel.
-  * `!bash` `[optional bash.org quote ID]`
+
+* `bash`: Fetch a random or specified `bash.org` quote and echoes it to the current channel.
+  * `!bash` `[optional quote ID number]`
 
 ### chatbot
+
 The Chatbot plugin provides common chat functionality. This includes magic 8ball and some other toy miscellanea. It is the oldest part of the bot.
 
 It supports the following commands:
+
 * `say`/`echo`: Repeats text. Amazing.
   * `!say` `[text]`
   * `!echo` `[text]`
@@ -145,9 +153,11 @@ It supports the following commands:
   * `DANCE!`
 
 ### counter
+
 The Counter plugin allows you to create runtime counter commands to keep count of how many times something has occurred. This can be used to track deaths in video game streams, for instance.
 
 It supports the following commands:
+
 * `counter`: Manages counters.
   * `!counter` `add` `[counter word]`
   * `!counter` `del` `[counter word]`
@@ -160,6 +170,7 @@ It supports the following commands:
   * `![word]=[number]`
 
 #### Examples
+
 ```
 you    | !counter add deaths
 friend | !deaths+
@@ -173,7 +184,7 @@ You can customise your own pattern of the messages used with `counter format`. T
 !counter format deaths ? The current deaths count is $count.
 ```
 
-Then replace `?` with `+` to modify the increment pattern, `-` to modify the decrement pattern, and `=` to modify the assignment pattern.
+Then replace `?` with `+` to modify the increment pattern, `-` to modify the decrement pattern, and `=` to modify the assignment pattern. Assigning a pattern to a single dash (`-`) resets it to the default pattern. Assigning it a pattern of `""` clears the pattern and disables output.
 
 Some keywords/tokens in patterns are automatically replaced with more helpful values.
 
@@ -191,7 +202,11 @@ Some keywords/tokens in patterns are automatically replaced with more helpful va
 | `$displayName` | (Twitch) Display name of user invoking the counter. |
 
 ### help
+
 The Help plugin lists the available bot commands in a private query message. It was part of the Chatbot plugin but has since been broken out into its own plugin.
+
+It supports the following commands:
+
 * `help`: Send a list of all* available commands to the requester, in the channel or in a private query message depending on applicability and configuration.
   * `!help`
   * `!help` `[plugin]`
@@ -201,13 +216,16 @@ The Help plugin lists the available bot commands in a private query message. It 
 > "Soft" commands, like counters and oneliner triggers, are not included in the listing.
 
 ### note
+
 The Notes plugin allows people to leave messages to each other, for offline communication and such.
 
 It supports the following commands:
+
 * `note`: Leave a note to a user, to be replayed when they come online.
   * `!note` `[account]` `[text]`
 
 #### Examples
+
 ```
 you    | !note friend Call me regarding the thing
 [...]
@@ -215,11 +233,13 @@ friend | !note you Learn to pick up
 ```
 
 ### oneliner
+
 The Oneliner plugin listens for custom commands and replies with preset lines. With it, you can (for instance) define a custom `!bot` command that parrots a message with information about the bot. Custom commands are per-channel and defined at runtime, not by modifying the source as would otherwise be the case.
 
 `[type]` may be either `random` or `ordered`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each invocation or if it will echo them in an ordered fashion.
 
 It supports the following commands:
+
 * `oneliner`: Add or remove a oneliner.
   * `!oneliner` `new` `[trigger]` `[type]` `[optional cooldown]`
   * `!oneliner` `add` `[trigger]` `[text]`
@@ -252,6 +272,7 @@ Some keywords/tokens in messages are automatically replaced with more helpful va
 | `$random(i..n)` or merely `$random` | Generates a number between `i` inclusive and `n` exclusive, or a default 0-99. |
 
 #### Example `8ball` oneliner
+
 With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball);
 
 ```
@@ -280,11 +301,13 @@ With responses taken from [Wikipedia](https://en.wikipedia.org/wiki/Magic_8-Ball
 ```
 
 ### pipeline
+
 The Pipeline plugin reads from a local named pipe (FIFO) for messages to send to the server. It is only available on Posix-like systems (Linux, macOS, ...).
 
 A new feature is the possibility to send messages directly to plugins, as another form of remote control. Piped messages starting with a `#` octothorpe are broadcast as messages aimed for a plugin. Much of the `admin` plugin can be controlled this way.
 
 #### Examples
+
 ```bash
 $ echo 'PRIVMSG #d :Hello world!' > kameloso@irc.libera.chat
 $ echo '#admin status' > kameloso@irc.libera.chat
@@ -302,15 +325,18 @@ $ echo '#admin gc.stats' > kameloso@irc.libera.chat
 It has no commands.
 
 ### poll
+
 The Poll plugin allows you to start votes/polls for the users to vote on. You may have any number of poll choices, as long as they're more than one.
 
 It supports the following commands:
+
 * `poll`: Instigate a poll between two or more options, or stops an ongoing one. Pass `abort` to abort (discarding votes), or `end` to end early (and show results).
   * `!poll` `[duration]` `[option1]` `[option2]` `[option3]` `[...]`
   * `!poll` `abort`
   * `!poll` `end`
 
 #### Examples
+
 ```
 you    | !poll 300s burgers pizza salads
 friend | pizza
@@ -319,6 +345,7 @@ third  | pizza
 ```
 
 ### printer
+
 The Printer plugin takes incoming events and prints them to the local terminal, formatted and optionally in colour.
 
 This used to be part of the core program, but with UDAs it's easy to split off into its own plugin.
@@ -326,6 +353,7 @@ This used to be part of the core program, but with UDAs it's easy to split off i
 It has no commands.
 
 ### quote
+
 The Quotes plugin provides the ability to save and replay user quotes. A search term may be supplied to find a specific quote, or a quote may be replaced based on its given internal index.
 
 Nicknames need not be supplied on Twitch. All commands assume that quotes were meant for the owner of the channel.
@@ -333,6 +361,7 @@ Nicknames need not be supplied on Twitch. All commands assume that quotes were m
 These are not currently automatically replayed, such as when a user joins a channel, but can rather be actively queried by use of the `quote` verb.
 
 It supports the following commands:
+
 * `quote`: Fetch and echo a quote for a specified user. If a new quote is supplied, instead adds it.
   * `!quote` `[nickname]`
   * `!quote` `[nickname]` `[#index]`
@@ -347,37 +376,44 @@ It supports the following commands:
   * `!mergequotes` `[source]` `[target]`
 
 #### Examples
+
 ```
 !addquote friend I thought what I'd do was, I'd pretend I was one of those deaf-mutes.
 !quote friend
 ```
 
 ### same
+
 The example Same plugin shows how you can write event handlers that listen to any text, rather than just wait for `!commands`.
 
 It has no commands, but will react to someone saying "*same*". The purpose of it is purely educational.
 
 ### sedreplace
+
 The SedReplace plugin stores a buffer of the last said line of every user, and if a new message comes in with a sed-replace-like pattern in it, tries to apply it on the original message as a regex replace.
 
 It does not take any commands per se but rather listens for messages with patterns matching `s/foo/bar/` and similar. It supports a delimiter of `/`, `|`, `#`, `@`, ` `, `_` and `;`, but more can be trivially added.
 
 #### Examples
+
 ```
 I am chatting on Librea.Chat
 s/Librea/Libera/
 ```
 
 ### seen
+
 The Seen plugin implements `!seen` functionality; the ability for someone to query when a given nickname was last seen online.
 
 > Note: By default only users in your home channels are tracked. To monitor and record all users (even those in guest channels), the `dub.sdl` file will have to be modified and the `OmniscientSeen` version enabled.
 
 It supports the following commands:
+
 * `seen`: Query the bot for when a user was last seen.
   * `!seen` `[nickname]`
 
 ### stopwatch
+
 The Stopwatch plugin allows you to create stopwatch-like timers, to get how much time passed between the creation of one and the cessation of it.
 
 It supports the following commands:
@@ -389,9 +425,11 @@ It supports the following commands:
   * `!stopwatch` `clear` *(requires `operator` privileges)*
 
 ### time
+
 The Time plugin allows you to query what time it is in a given timezone. If no timezone was specified, the time local to the bot is reported, alternatively a specific timezone if overridden in a resource file (per channel).
 
 It supports the following commands:
+
 * `time`: Reports the time.
   * `!time`
   * `!time` `[optional timezone]`
@@ -399,11 +437,13 @@ It supports the following commands:
   * `!setzone` `[timezone]`
 
 ### timer
+
 The Timer plugin allows you to create periodical announcement timers that echo lines of text at regular intervals. "Regular intervals" are counted by time and by channel activity (messages seen). A timer may therefore have a periodicity of "100 messages and 600 seconds", with which it would repeat after seeing 100 messages *and* ten minutes passing ...provided you passed `both` as `[condition]` when creating it. If you pass `either`, it repeats after seeing 100 messages *or* ten minutes pass.
 
 `[type]` may be either `random` or `ordered`, and dictates -- in presence of multiple lines -- whether a random line will be selected on each announcement or if it will echo them in an ordered fashion.
 
 It supports the follwing commands:
+
 * `timer`: Manages timers.
   * `!timer` `new` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[optional stagger message count]` `[optional stagger time]`
   * `!timer` `modify` `[name]` `[type]` `[condition]` `[message count threshold]` `[time threshold]` `[optional stagger message count]` `[optional stagger time]`
@@ -426,7 +466,6 @@ Some keywords/tokens in timer messages are automatically replaced with more help
 | `$streamerAccount` | (Twitch) Account name of broadcaster. |
 | `$random(i..n)` or merely `$random` | Generates a number between `i` inclusive and `n` exclusive, or a default 0-99. |
 
-
 #### Example timer
 
 This one cycles through two messages with a periodicity of 100 messages and 10 minutes.
@@ -439,9 +478,11 @@ This one cycles through two messages with a periodicity of 100 messages and 10 m
 ```
 
 ### twitch
+
 The Twitch plugin is a basic streamer bot, for use to help audiences when streaming on Twitch. Note that most other plugins remain available even on Twitch servers.
 
 It supports the following commands:
+
 * `uptime`: Query the bot for how long the stream has ben ongoing.
   * `!uptime`
 * `followage`: Displays how long you have been following the current channel, if at all. Alternatively, how long the passed user has been following.
@@ -478,6 +519,7 @@ It supports the following commands:
   * `!subs`
 
 ### webtitle
+
 The Webtitles plugin catches HTTP URL links in a channel, connects to its server and and streams the web page itself, looking for the web page's title. This is then reported to the originating channel or personal query.
 
 It does not take any commands but rather listens for messages that look like HTTP URLs.
