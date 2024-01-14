@@ -178,11 +178,12 @@ $ ./kameloso \
 | ----- | ----------- |
 | `enabled` | Enables the Automode plugin. |
 
-## `[Bash]` (currently disabled by default)
+## `[Bash]`
 
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the `bash.org` quotes plugin. |
+| `minimumPermissionsNeeded` | Minimum permissions required to invoke the `!bash` command. |
 
 ## `[Chatbot]`
 
@@ -203,7 +204,6 @@ $ ./kameloso \
 | ----- | ----------- |
 | `enabled` | Enables the Help plugin. |
 | `repliesInQuery` | Send help listing in a private message to the invoking user. |
-| `includePrefix` | Includes the prefix (e.g. `!`) in help entries. |
 
 ## `[Note]`
 
