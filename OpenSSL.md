@@ -15,7 +15,7 @@ The library we use to make secure connections does not have the ability to fetch
 If you want to save it elsewhere, pass a path to `--cacert=` at the same time as `--get-cacert`. 
 
 ```sh
-./kameloso --cacert=cacert.pem --get-cacert
+./kameloso --get-cacert --cacert=cacert.pem
 ```
 
 You can supply both `--get-openssl` and `--get-cacert` at the same time for a one-time setup.
