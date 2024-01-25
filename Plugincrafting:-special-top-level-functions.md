@@ -65,3 +65,11 @@ This is called once per main event loop iteration. Its use is situational. Retur
 #### Use-cases
 
 Used in very special cases where a plugin wants to be updated as often as possible (within reason), where an event handler annotated to be called on `IRCEvent.Type.ANY` is insufficient.
+
+### `bool selftest(MyPlugin, Selftester)`
+
+Called for a plugin to self-test itself.
+
+#### Use-cases
+
+To perform live-testing of a plugin's commands and behaviour.
