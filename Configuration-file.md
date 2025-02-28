@@ -1,9 +1,9 @@
-The generated `.conf` configuration file is of an `.ini` file-*like* format of entries and values, separated with whitespace. Each entry is placed in a section, underneath a header in the form of `[HeaderName]`.
+The generated `.conf` configuration file is of an configuration file-y format of entries and values, separated with whitespace. Each entry is placed in a section, underneath a header in the form of `[HeaderName]`.
 
 The default location of the file varies between platforms, but can often be opened in a graphical editor by passing the program `--gedit`. Open it and peruse it to get an idea of what settings are available.
 
 ```ini
-# kameloso v3.13.0 configuration file (2024-01-06 19:00:22)
+# kameloso v3.14.159 configuration file (2025-02-28 16:46:56)
 
 [IRCClient]
 nickname                    myNickname
@@ -139,6 +139,7 @@ $ ./kameloso \
 | `logs` | Log home channel activity to file. |
 | `logGuestChannels` | Also log guest channels. |
 | `logPrivateMessages` | Also log private messages. |
+| `logErrors` | Also log errors to a separate file. |
 
 ## `[Connect]`
 
@@ -160,7 +161,7 @@ $ ./kameloso \
 | `watchtimeExcludesLurkers` | Viewers' watch time is only counted if they show chat activity. |
 | `songrequestMode` | Song request mode; one of `disabled`, `youtube` or `spotify`. |
 | `songrequestPermsNeeded` | User permissions needed to issue a song request. |
-| `fakeChannelFromQueries` | Whispers sent are counted as having taken place in that person's channel chat. |
+| `mapWhispersToChannel` | Whispers sent are counted as having taken place in that person's channel chat. |
 | `promoteBroadcasters` | Automatically assign broadcasters `staff` permissions. |
 | `promoteModerators` | Automatically assign moderators `operator` permissions. |
 | `promoteVIPs` | Automatically assign VIPs `elevated` permissions. |
@@ -184,6 +185,7 @@ $ ./kameloso \
 | ----- | ----------- |
 | `enabled` | Enables the `bash.org` quotes plugin. |
 | `minimumPermissionsNeeded` | Minimum permissions required to invoke the `!bash` command. |
+| `verifySSLCertificate` | Whether or not to verify the SSL certificate of the quotes host. |
 
 ## `[Chatbot]`
 
@@ -275,6 +277,7 @@ $ ./kameloso \
 | Entry | Description |
 | ----- | ----------- |
 | `enabled` | Enables the Timer plugin. |
+| `useAnnouncements` | (Twitch) Sends timer messages as a channel announcements instead of as normal messages. |
 
 ## `[Webtitle]`
 
@@ -282,4 +285,5 @@ $ ./kameloso \
 | ----- | ----------- |
 | `enabled` | Enables the Webtitle plugin. |
 | `descriptions` | Also include page descriptions when reporting the title. |
+| `maxURLsPerLine` | The maximum number of URLs that should be parsed from any one line. Any more are discarded. |
 | `workerThreads` | How many threads to spawn to offload HTTP requests to. |
